@@ -1,0 +1,66 @@
+# NAME: Telegram
+# UPDATED: 2026-12-12
+# HOST: 2
+# HOST-SUFFIX: 25
+# HOST-KEYWORD: 1
+# IP-CIDR: 10
+# IP6-CIDR: 5
+# IP-ASN: 5
+# TOTAL: 48
+# POLICY: Telegram（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 核心与生态
+HOST-SUFFIX,telegram.org,Telegram
+HOST-SUFFIX,telegram.me,Telegram
+HOST-SUFFIX,telegram.dog,Telegram
+HOST-SUFFIX,telegram.space,Telegram
+HOST-SUFFIX,t.me,Telegram
+HOST-SUFFIX,tx.me,Telegram
+HOST-SUFFIX,tg.dev,Telegram
+HOST-SUFFIX,tdesktop.com,Telegram
+HOST-SUFFIX,telegramdownload.com,Telegram
+HOST-SUFFIX,telesco.pe,Telegram
+HOST-SUFFIX,contest.com,Telegram
+HOST-SUFFIX,comments.app,Telegram
+HOST-SUFFIX,quiz.directory,Telegram
+HOST-SUFFIX,stel.com,Telegram
+HOST-SUFFIX,telega.one,Telegram
+HOST-SUFFIX,mbrx.app,Telegram
+# Telegraph
+HOST-SUFFIX,telegra.ph,Telegram
+HOST-SUFFIX,legra.ph,Telegram
+HOST-SUFFIX,graph.org,Telegram
+# CDN与文件
+HOST-SUFFIX,cdn-telegram.org,Telegram
+HOST-SUFFIX,telegram-cdn.org,Telegram
+HOST-SUFFIX,usercontent.dev,Telegram
+# Fragment与TON
+HOST-SUFFIX,fragment.com,Telegram
+HOST-SUFFIX,ton.org,Telegram
+HOST-SUFFIX,toncenter.com,Telegram
+# 第三方客户端
+HOST,api.imem.app,Telegram
+HOST,api.swiftgram.app,Telegram
+HOST-KEYWORD,nicegram,Telegram
+# IP段
+IP-CIDR,91.105.192.0/23,Telegram
+IP-CIDR,91.108.4.0/22,Telegram
+IP-CIDR,91.108.8.0/22,Telegram
+IP-CIDR,91.108.12.0/22,Telegram
+IP-CIDR,91.108.16.0/22,Telegram
+IP-CIDR,91.108.20.0/22,Telegram
+IP-CIDR,91.108.56.0/22,Telegram
+IP-CIDR,95.161.64.0/20,Telegram
+IP-CIDR,149.154.160.0/20,Telegram
+IP-CIDR,185.76.151.0/24,Telegram
+IP6-CIDR,2001:67c:4e8::/48,Telegram
+IP6-CIDR,2001:b28:f23c::/48,Telegram
+IP6-CIDR,2001:b28:f23d::/48,Telegram
+IP6-CIDR,2001:b28:f23f::/48,Telegram
+IP6-CIDR,2a0a:f280::/32,Telegram
+# 自治系统
+IP-ASN,44907,Telegram
+IP-ASN,59930,Telegram
+IP-ASN,62014,Telegram
+IP-ASN,62041,Telegram
+IP-ASN,211157,Telegram

@@ -1,0 +1,27 @@
+#!name=美图秀秀去广告
+#!desc=拦截美图秀秀的自建广告平台 AdUI、穿山甲与阿里汇川广告 SDK 及统计上报。只拦截广告域名，不拦截 meitu.com 主域。
+#!date=2026-12-11
+#!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Icon/MeiTu/meitu_01.png
+#!homepage=https://github.com/SeekMo/network-proxy-resource
+#!reference=https://github.com/xxxjacc/SurgeModule/blob/main/MeiTu-AdBlock.sgmodule
+
+# QuantumultX 的重写资源不能包含分流规则，这里用 url reject 实现，需要开启 MITM 并信任证书
+# 注意：不要加入 meitu.com 主域，美图的账号、配置、编辑等正常功能都在该主域下
+
+# 美图自建广告平台 AdUI：广告下发、曝光与点击上报
+^https?:\/\/([\w-]+\.)*meiba\.com\/ url reject
+^https?:\/\/([\w-]+\.)*meitubase\.com\/ url reject
+
+# 穿山甲（字节）广告 SDK：竞价策略、广告配置、曝光上报与归因跳转
+^https?:\/\/([\w-]+\.)*tatstm\.com\/ url reject
+^https?:\/\/([\w-]+\.)*bdurl\.net\/ url reject
+
+# 阿里汇川（神马）广告 SDK：广告素材与落地页监测
+^https?:\/\/([\w-]+\.)*uczzd\.cn\/ url reject
+^https?:\/\/content-understand-strategy\.sm\.cn\/ url reject
+
+# 美图统计上报：App 使用数据与行为统计
+^https?:\/\/([\w-]+\.)*meitustat\.com\/ url reject
+^https?:\/\/([\w-]+\.)*stat\.meitudata\.com\/ url reject
+
+hostname = meiba.com, *.meiba.com, meitubase.com, *.meitubase.com, tatstm.com, *.tatstm.com, bdurl.net, *.bdurl.net, uczzd.cn, *.uczzd.cn, content-understand-strategy.sm.cn, meitustat.com, *.meitustat.com, stat.meitudata.com, *.stat.meitudata.com

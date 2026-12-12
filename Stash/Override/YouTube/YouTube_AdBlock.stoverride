@@ -1,0 +1,45 @@
+name: YouTube去广告
+desc: 移除 YouTube 视频贴片广告、首页与搜索信息流广告、Shorts 广告及 Premium 推广入口。只去广告，不解锁后台播放、画中画等会员功能。需要 MITM，并屏蔽 YouTube 的 QUIC。
+icon: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Icon/YouTube/youtube_01.png
+category: 去广告
+date: 2026-12-11
+homepage: https://github.com/SeekMo/network-proxy-resource
+#!reference: https://github.com/Maasea/sgmodule
+
+# rules 是数组，覆写时默认插入到原配置规则的前面，优先于主配置匹配
+
+rules:
+  # QUIC 屏蔽：拒绝 YouTube 的 UDP 连接，使其回退到可 MITM 的 HTTPS
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,udp)),REJECT
+  - AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,udp)),REJECT
+
+http:
+  mitm:
+    - "*.googlevideo.com"
+    - youtubei.googleapis.com
+    - www.youtube.com
+    - s.youtube.com
+
+  url-rewrite:
+    # 播放初始化：拒绝 Onesie 预加载请求，让 App 改走可过滤广告的 v1/player 接口
+    - ^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack - reject-200
+
+    # 广告统计：广告曝光、点击与播放质量上报
+    - ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
+    - ^https?:\/\/(www|s)\.youtube\.com\/pagead\/ - reject-200
+    - ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
+
+  script:
+    # 响应去广告：删除贴片广告位、信息流与搜索广告、Shorts 广告、Premium 推广入口
+    - match: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch)(\?.*)?$
+      name: youtube-adblock
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 10
+
+script-providers:
+  youtube-adblock:
+    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/CommonJS/YouTube/YouTube_AdBlock.js
+    interval: 86400

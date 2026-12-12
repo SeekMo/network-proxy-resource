@@ -1,0 +1,21 @@
+#!name=YouTube去广告
+#!desc=移除 YouTube 视频贴片广告、首页与搜索信息流广告、Shorts 广告及 Premium 推广入口。只去广告，不解锁后台播放、画中画等会员功能。需要 MITM，并屏蔽 YouTube 的 QUIC。
+#!date=2026-12-11
+#!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Icon/YouTube/youtube_01.png
+#!homepage=https://github.com/SeekMo/network-proxy-resource
+#!reference=https://github.com/Maasea/sgmodule
+
+# QuantumultX 重写资源不能包含分流规则，需在配置文件 [general] 中加入 udp_drop_list = 443 屏蔽 QUIC
+
+hostname = *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com
+
+# 播放初始化：拒绝 Onesie 预加载请求，让 App 改走可过滤广告的 v1/player 接口
+^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack url reject-200
+
+# 广告统计：广告曝光、点击与播放质量上报
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads url reject-200
+^https?:\/\/(www|s)\.youtube\.com\/pagead\/ url reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext url reject-200
+
+# 响应去广告：删除贴片广告位、信息流与搜索广告、Shorts 广告、Premium 推广入口
+^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/CommonJS/YouTube/YouTube_AdBlock.js

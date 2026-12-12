@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""按规则名批量生成各客户端规则目录下的 README.md。
+
+目录约定：<客户端>/Rules/<规则名>/
+  Shadowrocket / Loon / QuantumultX : <规则名>.list
+  Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
+                                      <规则名>_IP.yaml / .list（behavior: ipcidr）
+
+规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
+其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
+可选的 sources（[{name, usage, urls}]）生成「数据来源」一节。
+最后更新时间取规则文件头部的 `# UPDATED:`。
+
+用法：
+  python3 01_scripts/gen_readme.py              # 生成所有规则
+  python3 01_scripts/gen_readme.py AI ...       # 只生成指定规则
+"""
+import json
+import os
+import re
+import sys
+from collections import Counter, OrderedDict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+META_FILE = os.path.join(ROOT, "01_scripts", "rules_meta.json")
+
+REPO, BRANCH = "SeekMo/network-proxy-resource", "main"
+ICON = "{ICON-URL}"
+CLIENTS = ["Shadowrocket", "QuantumultX", "Loon", "Stash"]
+
+# (名称, 用途, 说明, 地址模板)；{p} 为仓库内的文件路径
+MIRRORS = [
+    ("GitHub Raw", "主用", "GitHub 源站，更新最及时", f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{{p}}"),
+    ("jsDelivr CDN", "主用", "jsDelivr 默认节点", f"https://cdn.jsdelivr.net/gh/{REPO}@{BRANCH}/{{p}}"),
+    ("Fastly", "备用", "jsDelivr 的 Fastly 节点", f"https://fastly.jsdelivr.net/gh/{REPO}@{BRANCH}/{{p}}"),
+    ("GCore", "备用", "jsDelivr 的 G-Core 节点", f"https://gcore.jsdelivr.net/gh/{REPO}@{BRANCH}/{{p}}"),
+    ("Cloudflare", "备用", "jsDelivr 的 Cloudflare 节点", f"https://testingcf.jsdelivr.net/gh/{REPO}@{BRANCH}/{{p}}"),
+    ("GHProxy", "备用", "第三方 GitHub 代理，稳定性无保证", f"https://gh-proxy.com/https://raw.githubusercontent.com/{REPO}/{BRANCH}/{{p}}"),
+]
+SRC = MIRRORS[0][3]
+PRIMARY = [m for m in MIRRORS if m[1] == "主用"]
+BACKUP = [m for m in MIRRORS if m[1] == "备用"]
+
+MIRROR_TIP = (
+    "> [!TIP]\n"
+    "> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；"
+    "无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，"
+    "jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。"
+)
+
+
+# ---------------------------------------------------------------- 解析
+
+class RuleFile:
+    def __init__(self, path):
+        self.path = path
+        self.name = os.path.basename(path)
+        self.types = Counter()
+        self.groups = OrderedDict()
+        self.updated = None
+        self.behavior = None
+        self.no_resolve = False
+        self._parse()
+
+    @property
+    def total(self):
+        return sum(self.types.values())
+
+    def _parse(self):
+        cur = None
+        with open(self.path, encoding="utf-8") as fh:
+            for line in fh:
+                s = line.strip()
+                if not s or s == "payload:":
+                    continue
+                m = re.match(r"#\s*([A-Z][A-Z0-9-]*):\s*(.*)$", s)
+                if m:  # 文件头元信息
+                    key, val = m.groups()
+                    if key == "UPDATED":
+                        self.updated = val
+                    elif key == "BEHAVIOR":
+                        self.behavior = val
+                    continue
+                if s.startswith("#"):  # 分组注释
+                    cur = s.lstrip("# ").strip()
+                    self.groups.setdefault(cur, 0)
+                    continue
+                s = s.lstrip("- ").strip("'\"")
+                if self.behavior == "domain":
+                    if s.startswith("+."):
+                        t = "DOMAIN-SUFFIX"
+                    elif s.startswith(".") or "*" in s:
+                        t = "DOMAIN-WILDCARD"
+                    else:
+                        t = "DOMAIN"
+                elif self.behavior == "ipcidr":
+                    t = "IP-CIDR6" if ":" in s else "IP-CIDR"
+                else:
+                    t = s.split(",", 1)[0].strip()
+                    if t.startswith("IP") and s.rstrip().endswith("no-resolve"):
+                        self.no_resolve = True
+                self.types[t] += 1
+                self.groups[cur] = self.groups.get(cur, 0) + 1
+
+
+# ---------------------------------------------------------------- 各客户端
+
+def url(tpl, client, name, fname):
+    return tpl.format(p=f"{client}/Rules/{name}/{fname}")
+
+
+def collect(client, name):
+    """返回 (规则文件列表, 用于统计的文件列表)；目录或文件不存在时返回 None。"""
+    d = os.path.join(ROOT, client, "Rules", name)
+    if not os.path.isdir(d):
+        return None
+    if client == "Stash":
+        files = [f"{name}_{kind}.{ext}" for ext in ("yaml", "list") for kind in ("Domain", "IP")]
+        files = [f for f in files if os.path.isfile(os.path.join(d, f))]
+        yamls = [f for f in files if f.endswith(".yaml")]
+        stat = yamls or files
+    else:
+        files = [f"{name}.list"] if os.path.isfile(os.path.join(d, f"{name}.list")) else []
+        stat = files
+    if not files:
+        return None
+    parsed = {f: RuleFile(os.path.join(d, f)) for f in files}
+    return parsed, stat
+
+
+def section_shadowrocket(name, rf):
+    u = url(SRC, "Shadowrocket", name, f"{name}.list")
+    usage = f"""在配置文件的 `[Rule]` 段中引用，最后一项为策略组名称：
+
+```ini
+[Rule]
+RULE-SET,{u},{name}
+```"""
+    notes = [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    if rf[f"{name}.list"].no_resolve:
+        notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
+    notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
+    return None, usage, notes
+
+
+def section_loon(name, rf):
+    u = url(SRC, "Loon", name, f"{name}.list")
+    usage = f"""在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+
+```ini
+[Remote Rule]
+{u}, policy = {name}, tag = {name}, enabled = true
+```"""
+    notes = [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    if rf[f"{name}.list"].no_resolve:
+        notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
+    notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
+    return None, usage, notes
+
+
+def section_quantumultx(name, rf):
+    u = url(SRC, "QuantumultX", name, f"{name}.list")
+    usage = f"""在配置文件的 `[filter_remote]` 段中引用：
+
+```ini
+[filter_remote]
+{u}, tag = {name}, img-url = {ICON}, force-policy = {name}, update-interval = 604800, opt-parser = false, enabled = true
+```
+
+参数说明：
+
+| 参数 | 说明 |
+| --- | --- |
+| `tag` | 规则名称，按实际配置填写 |
+| `img-url` | 规则图标链接，`{ICON}` 为占位符，按实际配置替换 |
+| `force-policy` | 强制使用的策略组，会替换规则文件内每行指定的策略，按实际配置替换 |
+| `update-interval` | 自动更新间隔，单位秒，固定为 `604800`（7 天） |
+| `opt-parser` | 是否通过资源解析器处理。本规则已是 QuantumultX 原生格式，固定为 `false` |
+| `enabled` | 是否启用，固定为 `true` |"""
+    notes = [f"QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `{name}`，引用时请务必通过 `force-policy` 指定实际策略组。"]
+    types = rf[f"{name}.list"].types
+    if any(t.startswith("IP") or t == "GEOIP" for t in types):
+        notes += [
+            "QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。",
+            f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{name} 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。",
+        ]
+    return None, usage, notes
+
+
+def section_stash(name, rf):
+    low = name.lower()
+    has = lambda kind, ext: f"{name}_{kind}.{ext}" in rf
+    kinds = [k for k in ("Domain", "IP") if has(k, "yaml") or has(k, "list")]
+    behavior = {"Domain": "domain", "IP": "ipcidr"}
+
+    def block(ext, fmt):
+        providers, rules = [], []
+        for k in kinds:
+            if not has(k, ext):
+                continue
+            pid = f"{low}-{k.lower()}"
+            providers.append(f"""  {pid}:
+    type: http
+    behavior: {behavior[k]}
+    format: {fmt}
+    url: {url(SRC, "Stash", name, f"{name}_{k}.{ext}")}
+    path: ./rules/{name}_{k}.{ext}
+    interval: 86400""")
+            rules.append(f"  - RULE-SET, {pid}, {name}" + (", no-resolve" if k == "IP" else ""))
+        return "```yaml\nrule-providers:\n" + "\n\n".join(providers) + "\n\nrules:\n" + "\n".join(rules) + "\n```"
+
+    fmts = [(ext, fmt, title) for ext, fmt, title in (("yaml", "yaml", "YAML 格式"), ("list", "text", "TEXT 格式"))
+            if any(has(k, ext) for k in kinds)]
+    intro = "在配置文件中通过 `rule-providers` 引用，并在 `rules` 中使用 `RULE-SET`。"
+    if len(fmts) > 1:
+        intro += "YAML 与 TEXT 两种格式任选其一，`format` 与 `path` 的扩展名需与所选文件一致。"
+    usage = [intro, ""]
+    for i, (ext, fmt, title) in enumerate(fmts):
+        if i == 0:
+            if len(fmts) > 1:
+                usage += [f"**{title}**", ""]
+            usage += [block(ext, fmt), ""]
+        else:
+            usage += [f"<details>\n<summary><b>{title}</b>（点击展开）</summary>", "", block(ext, fmt), "", "</details>", ""]
+    usage.append("""参数说明：
+
+| 参数 | 说明 |
+| --- | --- |
+| `type` | 规则集来源，远程文件为 `http` |
+| `behavior` | 规则集类型，必须与文件内容一致：域名文件为 `domain`，IP 文件为 `ipcidr` |
+| `format` | 文件格式：`.yaml` 文件（首行 `payload:`）填 `yaml`，`.list` 文件（每行一条）填 `text` |
+| `url` | 规则文件链接，可替换为下方「规则链接」中的其它地址 |
+| `path` | 规则集在本地的缓存路径，每个规则集需唯一 |
+| `interval` | 自动更新间隔，单位秒，`86400` 为 1 天 |""")
+
+    diff = []
+    if "Domain" in kinds:
+        names = " / ".join(f"`{name}_Domain.{e}`" for e in ("yaml", "list") if has("Domain", e))
+        diff.append(f"{names}：`behavior: domain`，仅包含域名，`+.` 前缀匹配域名本身及其所有子域名（等同 `DOMAIN-SUFFIX`），无前缀为精确匹配（等同 `DOMAIN`）。")
+    if "IP" in kinds:
+        names = " / ".join(f"`{name}_IP.{e}`" for e in ("yaml", "list") if has("IP", e))
+        diff.append(f"{names}：`behavior: ipcidr`，仅包含 IP 段，`no-resolve` 需要写在 `RULE-SET` 那一行。")
+    if len(fmts) > 1:
+        diff.append("`.yaml` 与 `.list` 内容完全相同，仅格式不同：`.yaml` 为 YAML 格式（`payload:` 列表），`.list` 为纯文本格式（每行一条），任选其一即可。")
+    diff.append("相比 `classical`，`domain` / `ipcidr` 类型使用域名树、前缀树匹配，性能更好、内存占用更低。")
+
+    notes = []
+    if len(kinds) > 1:
+        notes += [
+            "域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。",
+            f"`{low}-domain` 建议放在 `{low}-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。",
+        ]
+    else:
+        notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")
+    notes.append(f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
+    return diff, "\n".join(usage).rstrip(), notes
+
+
+SECTIONS = {
+    "Shadowrocket": section_shadowrocket,
+    "QuantumultX": section_quantumultx,
+    "Loon": section_loon,
+    "Stash": section_stash,
+}
+
+
+# ---------------------------------------------------------------- README
+
+TYPE_ORDER = [
+    "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-WILDCARD", "DOMAIN-KEYWORD",
+    "HOST", "HOST-SUFFIX", "HOST-WILDCARD", "HOST-KEYWORD",
+    "IP-CIDR", "IP-CIDR6", "IP6-CIDR", "IP-ASN", "GEOIP",
+]
+
+
+def sort_types(types):
+    rank = {t: i for i, t in enumerate(TYPE_ORDER)}
+    return OrderedDict(sorted(types.items(), key=lambda kv: rank.get(kv[0], len(rank))))
+
+
+def stats_table(types):
+    rows = ["| 类型 | 数量(条) |", "| --- | --- |"]
+    rows += [f"| {t} | {n} |" for t, n in sort_types(types).items()]
+    rows.append(f"| TOTAL | {sum(types.values())} |")
+    return "\n".join(rows)
+
+
+def groups_table(groups, notes):
+    rows = ["| 分类 | 数量(条) | 说明 |", "| --- | --- | --- |"]
+    rows += [f"| {g} | {n} | {notes.get(g, '')} |" for g, n in groups.items()]
+    return "\n".join(rows)
+
+
+def build(client, name, meta):
+    found = collect(client, name)
+    if not found:
+        return None
+    rf, stat = found
+    types, groups = Counter(), OrderedDict()
+    for f in stat:
+        types.update(rf[f].types)
+        for g, n in rf[f].groups.items():
+            if g is not None:
+                groups[g] = groups.get(g, 0) + n
+    updated = max((rf[f].updated for f in stat if rf[f].updated), default="未知")
+    diff, usage, notes = SECTIONS[client](name, rf)
+    notes = notes + meta.get("notes", {}).get(client, [])
+
+    parts = [f"# {name}", ""]
+    if meta.get("description"):
+        parts += [f"> {meta['description']}", ""]
+    parts += ["## 规则信息", "", "| 项目 | 内容 |", "| --- | --- |",
+              f"| 名称 | {name} |",
+              f"| 类型 | {client} 分流规则 |",
+              f"| 最后更新时间 | `{updated}` |",
+              "| 规则文件 | " + "<br>".join(f"[{f}](./{f})" for f in rf) + " |", ""]
+    parts += ["## 规则统计", "", stats_table(types), ""]
+    if groups:
+        parts += ["### 分类统计", "", groups_table(groups, meta.get("groups", {})), ""]
+
+    if meta.get("sources"):
+        parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
+                  "| 来源 | 用途 | 地址 |", "| --- | --- | --- |"]
+        for s in meta["sources"]:
+            links = "<br>".join(f"<{u}>" for u in s["urls"])
+            parts.append(f"| {s['name']} | {s['usage']} | {links} |")
+        parts.append("")
+
+    parts += [f"## {client}", ""]
+    if diff:
+        parts += ["### 文件区别", ""] + [f"- {x}" for x in diff] + [""]
+    parts += ["### 使用说明", "", usage, "", "### 注意事项", ""]
+    parts += [f"- {x}" for x in notes] + [""]
+
+    parts += ["## 规则链接", "", MIRROR_TIP, ""]
+    parts += ["| 线路 | 用途 | 说明 |", "| --- | --- | --- |"]
+    parts += [f"| {label} | {role} | {desc} |" for label, role, desc, _ in MIRRORS]
+    parts.append("")
+    for f in rf:
+        parts += [f"### 📄 {f}", ""]
+        for label, _, _, tpl in PRIMARY:
+            parts += [f"**{label}**", "", "```", url(tpl, client, name, f), "```", ""]
+        if BACKUP:
+            names = " / ".join(m[0] for m in BACKUP)
+            parts += ["<details>", f"<summary>备用线路（{names}）</summary>", ""]
+            for label, _, _, tpl in BACKUP:
+                parts += [f"**{label}**", "", "```", url(tpl, client, name, f), "```", ""]
+            parts += ["</details>", ""]
+    return "\n".join(parts).rstrip("\n") + "\n", types
+
+
+def all_rule_names():
+    names = set()
+    for c in CLIENTS:
+        d = os.path.join(ROOT, c, "Rules")
+        if os.path.isdir(d):
+            names.update(n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)))
+    return sorted(names)
+
+
+def main(argv):
+    with open(META_FILE, encoding="utf-8") as fh:
+        metas = json.load(fh)
+    names = argv or all_rule_names()
+    if not names:
+        print("没有找到任何规则目录")
+        return 1
+    failed = False
+    for name in names:
+        meta = metas.get(name, {})
+        if not meta:
+            print(f"[提示] {name}：rules_meta.json 中没有该规则的描述，README 将不含简介和分类说明")
+        done = 0
+        for client in CLIENTS:
+            res = build(client, name, meta)
+            if res is None:
+                print(f"[跳过] {client}/Rules/{name}/：目录或规则文件不存在")
+                continue
+            content, types = res
+            path = os.path.join(ROOT, client, "Rules", name, "README.md")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(content)
+            done += 1
+            summary = ", ".join(f"{t} {n}" for t, n in sort_types(types).items())
+            print(f"[完成] {client}/Rules/{name}/README.md  ({summary}, TOTAL {sum(types.values())})")
+        if not done:
+            print(f"[错误] {name}：没有任何客户端的规则文件")
+            failed = True
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
