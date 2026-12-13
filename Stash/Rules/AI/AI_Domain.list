@@ -1,10 +1,10 @@
 # NAME: AI
-# UPDATED: 2026-12-12
+# UPDATED: 2026-12-13
 # BEHAVIOR: domain
 # FORMAT: text
-# DOMAIN: 53
-# DOMAIN-SUFFIX: 222
-# TOTAL: 275
+# DOMAIN: 59
+# DOMAIN-SUFFIX: 227
+# TOTAL: 286
 
 # OpenAI（ChatGPT/Sora/Codex）
 +.openai.com
@@ -62,6 +62,7 @@ anthropic.com.cdn.cloudflare.net
 +.generativeai.google
 +.antigravity.google
 +.antigravity-unleash.goog
++.antigravity.google.com
 +.notebooklm.google
 +.notebook.google
 +.jules.google
@@ -94,6 +95,12 @@ ai.google.dev
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients6.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
+alkalicore-pa.clients.google.com
+alkalimakersuite-pa.clients.google.com
+webchannel-alkalimakersuite-pa.clients.google.com
+aicode.clients.google.com
+aicode.clients6.google.com
+antigravity.static.usercontent.goog
 geminiweb-pa.clients.google.com
 geminiweb-pa.clients6.google.com
 appsgenaiserver-pa.clients.google.com
@@ -144,6 +151,7 @@ node.hatch.one
 +.copilot-stg.com
 +.copilot.cloud.microsoft
 +.copilot.microsoft.com
++.ai.azure.com
 +.edgeservices.bing.com
 sydney.bing.com
 copilot-proxy.githubusercontent.com
@@ -197,6 +205,7 @@ ppl-ai-file-upload.s3.amazonaws.com
 +.dola.com
 +.qwen.ai
 +.qwenlm.ai
++.qwen.com
 +.qoder.com
 +.kimi.ai
 +.moonshot.ai
@@ -211,6 +220,8 @@ ppl-ai-file-upload.s3.amazonaws.com
 +.groq.com
 +.cohere.com
 +.cohere.ai
++.together.ai
++.together.xyz
 +.elevenlabs.io
 +.elevenlabs.com
 +.elevenlabsusercontent.com

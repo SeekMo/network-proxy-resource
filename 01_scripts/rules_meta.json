@@ -20,18 +20,19 @@
       },
       {
         "name": "blackmatrix7/ios_rule_script",
-        "usage": "域名、关键字、ASN 参考（Shadowrocket / QuantumultX / Loon 三份内容相同）",
+        "usage": "域名、关键字、ASN 参考（按 Shadowrocket / QuantumultX / Loon / Stash 顺序列出，Stash 取 Clash 版本）",
         "urls": [
-          "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/Telegram/Telegram.list",
-          "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/QuantumultX/Telegram/Telegram.list",
-          "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Telegram/Telegram.list"
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list"
         ]
       },
       {
-        "name": "MetaCubeX/meta-rules-dat（geosite:telegram）",
+        "name": "MetaCubeX/meta-rules-dat",
         "usage": "域名参考",
         "urls": [
-          "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.list"
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list"
         ]
       },
       {
@@ -50,14 +51,14 @@
     }
   },
   "AI": {
-    "description": "整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 iab0x00、ddgksf2013、fmz200、MetaCubeX 的 AI 规则合并去重；只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。",
+    "description": "整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重；只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。",
     "groups": {
       "OpenAI（ChatGPT/Sora/Codex）": "ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证",
       "Anthropic（Claude/Claude Code）": "Claude 网页 / App / API、Claude Code、MCP，及 Anthropic 自有 IP 段",
       "Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs）": "Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API",
       "xAI（Grok/Cursor）": "Grok、x.ai、Grokipedia，以及 Cursor",
       "Meta（Meta AI/Muse/Llama）": "Meta AI、Muse、Llama 及其实时语音、图片生成接口",
-      "Microsoft（Copilot/GitHub Copilot）": "Microsoft Copilot、Edge 侧边栏 Copilot、GitHub Copilot",
+      "Microsoft（Copilot/GitHub Copilot）": "Microsoft Copilot、Edge 侧边栏 Copilot、GitHub Copilot、Azure AI Foundry",
       "Apple（Apple Intelligence）": "Apple Intelligence、Siri 与 ChatGPT 扩展所需的中继与验证域名",
       "Perplexity": "Perplexity 及其图片、文件上传存储",
       "Mistral": "Mistral AI（Le Chat、控制台、API）",
@@ -66,46 +67,65 @@
       "Cognition（Devin/Windsurf/DeepWiki）": "Devin、Windsurf（原 Codeium）、DeepWiki",
       "JetBrains AI": "JetBrains AI Assistant",
       "国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）": "字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版",
-      "其它AI服务": "Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具",
+      "其它AI服务": "Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具",
       "通用依赖（登录验证/支付/客服/监控）": "多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计"
     },
     "sources": [
       {
-        "name": "iab0x00/ProxyRules（AI）",
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "OpenAI、Anthropic、Google Gemini 分组与其它 AI 服务的主要依据",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list",
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list",
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list",
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-chat-!cn.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
         "usage": "各厂商域名参考",
         "urls": [
-          "https://cdn.jsdelivr.net/gh/iab0x00/ProxyRules@main/Rule/AI.txt"
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list"
         ]
       },
       {
-        "name": "iab0x00/ProxyRules（Apple Intelligence）",
-        "usage": "Apple 分组的主要依据",
+        "name": "LM-Firefly/Rules",
+        "usage": "OpenAI 域名参考",
         "urls": [
-          "https://cdn.jsdelivr.net/gh/iab0x00/ProxyRules@main/Rule/AppleIntelligence.txt"
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/OpenAI.list"
         ]
       },
       {
-        "name": "ddgksf2013（Ai.yaml）",
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "OpenAI、Anthropic、Gemini、Copilot、JetBrains 域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OpenAI/OpenAI.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Anthropic/Anthropic.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Gemini/Gemini.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Jetbrains/Jetbrains.yaml",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list"
+        ]
+      },
+      {
+        "name": "ddgksf2013",
         "usage": "各厂商域名与通用依赖参考",
         "urls": [
           "https://ddgksf2013.top/filter/Ai.yaml"
         ]
       },
       {
-        "name": "fmz200/wool_scripts（Loon AI.list）",
-        "usage": "各厂商域名与 Anthropic IP 段参考",
+        "name": "iab0x00/ProxyRules",
+        "usage": "AI：各厂商域名参考；Apple Intelligence：Apple 分组的主要依据",
         "urls": [
-          "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list"
+          "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AI.txt",
+          "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AppleIntelligence.txt"
         ]
       },
       {
-        "name": "MetaCubeX/meta-rules-dat（geosite）",
-        "usage": "OpenAI、Anthropic、Google Gemini 分组与其它 AI 服务的主要依据",
+        "name": "fmz200/wool_scripts",
+        "usage": "各厂商域名与 Anthropic IP 段参考",
         "urls": [
-          "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.list",
-          "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/anthropic.list",
-          "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-gemini.list",
-          "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-chat-!cn.list"
+          "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list"
         ]
       },
       {

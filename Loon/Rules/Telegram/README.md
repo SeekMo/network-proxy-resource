@@ -39,12 +39,12 @@
 
 更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。
 
-| 来源 | 用途 | 地址 |
-| --- | --- | --- |
-| Telegram 官方 IP 段 | IPv4 / IPv6 段的主要依据 | <https://core.telegram.org/resources/cidr.txt> |
-| blackmatrix7/ios_rule_script | 域名、关键字、ASN 参考（Shadowrocket / QuantumultX / Loon 三份内容相同） | <https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/Telegram/Telegram.list><br><https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/QuantumultX/Telegram/Telegram.list><br><https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Telegram/Telegram.list> |
-| MetaCubeX/meta-rules-dat（geosite:telegram） | 域名参考 | <https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.list> |
-| RIPEstat | 核对 ASN 持有人与实际公告的 IP 段，剔除不属于 Telegram 的条目（把 AS 号替换成 44907 / 59930 / 62014 / 62041 / 211157） | <https://stat.ripe.net/data/as-overview/data.json?resource=AS62041><br><https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS62041> |
+| 来源 | 地址 |
+| --- | --- |
+| Telegram 官方 IP 段 | <https://core.telegram.org/resources/cidr.txt> |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list> |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list> |
+| RIPEstat | <https://stat.ripe.net/data/as-overview/data.json?resource=AS62041><br><https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS62041> |
 
 ## Loon
 

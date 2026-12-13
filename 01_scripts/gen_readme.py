@@ -8,7 +8,8 @@
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
-可选的 sources（[{name, usage, urls}]）生成「数据来源」一节。
+可选的 sources（[{name, usage, urls, link}]）生成「数据来源」一节（表格只列来源与地址，
+usage 仅作维护备注，不写入 README）。
 最后更新时间取规则文件头部的 `# UPDATED:`。
 
 用法：
@@ -104,6 +105,18 @@ class RuleFile:
 
 
 # ---------------------------------------------------------------- 各客户端
+
+def source_name(s):
+    """来源名称：有 link 字段时用它；否则从 GitHub Raw 地址推出仓库主页；都没有则不加链接。"""
+    link = s.get("link")
+    if not link:
+        for u in s["urls"]:
+            m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u)
+            if m:
+                link = f"https://github.com/{m.group(1)}/{m.group(2)}"
+                break
+    return f"[{s['name']}]({link})" if link else s["name"]
+
 
 def url(tpl, client, name, fname):
     return tpl.format(p=f"{client}/Rules/{name}/{fname}")
@@ -320,10 +333,10 @@ def build(client, name, meta):
 
     if meta.get("sources"):
         parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
-                  "| 来源 | 用途 | 地址 |", "| --- | --- | --- |"]
+                  "| 来源 | 地址 |", "| --- | --- |"]
         for s in meta["sources"]:
             links = "<br>".join(f"<{u}>" for u in s["urls"])
-            parts.append(f"| {s['name']} | {s['usage']} | {links} |")
+            parts.append(f"| {source_name(s)} | {links} |")
         parts.append("")
 
     parts += [f"## {client}", ""]

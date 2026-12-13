@@ -17,7 +17,7 @@
 
 | 名称 | Shadowrocket | QuantumultX | Loon | Stash |
 | --- | --- | --- | --- | --- |
-| AI | [284 条](./Shadowrocket/Rules/AI/README.md) | [284 条](./QuantumultX/Rules/AI/README.md) | [284 条](./Loon/Rules/AI/README.md) | [278 条](./Stash/Rules/AI/README.md) |
+| AI | [295 条](./Shadowrocket/Rules/AI/README.md) | [295 条](./QuantumultX/Rules/AI/README.md) | [295 条](./Loon/Rules/AI/README.md) | [289 条](./Stash/Rules/AI/README.md) |
 | Telegram | [48 条](./Shadowrocket/Rules/Telegram/README.md) | [48 条](./QuantumultX/Rules/Telegram/README.md) | [48 条](./Loon/Rules/Telegram/README.md) | [42 条](./Stash/Rules/Telegram/README.md) |
 
 ## 模块 / 插件 / 重写 / 覆写

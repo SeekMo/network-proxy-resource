@@ -1,12 +1,12 @@
 # NAME: AI
-# UPDATED: 2026-12-12
-# HOST: 53
-# HOST-SUFFIX: 222
+# UPDATED: 2026-12-13
+# HOST: 59
+# HOST-SUFFIX: 227
 # HOST-WILDCARD: 4
 # HOST-KEYWORD: 2
 # IP-CIDR: 2
 # IP6-CIDR: 1
-# TOTAL: 284
+# TOTAL: 295
 # POLICY: AI（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # OpenAI（ChatGPT/Sora/Codex）
@@ -71,6 +71,7 @@ HOST-SUFFIX,deepmind.com,AI
 HOST-SUFFIX,generativeai.google,AI
 HOST-SUFFIX,antigravity.google,AI
 HOST-SUFFIX,antigravity-unleash.goog,AI
+HOST-SUFFIX,antigravity.google.com,AI
 HOST-SUFFIX,notebooklm.google,AI
 HOST-SUFFIX,notebook.google,AI
 HOST-SUFFIX,jules.google,AI
@@ -103,6 +104,12 @@ HOST,ai.google.dev,AI
 HOST,alkalicore-pa.clients6.google.com,AI
 HOST,alkalimakersuite-pa.clients6.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
+HOST,alkalicore-pa.clients.google.com,AI
+HOST,alkalimakersuite-pa.clients.google.com,AI
+HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
+HOST,aicode.clients.google.com,AI
+HOST,aicode.clients6.google.com,AI
+HOST,antigravity.static.usercontent.goog,AI
 HOST,geminiweb-pa.clients.google.com,AI
 HOST,geminiweb-pa.clients6.google.com,AI
 HOST,appsgenaiserver-pa.clients.google.com,AI
@@ -153,6 +160,7 @@ HOST-SUFFIX,copilot.com,AI
 HOST-SUFFIX,copilot-stg.com,AI
 HOST-SUFFIX,copilot.cloud.microsoft,AI
 HOST-SUFFIX,copilot.microsoft.com,AI
+HOST-SUFFIX,ai.azure.com,AI
 HOST-SUFFIX,edgeservices.bing.com,AI
 HOST,sydney.bing.com,AI
 HOST,copilot-proxy.githubusercontent.com,AI
@@ -209,6 +217,7 @@ HOST-SUFFIX,ciciaicdn.com,AI
 HOST-SUFFIX,dola.com,AI
 HOST-SUFFIX,qwen.ai,AI
 HOST-SUFFIX,qwenlm.ai,AI
+HOST-SUFFIX,qwen.com,AI
 HOST-SUFFIX,qoder.com,AI
 HOST-SUFFIX,kimi.ai,AI
 HOST-SUFFIX,moonshot.ai,AI
@@ -223,6 +232,8 @@ HOST-SUFFIX,cerebras.ai,AI
 HOST-SUFFIX,groq.com,AI
 HOST-SUFFIX,cohere.com,AI
 HOST-SUFFIX,cohere.ai,AI
+HOST-SUFFIX,together.ai,AI
+HOST-SUFFIX,together.xyz,AI
 HOST-SUFFIX,elevenlabs.io,AI
 HOST-SUFFIX,elevenlabs.com,AI
 HOST-SUFFIX,elevenlabsusercontent.com,AI
