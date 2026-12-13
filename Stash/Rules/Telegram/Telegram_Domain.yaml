@@ -1,10 +1,9 @@
 # NAME: Telegram
-# UPDATED: 2026-12-12
+# UPDATED: 2026-12-13
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 25
-# TOTAL: 27
+# DOMAIN-SUFFIX: 29
+# TOTAL: 29
 
 payload:
   # 核心与生态
@@ -36,6 +35,8 @@ payload:
   - '+.fragment.com'
   - '+.ton.org'
   - '+.toncenter.com'
+  - '+.walletbot.me'
   # 第三方客户端
-  - 'api.imem.app'
-  - 'api.swiftgram.app'
+  - '+.imem.app'
+  - '+.swiftgram.app'
+  - '+.iturrit.com'

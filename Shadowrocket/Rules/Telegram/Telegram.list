@@ -1,12 +1,11 @@
 # NAME: Telegram
-# UPDATED: 2026-12-12
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 25
+# UPDATED: 2026-12-13
+# DOMAIN-SUFFIX: 29
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 10
 # IP-CIDR6: 5
 # IP-ASN: 5
-# TOTAL: 48
+# TOTAL: 50
 
 # 核心与生态
 DOMAIN-SUFFIX,telegram.org
@@ -37,9 +36,11 @@ DOMAIN-SUFFIX,usercontent.dev
 DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,ton.org
 DOMAIN-SUFFIX,toncenter.com
+DOMAIN-SUFFIX,walletbot.me
 # 第三方客户端
-DOMAIN,api.imem.app
-DOMAIN,api.swiftgram.app
+DOMAIN-SUFFIX,imem.app
+DOMAIN-SUFFIX,swiftgram.app
+DOMAIN-SUFFIX,iturrit.com
 DOMAIN-KEYWORD,nicegram
 # IP段
 IP-CIDR,91.105.192.0/23,no-resolve

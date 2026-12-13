@@ -1,6 +1,6 @@
 # Telegram
 
-> Telegram 相关服务的分流规则，覆盖 Telegram 官方域名、短链、Telegraph、CDN 与文件下载、Fragment 与 TON，以及常见第三方客户端接口，并收录 Telegram 官方公布的 IP 段与其自有 ASN。由 blackmatrix7 与 MetaCubeX（geosite:telegram）两份规则合并去重，IP 段以 Telegram 官方 cidr.txt 与 RIPE 公告数据为准。
+> Telegram 相关服务的分流规则，覆盖 Telegram 官方域名、短链、Telegraph、CDN 与文件下载、Fragment 与 TON，以及常见第三方客户端接口，并收录 Telegram 官方公布的 IP 段与其自有 ASN。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、Moli-X、iab0x00、jnlaoshu、Semporia 的规则合并去重，IP 段以 Telegram 官方 cidr.txt 与 RIPE 公告数据为准。
 
 ## 规则信息
 
@@ -8,18 +8,17 @@
 | --- | --- |
 | 名称 | Telegram |
 | 类型 | Stash 分流规则 |
-| 最后更新时间 | `2026-12-12` |
+| 最后更新时间 | `2026-12-13` |
 | 规则文件 | [Telegram_Domain.yaml](./Telegram_Domain.yaml)<br>[Telegram_IP.yaml](./Telegram_IP.yaml)<br>[Telegram_Domain.list](./Telegram_Domain.list)<br>[Telegram_IP.list](./Telegram_IP.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 2 |
-| DOMAIN-SUFFIX | 25 |
+| DOMAIN-SUFFIX | 29 |
 | IP-CIDR | 10 |
 | IP-CIDR6 | 5 |
-| TOTAL | 42 |
+| TOTAL | 44 |
 
 ### 分类统计
 
@@ -28,8 +27,8 @@
 | 核心与生态 | 16 | telegram.org、t.me、桌面版下载、开发者平台、竞赛与评论插件、广告平台等官方域名 |
 | Telegraph | 3 | Telegraph 文章发布平台及其短域名 |
 | CDN与文件 | 3 | Telegram 专用 CDN 与用户内容域名 |
-| Fragment与TON | 3 | Fragment 用户名与号码交易平台、TON 区块链及钱包接口 |
-| 第三方客户端 | 2 | iMe、Swiftgram、Nicegram 等第三方客户端接口 |
+| Fragment与TON | 4 | Fragment 用户名与号码交易平台、TON 区块链及钱包接口、Telegram 内置钱包 Wallet |
+| 第三方客户端 | 3 | iMe、Swiftgram、Turrit、Nicegram 等第三方客户端 |
 | IP段 | 15 | Telegram 官方公布的 IPv4 / IPv6 段 |
 
 ## Stash

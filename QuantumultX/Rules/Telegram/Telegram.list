@@ -1,12 +1,11 @@
 # NAME: Telegram
-# UPDATED: 2026-12-12
-# HOST: 2
-# HOST-SUFFIX: 25
+# UPDATED: 2026-12-13
+# HOST-SUFFIX: 29
 # HOST-KEYWORD: 1
 # IP-CIDR: 10
 # IP6-CIDR: 5
 # IP-ASN: 5
-# TOTAL: 48
+# TOTAL: 50
 # POLICY: Telegram（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 核心与生态
@@ -38,9 +37,11 @@ HOST-SUFFIX,usercontent.dev,Telegram
 HOST-SUFFIX,fragment.com,Telegram
 HOST-SUFFIX,ton.org,Telegram
 HOST-SUFFIX,toncenter.com,Telegram
+HOST-SUFFIX,walletbot.me,Telegram
 # 第三方客户端
-HOST,api.imem.app,Telegram
-HOST,api.swiftgram.app,Telegram
+HOST-SUFFIX,imem.app,Telegram
+HOST-SUFFIX,swiftgram.app,Telegram
+HOST-SUFFIX,iturrit.com,Telegram
 HOST-KEYWORD,nicegram,Telegram
 # IP段
 IP-CIDR,91.105.192.0/23,Telegram
