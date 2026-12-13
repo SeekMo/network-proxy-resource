@@ -331,14 +331,6 @@ def build(client, name, meta):
     if groups:
         parts += ["### 分类统计", "", groups_table(groups, meta.get("groups", {})), ""]
 
-    if meta.get("sources"):
-        parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
-                  "| 来源 | 地址 |", "| --- | --- |"]
-        for s in meta["sources"]:
-            links = "<br>".join(f"<{u}>" for u in s["urls"])
-            parts.append(f"| {source_name(s)} | {links} |")
-        parts.append("")
-
     parts += [f"## {client}", ""]
     if diff:
         parts += ["### 文件区别", ""] + [f"- {x}" for x in diff] + [""]
@@ -359,6 +351,14 @@ def build(client, name, meta):
             for label, _, _, tpl in BACKUP:
                 parts += [f"**{label}**", "", "```", url(tpl, client, name, f), "```", ""]
             parts += ["</details>", ""]
+
+    if meta.get("sources"):
+        parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
+                  "| 来源 | 地址 |", "| --- | --- |"]
+        for s in meta["sources"]:
+            links = "<br>".join(f"<{u}>" for u in s["urls"])
+            parts.append(f"| {source_name(s)} | {links} |")
+        parts.append("")
     return "\n".join(parts).rstrip("\n") + "\n", types
 
 
