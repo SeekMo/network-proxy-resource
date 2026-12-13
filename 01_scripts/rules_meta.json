@@ -12,13 +12,6 @@
     },
     "sources": [
       {
-        "name": "Telegram 官方 IP 段",
-        "usage": "IPv4 / IPv6 段的主要依据",
-        "urls": [
-          "https://core.telegram.org/resources/cidr.txt"
-        ]
-      },
-      {
         "name": "MetaCubeX/meta-rules-dat",
         "usage": "域名（geosite）与 IP 段（geoip）参考",
         "urls": [
@@ -42,12 +35,9 @@
       },
       {
         "name": "blackmatrix7/ios_rule_script",
-        "usage": "域名、关键字、ASN 参考（按 Shadowrocket / QuantumultX / Loon / Stash 顺序列出，Stash 取 Clash 版本）",
+        "usage": "域名、关键字、ASN 参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
         "urls": [
-          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list",
-          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list",
-          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list",
-          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list"
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list"
         ]
       },
       {
@@ -62,6 +52,27 @@
         "usage": "域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Telegram.txt"
+        ]
+      },
+      {
+        "name": "jnlaoshu/MySelf",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Shadowrocket/Rule/Telegram.list"
+        ]
+      },
+      {
+        "name": "Semporia/Loon",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/Semporia/Loon/master/Rule/Telegram.list"
+        ]
+      },
+      {
+        "name": "Telegram 官方 IP 段",
+        "usage": "IPv4 / IPv6 段的主要依据",
+        "urls": [
+          "https://core.telegram.org/resources/cidr.txt"
         ]
       },
       {

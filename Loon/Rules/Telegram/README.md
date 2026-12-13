@@ -41,13 +41,15 @@
 
 | 来源 | 地址 |
 | --- | --- |
-| Telegram 官方 IP 段 | <https://core.telegram.org/resources/cidr.txt> |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list> |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list> |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list> |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list> |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list> |
 | [Moli-X/Tool](https://github.com/Moli-X/Tool) | <https://raw.githubusercontent.com/Moli-X/Tool/X/Shadowrocket/Rules/Telegram.list> |
 | [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Telegram.txt> |
+| [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) | <https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Shadowrocket/Rule/Telegram.list> |
+| [Semporia/Loon](https://github.com/Semporia/Loon) | <https://raw.githubusercontent.com/Semporia/Loon/master/Rule/Telegram.list> |
+| Telegram 官方 IP 段 | <https://core.telegram.org/resources/cidr.txt> |
 | RIPEstat | <https://stat.ripe.net/data/as-overview/data.json?resource=AS62041><br><https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS62041> |
 
 ## Loon

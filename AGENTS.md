@@ -99,7 +99,7 @@ python3 01_scripts/gen_readme.py AI         # 只生成指定规则
 
 - 规则统计、「规则信息」中的文件链接、`no-resolve` 相关说明从规则文件解析（README 不单独列「规则文件」一节）；最后更新时间取文件头的 `# UPDATED:`。
 - 规则简介、分组说明、某客户端额外的注意事项写在 `01_scripts/rules_meta.json`（`description`、`groups`、`notes.<客户端>`）。
-- 规则参考的上游地址写在 `rules_meta.json` 的 `sources`（`[{name, usage, urls}]`），生成 README 的「数据来源」一节；表格只列「来源」与「地址」，`usage` 仅作维护备注，不写入 README。同一仓库按客户端提供多份地址时，按 Shadowrocket → QuantumultX → Loon → Stash 的顺序排列。GitHub 上的来源一律写成 `https://raw.githubusercontent.com/<用户>/<仓库>/<分支>/<路径>` 源站地址，不用 jsDelivr 等 CDN 地址。「来源」名称自动链接到 GitHub 仓库主页（从 Raw 地址推出）；非 GitHub 来源如需链接，在该条来源中加 `link` 字段。用户要求更新某条规则时，先读该规则的 `sources`，逐个重新检索、合并去重，并按「整理规则」的要求核对后再改规则文件；新的参考来源也补进 `sources`。
+- 规则参考的上游地址写在 `rules_meta.json` 的 `sources`（`[{name, usage, urls}]`），生成 README 的「数据来源」一节；表格只列「来源」与「地址」，`usage` 仅作维护备注，不写入 README。GitHub 上的来源一律写成 `https://raw.githubusercontent.com/<用户>/<仓库>/<分支>/<路径>` 源站地址，不用 jsDelivr 等 CDN 地址。同一仓库为同一应用提供多个客户端版本、内容相同时（如 blackmatrix7/ios_rule_script 的 Telegram、X、TikTok 等），只收录 Shadowrocket 版一个地址，不重复列出其它客户端；AI 这类按厂商拆成多个应用（OpenAI、Anthropic、Gemini 等）的，每个应用各收录一个地址。「来源」名称自动链接到 GitHub 仓库主页（从 Raw 地址推出）；非 GitHub 来源如需链接，在该条来源中加 `link` 字段。用户要求更新某条规则时，先读该规则的 `sources`，逐个重新检索、合并去重，并按「整理规则」的要求核对后再改规则文件；新的参考来源也补进 `sources`。
 - 使用说明中的示例统一用 GitHub Raw 源站地址，策略组写成规则名、QuantumultX 图标写成 `{ICON-URL}` 占位符，仅作格式示范。
 - 规则链接共 6 条线路：GitHub Raw、jsDelivr CDN 为主用，直接展示；Fastly / GCore / Cloudflare（jsDelivr 其它节点）与 GHProxy 为备用，收在 `<details>` 折叠中。
 - 仓库地址、镜像线路、各客户端的说明文案都在 `gen_readme.py` 顶部常量与 `section_*` 函数中修改。
