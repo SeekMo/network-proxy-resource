@@ -19,6 +19,28 @@
         ]
       },
       {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名（geosite）与 IP 段（geoip）参考",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list",
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list"
+        ]
+      },
+      {
         "name": "blackmatrix7/ios_rule_script",
         "usage": "域名、关键字、ASN 参考（按 Shadowrocket / QuantumultX / Loon / Stash 顺序列出，Stash 取 Clash 版本）",
         "urls": [
@@ -29,10 +51,17 @@
         ]
       },
       {
-        "name": "MetaCubeX/meta-rules-dat",
-        "usage": "域名参考",
+        "name": "Moli-X/Tool",
+        "usage": "域名与 IP 段参考",
         "urls": [
-          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list"
+          "https://raw.githubusercontent.com/Moli-X/Tool/X/Shadowrocket/Rules/Telegram.list"
+        ]
+      },
+      {
+        "name": "iab0x00/ProxyRules",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Telegram.txt"
         ]
       },
       {
