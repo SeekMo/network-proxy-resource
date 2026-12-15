@@ -52,7 +52,7 @@
 
 ```ini
 [filter_remote]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/AI/AI.list, tag = AI, img-url = {ICON-URL}, force-policy = AI, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/AI.list, tag = AI, img-url = {ICON-URL}, force-policy = AI, update-interval = 604800, opt-parser = false, enabled = true
 ```
 
 参数说明：
@@ -92,13 +92,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/AI/AI.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/AI.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/AI/AI.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/AI.list
 ```
 
 <details>
@@ -107,25 +107,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/AI/AI.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/AI.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/AI/AI.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/AI.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/AI/AI.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/AI.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/AI/AI.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/AI.list
 ```
 
 </details>

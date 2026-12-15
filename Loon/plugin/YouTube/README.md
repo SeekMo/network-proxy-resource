@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | YouTube去广告 |
-| 图标 | <img src="../../../Icon/YouTube/youtube_01.png" alt="YouTube去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/collection_01/app/YouTube.png" alt="YouTube去广告" width="48" height="48"> |
 | 类型 | Loon 插件 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 是 |
@@ -39,7 +39,7 @@
 在装有 Loon 的 iPhone / iPad 上复制下方地址，粘贴到 Safari 地址栏打开，按提示跳转到 Loon 即可安装（[URL Scheme 官方说明](https://nsloon.app/docs/Scheme/)，插件链接已按要求做 URL 编码）：
 
 ```
-loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FLoon%2FPlugin%2FYouTube%2FYouTube_AdBlock.lpx
+loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FLoon%2Fplugin%2FYouTube%2FYouTube_AdBlock.lpx
 ```
 
 > [!NOTE]
@@ -51,7 +51,7 @@ loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-
 
 ```ini
 [Plugin]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx, tag = YouTube去广告, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/YouTube/YouTube_AdBlock.lpx, tag = YouTube去广告, enabled = true
 ```
 
 ### MITM
@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin
 - 去广告依赖 MITM 解密 YouTube 的 HTTPS 请求，必须同时屏蔽 YouTube 的 QUIC（UDP），否则 App 会绕过 MITM，广告仍会出现。
 - Onesie 预加载请求被拒绝后，App 会改走 `youtubei/v1/player` 接口获取播放信息，首次起播可能略慢。
 - 启用后需完全退出 YouTube App（从后台划掉）再打开；已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。
-- 响应体脚本放在本仓库 `CommonJS/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
+- 响应体脚本放在本仓库 `common-js/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
 - 需在 Loon 的 MITM 设置中开启「MitM over HTTP/2」，否则 HTTP/2 请求不会被解密。
 
 ## 插件链接
@@ -90,13 +90,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 <details>
@@ -105,25 +105,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/YouTu
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/YouTube/YouTube_AdBlock.lpx
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/YouTube/YouTube_AdBlock.lpx
 ```
 
 </details>

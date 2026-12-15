@@ -73,7 +73,8 @@
         "usage": "IPv4 / IPv6 段的主要依据",
         "urls": [
           "https://core.telegram.org/resources/cidr.txt"
-        ]
+        ],
+        "thanks": false
       },
       {
         "name": "RIPEstat",
@@ -81,7 +82,8 @@
         "urls": [
           "https://stat.ripe.net/data/as-overview/data.json?resource=AS62041",
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS62041"
-        ]
+        ],
+        "thanks": false
       }
     ],
     "notes": {
@@ -174,7 +176,8 @@
         "urls": [
           "https://stat.ripe.net/data/whois/data.json?resource=160.79.104.0",
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358"
-        ]
+        ],
+        "thanks": false
       }
     ],
     "notes": {

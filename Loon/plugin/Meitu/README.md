@@ -1,4 +1,4 @@
-# MeiTu_AdBlock
+# Meitu_AdBlock
 
 > **美图秀秀去广告**
 >
@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | 美图秀秀去广告 |
-| 图标 | <img src="../../../Icon/MeiTu/meitu_01.png" alt="美图秀秀去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/collection_01/app/Meitu.png" alt="美图秀秀去广告" width="48" height="48"> |
 | 类型 | Loon 插件 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 否 |
@@ -30,7 +30,7 @@
 
 | 文件 | 条目数(条) |
 | --- | --- |
-| [MeiTu_AdBlock.lpx](./MeiTu_AdBlock.lpx) | 8 |
+| [Meitu_AdBlock.lpx](./Meitu_AdBlock.lpx) | 8 |
 
 ### 使用说明
 
@@ -39,7 +39,7 @@
 在装有 Loon 的 iPhone / iPad 上复制下方地址，粘贴到 Safari 地址栏打开，按提示跳转到 Loon 即可安装（[URL Scheme 官方说明](https://nsloon.app/docs/Scheme/)，插件链接已按要求做 URL 编码）：
 
 ```
-loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FLoon%2FPlugin%2FMeiTu%2FMeiTu_AdBlock.lpx
+loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FLoon%2Fplugin%2FMeitu%2FMeitu_AdBlock.lpx
 ```
 
 > [!NOTE]
@@ -51,7 +51,7 @@ loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-
 
 ```ini
 [Plugin]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx, tag = 美图秀秀去广告, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/Meitu/Meitu_AdBlock.lpx, tag = 美图秀秀去广告, enabled = true
 ```
 
 ### 注意事项
@@ -75,18 +75,18 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin
 | Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
 | GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
 
-### 📄 MeiTu_AdBlock.lpx
+### 📄 Meitu_AdBlock.lpx
 
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 <details>
@@ -95,25 +95,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/MeiTu
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Plugin/MeiTu/MeiTu_AdBlock.lpx
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin/Meitu/Meitu_AdBlock.lpx
 ```
 
 </details>

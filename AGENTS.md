@@ -3,33 +3,33 @@
 本项目是网络代理客户端的资源仓库，为 Shadowrocket、QuantumultX、Loon、Stash 提供分流规则、插件、重写脚本、ICON 图标等资源，通过 GitHub 原始链接或 CDN 被客户端远程引用。
 
 - 仓库：`github.com/SeekMo/network-proxy-resource`，分支 `main`
-- 引用链接格式：`https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<客户端>/Rules/<规则名>/<文件>`
+- 引用链接格式：`https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<客户端>/rules/<规则名>/<文件>`
 - 回复与文档均使用中文。
 
 ## 目录约定
 
 ```
-<客户端>/Rules/<规则名>/     分流规则文件 + README.md
-Shadowrocket/Module/<应用>/  Shadowrocket 模块 <模块名>.module + README.md
-Loon/Plugin/<应用>/          Loon 插件 <模块名>.lpx + README.md
-QuantumultX/Rewrite/<应用>/  QuantumultX 重写 <模块名>.snippet + README.md
-Stash/Override/<应用>/       Stash 覆写 <模块名>.stoverride + README.md
-CommonJS/<应用>/             公共 JS：上述模块、插件、重写、覆写共用的脚本
-Icon/<应用>/                 图标：四个客户端的模块类资源中引用的图标
+<客户端>/rules/<规则名>/     分流规则文件 + README.md
+Shadowrocket/module/<应用>/  Shadowrocket 模块 <模块名>.module + README.md
+Loon/plugin/<应用>/          Loon 插件 <模块名>.lpx + README.md
+QuantumultX/rewrite/<应用>/  QuantumultX 重写 <模块名>.snippet + README.md
+Stash/override/<应用>/       Stash 覆写 <模块名>.stoverride + README.md
+common-js/<应用>/            公共 JS：上述模块、插件、重写、覆写共用的脚本
+image/collection_<序号>/     图片资源：图标等，按样式、尺寸分组存放，说明见 image/README.md
 01_scripts/                  生成工具
 ```
 
-规则目录直接放在 `Rules/` 下，不再加分类层（不写成 `Rules/AI/OpenAI/` 这样的两级目录）。同一规则在四个客户端中使用相同的规则名。
+各客户端下的 `rules/`、`module/`、`plugin/`、`rewrite/`、`override/` 目录名一律小写。规则目录直接放在 `rules/` 下，不再加分类层（不写成 `rules/AI/OpenAI/` 这样的两级目录）。同一规则在四个客户端中使用相同的规则名。
 
-模块、插件、重写、覆写中用到的 JS 脚本统一放在 `CommonJS/`，各客户端的配置通过链接引用，不在客户端目录下重复存放：
+模块、插件、重写、覆写中用到的 JS 脚本统一放在 `common-js/`，各客户端的配置通过链接引用，不在客户端目录下重复存放：
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/CommonJS/<应用>/<脚本>.js
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/<应用>/<脚本>.js
 ```
 
 ## 模块 / 插件 / 重写 / 覆写
 
-模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `MeiTu`），与 `Icon/`、`CommonJS/` 下的目录同名；文件名为模块名（英文、`_` 连接，如 `MeiTu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
+模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `Meitu`），与 `common-js/` 下的目录、`image/collection_01/app/` 下的图标文件名一致（如 `Meitu.png`）；文件名为模块名（英文、`_` 连接，如 `Meitu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
 
 | 客户端       | 后缀          | 文件头                                         | 写法                                                                                                          |
 | ------------ | ------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/CommonJS/<�
   - Stash 官方只支持 `.stoverride` 一种覆写格式。
   - 后缀与 `01_scripts/gen_module_readme.py` 中的 `KINDS` 保持一致；修改后缀时同步修改 `KINDS` 与 `gen_root_readme.py` 的目录结构文案，并重新生成 README。改名会让已发布的旧链接失效。
 - Loon 插件用新语法：重写写成 `request if ${url} ~= /正则/i then reject(200)`，脚本写成 `response if ${url} ~= /正则/i then script("<链接>") with tag="...", requires_body=true, binary_body_mode=true`。不写旧语法，文件头也不加 `#!loon_version`。
-- 图标放在 `Icon/<应用>/`，文件名用小写英文、不带括号等特殊字符。Shadowrocket 写 `#!icon=<链接>`，Loon 写 `#!icon = <链接>`，Stash 写 YAML 键 `icon: <链接>`（与 `name` / `desc` / `category` 同属展示字段，不参与配置合并；`category` 与 Loon 的 `#!tag` 写成同一分类，如 `去广告`），QuantumultX 写 `#!icon=<链接>`；QuantumultX 本身不读取该字段，由 README 生成脚本填入使用说明的 `img-url`。
+- 图标统一引用 `image/` 下的图片，App 图标优先用 `image/collection_01/app/<应用>.png`；没有合适的图标时再按 `image/README.md` 的约定补充，不在其它目录另存图标。Shadowrocket 写 `#!icon=<链接>`，Loon 写 `#!icon = <链接>`，Stash 写 YAML 键 `icon: <链接>`（与 `name` / `desc` / `category` 同属展示字段，不参与配置合并；`category` 与 Loon 的 `#!tag` 写成同一分类，如 `去广告`），QuantumultX 写 `#!icon=<链接>`；QuantumultX 本身不读取该字段，由 README 生成脚本填入使用说明的 `img-url`。
 - 参考了他人的资源时，在文件头加自定义字段 `#!reference=<链接>` 注明来源（Loon 写 `#!reference = `）。Stash 写成注释行 `#!reference: <链接>`，不要写成 YAML 键，否则会被合并进用户配置。
 - 只收录用于去广告、去追踪、调试等用途的内容，不做解锁会员、绕过付费之类的破解脚本。
 - 拦截优先用域名规则（无需 MITM）；只有必须按路径区分时才用 URL 重写，且不要 MITM 被其它 App 共用的域名。
@@ -110,10 +110,10 @@ python3 01_scripts/gen_readme.py AI         # 只生成指定规则
 
 ```bash
 python3 01_scripts/gen_module_readme.py                  # 生成所有模块
-python3 01_scripts/gen_module_readme.py MeiTu_AdBlock    # 只生成指定模块（也可写应用目录名，如 MeiTu）
+python3 01_scripts/gen_module_readme.py Meitu_AdBlock    # 只生成指定模块（也可写应用目录名，如 Meitu）
 ```
 
-- 名称、简介、图标、更新时间、参考来源取自文件头（`#!name` / `#!desc` / `#!icon` / `#!date` / `#!reference`，Stash 为 `name` / `desc` / `icon` / `date`）；图标若指向本仓库 `Icon/` 下的文件，信息表中改用相对路径显示；条目总数（文件表与根目录 README 中显示）、分类、MITM 域名从文件解析；模块 README 不列按类型的条目统计。
+- 名称、简介、图标、更新时间、参考来源取自文件头（`#!name` / `#!desc` / `#!icon` / `#!date` / `#!reference`，Stash 为 `name` / `desc` / `icon` / `date`）；图标若指向本仓库 `image/` 下的文件，信息表中改用相对路径显示；条目总数（文件表与根目录 README 中显示）、分类、MITM 域名从文件解析；模块 README 不列按类型的条目统计。
 - 额外的注意事项写在 `01_scripts/modules_meta.json`（`notes.common` 对四个客户端都生效，`notes.<客户端>` 只对该客户端生效）。
 - 链接线路与规则 README 共用 `gen_readme.py` 中的 `MIRRORS`。
 
@@ -125,17 +125,30 @@ python3 01_scripts/gen_module_readme.py MeiTu_AdBlock    # 只生成指定模块
 python3 01_scripts/gen_root_readme.py
 ```
 
-规则、模块列表与各客户端条目数从目录和文件解析，单元格链接到对应 README；仓库简介、目录结构等固定文案在脚本中修改。新增、删除或修改规则与模块后都要重新运行。
+规则、模块列表与各客户端条目数从目录和文件解析，单元格链接到对应 README；仓库简介、目录结构、免责声明（`DISCLAIMER`）等固定文案在脚本中修改。新增、删除或修改规则与模块后都要重新运行。
+
+文末「特别感谢」自动汇总：`rules_meta.json` 中各规则的 `sources`（数据服务、官方 IP 段这类不算参考项目的来源加 `"thanks": false` 排除）、模块文件头的 `#!reference`，以及脚本中 `ICON_THANKS` 登记的图标来源；新增图标集合时在 `ICON_THANKS` 补上其来源。
+
+## 图标订阅生成
+
+`image/README.md` 与各集合的 `image/collection_<序号>/README.md` 为手写文档；各集合下的图标订阅 JSON 由脚本生成，不要手动编辑：
+
+```bash
+python3 01_scripts/gen_icon_json.py                  # 生成所有集合
+python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
+```
+
+每个集合生成全集 `collection_<序号>.json` 与每个分类目录一份 `collection_<序号>_<分类>.json`（子目录并入所属分类，如 `region/Map` 并入 region），格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同。新增或删除图标后重新运行，并同步更新该集合 README 中的数量与尺寸例外，以及 `image/README.md`「集合一览」中的数量。
 
 ## 新增规则流程
 
-1. 按上面的格式为四个客户端分别生成规则文件，放到 `<客户端>/Rules/<规则名>/`，并写好统计头。
+1. 按上面的格式为四个客户端分别生成规则文件，放到 `<客户端>/rules/<规则名>/`，并写好统计头。
 2. 在 `01_scripts/rules_meta.json` 中补充该规则的 `description`、`groups` 与 `sources`（参考的上游规则、官方 IP 段等地址）。
 3. 运行 `python3 01_scripts/gen_readme.py <规则名>`，检查输出中的条目数与文件头一致。
 4. 运行 `python3 01_scripts/gen_root_readme.py` 更新根目录 README。
 
 ## 新增模块流程
 
-1. 按「模块 / 插件 / 重写 / 覆写」中的写法为四个客户端分别编写文件，放到各自的 `<应用>/` 目录下；用到的 JS 放在 `CommonJS/<应用>/`，图标放在 `Icon/<应用>/`。
+1. 按「模块 / 插件 / 重写 / 覆写」中的写法为四个客户端分别编写文件，放到各自的 `<应用>/` 目录下；用到的 JS 放在 `common-js/<应用>/`，图标引用 `image/collection_01/app/` 下的同名图片。
 2. 需要额外注意事项时，在 `01_scripts/modules_meta.json` 中补充。
 3. 运行 `python3 01_scripts/gen_module_readme.py <模块名>` 与 `python3 01_scripts/gen_root_readme.py`。

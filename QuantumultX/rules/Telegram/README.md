@@ -42,7 +42,7 @@
 
 ```ini
 [filter_remote]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/Telegram/Telegram.list, tag = Telegram, img-url = {ICON-URL}, force-policy = Telegram, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/Telegram/Telegram.list, tag = Telegram, img-url = {ICON-URL}, force-policy = Telegram, update-interval = 604800, opt-parser = false, enabled = true
 ```
 
 参数说明：
@@ -81,13 +81,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/Telegram/Telegram.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/Telegram/Telegram.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 <details>
@@ -96,25 +96,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/Telegram/Telegram.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/Telegram/Telegram.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rules/Telegram/Telegram.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rules/Telegram/Telegram.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/Telegram/Telegram.list
 ```
 
 </details>

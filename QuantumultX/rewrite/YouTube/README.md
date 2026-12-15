@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | YouTube去广告 |
-| 图标 | <img src="../../../Icon/YouTube/youtube_01.png" alt="YouTube去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/collection_01/app/YouTube.png" alt="YouTube去广告" width="48" height="48"> |
 | 类型 | QuantumultX 重写 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 是 |
@@ -35,10 +35,10 @@
 
 **一键安装**
 
-在装有 QuantumultX 的 iPhone / iPad 上点击 [安装到 QuantumultX](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2FRewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FIcon%2FYouTube%2Fyoutube_01.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D)，即可添加本重写（[URL Scheme 官方说明](https://github.com/crossutility/Quantumult-X/blob/master/url-scheme.md)）。`add-resource` 只新增资源，不会覆盖已有配置。若点击后打开的是网页而不是 QuantumultX，可复制下方地址在 Safari 中打开：
+在装有 QuantumultX 的 iPhone / iPad 上点击 [安装到 QuantumultX](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FYouTube.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D)，即可添加本重写（[URL Scheme 官方说明](https://github.com/crossutility/Quantumult-X/blob/master/url-scheme.md)）。`add-resource` 只新增资源，不会覆盖已有配置。若点击后打开的是网页而不是 QuantumultX，可复制下方地址在 Safari 中打开：
 
 ```
-quantumult-x:///add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2FRewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FIcon%2FYouTube%2Fyoutube_01.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D
+quantumult-x:///add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FYouTube.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D
 ```
 
 **手动安装**
@@ -47,7 +47,7 @@ quantumult-x:///add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22
 
 ```ini
 [rewrite_remote]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet, tag = YouTube去广告, img-url = https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Icon/YouTube/youtube_01.png, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet, tag = YouTube去广告, img-url = https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection_01/app/YouTube.png, update-interval = 604800, opt-parser = false, enabled = true
 ```
 
 参数说明：
@@ -74,7 +74,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 - 去广告依赖 MITM 解密 YouTube 的 HTTPS 请求，必须同时屏蔽 YouTube 的 QUIC（UDP），否则 App 会绕过 MITM，广告仍会出现。
 - Onesie 预加载请求被拒绝后，App 会改走 `youtubei/v1/player` 接口获取播放信息，首次起播可能略慢。
 - 启用后需完全退出 YouTube App（从后台划掉）再打开；已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。
-- 响应体脚本放在本仓库 `CommonJS/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
+- 响应体脚本放在本仓库 `common-js/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
 - QuantumultX 的重写资源不能包含分流规则，需自行在配置文件的 `[general]` 段加入 `udp_drop_list = 443` 屏蔽 QUIC。
 
 ## 重写链接
@@ -96,13 +96,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 <details>
@@ -111,25 +111,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rewri
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/Rewrite/YouTube/YouTube_AdBlock.snippet
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rewrite/YouTube/YouTube_AdBlock.snippet
 ```
 
 </details>

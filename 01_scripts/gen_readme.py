@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """按规则名批量生成各客户端规则目录下的 README.md。
 
-目录约定：<客户端>/Rules/<规则名>/
+目录约定：<客户端>/rules/<规则名>/
   Shadowrocket / Loon / QuantumultX : <规则名>.list
   Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
                                       <规则名>_IP.yaml / .list（behavior: ipcidr）
@@ -119,12 +119,12 @@ def source_name(s):
 
 
 def url(tpl, client, name, fname):
-    return tpl.format(p=f"{client}/Rules/{name}/{fname}")
+    return tpl.format(p=f"{client}/rules/{name}/{fname}")
 
 
 def collect(client, name):
     """返回 (规则文件列表, 用于统计的文件列表)；目录或文件不存在时返回 None。"""
-    d = os.path.join(ROOT, client, "Rules", name)
+    d = os.path.join(ROOT, client, "rules", name)
     if not os.path.isdir(d):
         return None
     if client == "Stash":
@@ -365,7 +365,7 @@ def build(client, name, meta):
 def all_rule_names():
     names = set()
     for c in CLIENTS:
-        d = os.path.join(ROOT, c, "Rules")
+        d = os.path.join(ROOT, c, "rules")
         if os.path.isdir(d):
             names.update(n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)))
     return sorted(names)
@@ -387,15 +387,15 @@ def main(argv):
         for client in CLIENTS:
             res = build(client, name, meta)
             if res is None:
-                print(f"[跳过] {client}/Rules/{name}/：目录或规则文件不存在")
+                print(f"[跳过] {client}/rules/{name}/：目录或规则文件不存在")
                 continue
             content, types = res
-            path = os.path.join(ROOT, client, "Rules", name, "README.md")
+            path = os.path.join(ROOT, client, "rules", name, "README.md")
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(content)
             done += 1
             summary = ", ".join(f"{t} {n}" for t, n in sort_types(types).items())
-            print(f"[完成] {client}/Rules/{name}/README.md  ({summary}, TOTAL {sum(types.values())})")
+            print(f"[完成] {client}/rules/{name}/README.md  ({summary}, TOTAL {sum(types.values())})")
         if not done:
             print(f"[错误] {name}：没有任何客户端的规则文件")
             failed = True

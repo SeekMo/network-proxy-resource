@@ -52,7 +52,7 @@ rule-providers:
     type: http
     behavior: domain
     format: yaml
-    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.yaml
+    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.yaml
     path: ./rules/Telegram_Domain.yaml
     interval: 86400
 
@@ -60,7 +60,7 @@ rule-providers:
     type: http
     behavior: ipcidr
     format: yaml
-    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.yaml
+    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.yaml
     path: ./rules/Telegram_IP.yaml
     interval: 86400
 
@@ -78,7 +78,7 @@ rule-providers:
     type: http
     behavior: domain
     format: text
-    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.list
+    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.list
     path: ./rules/Telegram_Domain.list
     interval: 86400
 
@@ -86,7 +86,7 @@ rule-providers:
     type: http
     behavior: ipcidr
     format: text
-    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.list
+    url: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.list
     path: ./rules/Telegram_IP.list
     interval: 86400
 
@@ -134,13 +134,13 @@ rules:
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 <details>
@@ -149,25 +149,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Teleg
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.yaml
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.yaml
 ```
 
 </details>
@@ -177,13 +177,13 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 <details>
@@ -192,25 +192,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Teleg
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.yaml
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.yaml
 ```
 
 </details>
@@ -220,13 +220,13 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 <details>
@@ -235,25 +235,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Teleg
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_Domain.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_Domain.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_Domain.list
 ```
 
 </details>
@@ -263,13 +263,13 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 <details>
@@ -278,25 +278,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Teleg
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Rules/Telegram/Telegram_IP.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Rules/Telegram/Telegram_IP.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/rules/Telegram/Telegram_IP.list
 ```
 
 </details>

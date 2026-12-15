@@ -1,5 +1,5 @@
 {
-  "MeiTu_AdBlock": {
+  "Meitu_AdBlock": {
     "notes": {
       "common": [
         "未拦截 `meitu.com` 主域：美图的账号、配置、编辑等正常功能都在该主域下，拦截会导致 App 功能异常。",
@@ -15,7 +15,7 @@
         "去广告依赖 MITM 解密 YouTube 的 HTTPS 请求，必须同时屏蔽 YouTube 的 QUIC（UDP），否则 App 会绕过 MITM，广告仍会出现。",
         "Onesie 预加载请求被拒绝后，App 会改走 `youtubei/v1/player` 接口获取播放信息，首次起播可能略慢。",
         "启用后需完全退出 YouTube App（从后台划掉）再打开；已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。",
-        "响应体脚本放在本仓库 `CommonJS/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。"
+        "响应体脚本放在本仓库 `common-js/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。"
       ],
       "QuantumultX": [
         "QuantumultX 的重写资源不能包含分流规则，需自行在配置文件的 `[general]` 段加入 `udp_drop_list = 443` 屏蔽 QUIC。"

@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | YouTube去广告 |
-| 图标 | <img src="../../../Icon/YouTube/youtube_01.png" alt="YouTube去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/collection_01/app/YouTube.png" alt="YouTube去广告" width="48" height="48"> |
 | 类型 | Stash 覆写 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 是 |
@@ -36,14 +36,14 @@
 
 **一键安装**
 
-在装有 Stash 的设备上点击 [安装到 Stash](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Override/YouTube/YouTube_AdBlock.stoverride)，按提示跳转到 Stash 即可安装（[URL Scheme 官方说明](https://stash.wiki/faq/url-schema)）。也可以复制下方任一地址，在 Safari 中打开：
+在装有 Stash 的设备上点击 [安装到 Stash](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride)，按提示跳转到 Stash 即可安装（[URL Scheme 官方说明](https://stash.wiki/faq/url-schema)）。也可以复制下方任一地址，在 Safari 中打开：
 
 ```
-https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 ```
-stash://install-override?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FStash%2FOverride%2FYouTube%2FYouTube_AdBlock.stoverride
+stash://install-override?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FStash%2Foverride%2FYouTube%2FYouTube_AdBlock.stoverride
 ```
 
 **手动安装**
@@ -51,7 +51,7 @@ stash://install-override?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2F
 在 Stash 的「覆写」页面中安装覆写，粘贴下方任一覆写链接，并确认已启用：
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 覆写中的 `rules` 会插入到主配置规则的前面，优先匹配。
@@ -70,7 +70,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Overr
 - 去广告依赖 MITM 解密 YouTube 的 HTTPS 请求，必须同时屏蔽 YouTube 的 QUIC（UDP），否则 App 会绕过 MITM，广告仍会出现。
 - Onesie 预加载请求被拒绝后，App 会改走 `youtubei/v1/player` 接口获取播放信息，首次起播可能略慢。
 - 启用后需完全退出 YouTube App（从后台划掉）再打开；已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。
-- 响应体脚本放在本仓库 `CommonJS/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
+- 响应体脚本放在本仓库 `common-js/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
 
 ## 覆写链接
 
@@ -91,13 +91,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Overr
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 <details>
@@ -106,25 +106,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Override/Yo
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/Override/YouTube/YouTube_AdBlock.stoverride
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride
 ```
 
 </details>

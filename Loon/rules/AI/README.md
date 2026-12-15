@@ -52,7 +52,7 @@
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/AI/AI.list, policy = AI, tag = AI, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/AI.list, policy = AI, tag = AI, enabled = true
 ```
 
 ### 注意事项
@@ -81,13 +81,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/AI/AI.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/AI.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/AI/AI.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/AI.list
 ```
 
 <details>
@@ -96,25 +96,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/AI/AI.
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/AI/AI.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/AI.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/AI/AI.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/AI.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/AI/AI.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/AI.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/AI/AI.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/AI.list
 ```
 
 </details>

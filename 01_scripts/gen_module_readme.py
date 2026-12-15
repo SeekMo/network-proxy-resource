@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """批量生成各客户端模块 / 插件 / 重写 / 覆写目录下的 README.md。
 
-目录约定（<应用> 为按应用分组的目录，如 MeiTu；<模块名> 取自文件名，如 MeiTu_AdBlock）：
-  Shadowrocket/Module/<应用>/<模块名>.module
-  Loon/Plugin/<应用>/<模块名>.lpx
-  QuantumultX/Rewrite/<应用>/<模块名>.snippet
-  Stash/Override/<应用>/<模块名>.stoverride
+目录约定（<应用> 为按应用分组的目录，如 Meitu；<模块名> 取自文件名，如 Meitu_AdBlock）：
+  Shadowrocket/module/<应用>/<模块名>.module
+  Loon/plugin/<应用>/<模块名>.lpx
+  QuantumultX/rewrite/<应用>/<模块名>.snippet
+  Stash/override/<应用>/<模块名>.stoverride
 每个 <应用> 目录目前只能放一个模块（README.md 一个目录只有一份），放了多个时会报错跳过。
 
 名称、简介、更新时间、参考来源取自文件头（#!name / #!desc / #!date / #!reference，
@@ -15,7 +15,7 @@ Stash 为 name / desc / date 与注释行 #!reference:）；条目总数、分�
 
 用法：
   python3 01_scripts/gen_module_readme.py                   # 生成所有模块
-  python3 01_scripts/gen_module_readme.py MeiTu_AdBlock ... # 只生成指定模块（也可写应用目录名，如 MeiTu）
+  python3 01_scripts/gen_module_readme.py Meitu_AdBlock ... # 只生成指定模块（也可写应用目录名，如 Meitu）
 """
 import json
 import os
@@ -32,10 +32,10 @@ META_FILE = os.path.join(ROOT, "01_scripts", "modules_meta.json")
 
 # 客户端: (目录, 扩展名, 叫法)
 KINDS = OrderedDict([
-    ("Shadowrocket", ("Module", "module", "模块")),
-    ("QuantumultX", ("Rewrite", "snippet", "重写")),
-    ("Loon", ("Plugin", "lpx", "插件")),
-    ("Stash", ("Override", "stoverride", "覆写")),
+    ("Shadowrocket", ("module", "module", "模块")),
+    ("QuantumultX", ("rewrite", "snippet", "重写")),
+    ("Loon", ("plugin", "lpx", "插件")),
+    ("Stash", ("override", "stoverride", "覆写")),
 ])
 TIP = MIRROR_TIP.replace("规则更新后", "文件更新后")
 
@@ -356,7 +356,7 @@ def ref_link(url):
 
 
 def icon_src(icon, readme_dir):
-    """本仓库 Icon/ 下的图标改用相对路径，推送前在本地和 GitHub 上都能直接显示。"""
+    """本仓库 image/ 下的图标改用相对路径，推送前在本地和 GitHub 上都能直接显示。"""
     prefix = SRC.format(p="")
     if icon.startswith(prefix):
         local = os.path.join(ROOT, icon[len(prefix):])

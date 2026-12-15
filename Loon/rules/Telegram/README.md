@@ -42,7 +42,7 @@
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/Telegram/Telegram.list, policy = Telegram, tag = Telegram, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Telegram/Telegram.list, policy = Telegram, tag = Telegram, enabled = true
 ```
 
 ### 注意事项
@@ -70,13 +70,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/Telegram/Telegram.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Telegram/Telegram.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/Telegram/Telegram.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Telegram/Telegram.list
 ```
 
 <details>
@@ -85,25 +85,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/Telegr
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/Telegram/Telegram.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Telegram/Telegram.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/Telegram/Telegram.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Telegram/Telegram.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/Rules/Telegram/Telegram.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Telegram/Telegram.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/Rules/Telegram/Telegram.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Telegram/Telegram.list
 ```
 
 </details>

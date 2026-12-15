@@ -1,4 +1,4 @@
-# MeiTu_AdBlock
+# Meitu_AdBlock
 
 > **美图秀秀去广告**
 >
@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | 美图秀秀去广告 |
-| 图标 | <img src="../../../Icon/MeiTu/meitu_01.png" alt="美图秀秀去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/collection_01/app/Meitu.png" alt="美图秀秀去广告" width="48" height="48"> |
 | 类型 | Shadowrocket 模块 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 否 |
@@ -30,7 +30,7 @@
 
 | 文件 | 条目数(条) |
 | --- | --- |
-| [MeiTu_AdBlock.module](./MeiTu_AdBlock.module) | 8 |
+| [Meitu_AdBlock.module](./Meitu_AdBlock.module) | 8 |
 
 ### 使用说明
 
@@ -39,7 +39,7 @@
 在装有 Shadowrocket 的 iPhone / iPad 上复制下方地址，粘贴到 Safari 地址栏打开，按提示跳转到 Shadowrocket 即可安装：
 
 ```
-shadowrocket://install?module=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+shadowrocket://install?module=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 > [!NOTE]
@@ -50,7 +50,7 @@ shadowrocket://install?module=https://raw.githubusercontent.com/SeekMo/network-p
 打开 Shadowrocket →「配置」→「模块」→ 右上角「+」，粘贴下方任一模块链接后保存，并确认已启用：
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 ### 注意事项
@@ -74,18 +74,18 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocke
 | Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
 | GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
 
-### 📄 MeiTu_AdBlock.module
+### 📄 Meitu_AdBlock.module
 
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 <details>
@@ -94,25 +94,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/Modu
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/Module/MeiTu/MeiTu_AdBlock.module
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/module/Meitu/Meitu_AdBlock.module
 ```
 
 </details>
