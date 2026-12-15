@@ -2,7 +2,7 @@
 
 > **彩色图标集**
 >
-> 整理自 Koolson/Qure 的 IconSet/Color，彩色圆角图标，样式与尺寸基本一致。可通过图标订阅 JSON 批量导入代理客户端，也可单独引用某个图标。
+> 整理自 Koolson/Qure 的 IconSet/Color，彩色圆角图标，样式一致，尺寸统一为 144 × 144。可通过图标订阅 JSON 批量导入代理客户端，也可单独引用某个图标。
 
 ## 集合信息
 
@@ -11,7 +11,7 @@
 | 来源 | [Koolson/Qure · IconSet/Color](https://github.com/Koolson/Qure/tree/master/IconSet/Color) |
 | 风格 | 彩色圆角图标，透明背景 |
 | 格式 | PNG |
-| 主要尺寸 | 144 × 144（137 个） |
+| 尺寸 | 144 × 144 |
 | 整理范围 | 只整理了 Color 目录；同项目的 [Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark) 与 [mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini) 目录暂未整理 |
 
 ## 分类统计
@@ -23,17 +23,6 @@
 | [region/](./region/) | 24 | 国家与地区旗帜，如 HongKong、Japan、UnitedStates |
 | [region/Map/](./region/Map/) | 6 | 地图图标，如 WorldMap、AsiaMap、ChinaMap |
 | [website/](./website/) | 7 | 网站类图标，如 CryptoCurrency |
-
-## 尺寸例外
-
-以下图标与集合主要尺寸不同，客户端中会自动缩放显示，一般不影响使用：
-
-| 尺寸 | 图标 |
-| --- | --- |
-| 1024 × 1024 | `app/AppStoreAPI.png`、`app/AppleProxy.png` |
-| 400 × 400 | `app/Gaode.png` |
-| 120 × 120 | `app/GoogleVoice.png` |
-| 108 × 108 | `app/Bing.png`、`app/Bitcloud.png`、`app/ChatGPT_01.png`、`app/HBO.png`、`app/Netease.png`、`app/TwitterX.png` |
 
 ## 图标订阅
 

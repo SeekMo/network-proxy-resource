@@ -8,7 +8,7 @@
 
 点击集合名称可查看该集合的分类统计、图标订阅与使用说明。
 
-| 集合 | 来源 | 风格 | 主要尺寸 | 数量(个) |
+| 集合 | 来源 | 风格 | 尺寸 | 数量(个) |
 | --- | --- | --- | --- | --- |
 | [collection_01](./collection_01/README.md) | [Koolson/Qure](https://github.com/Koolson/Qure/tree/master/IconSet/Color) · IconSet/Color | 彩色 | 144 × 144 | 147 |
 
