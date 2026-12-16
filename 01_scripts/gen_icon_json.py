@@ -4,7 +4,7 @@
 每个集合生成：
   collection_<序号>.json              集合内全部图标
   collection_<序号>_<分类>.json       每个分类目录一份（如 app、option、region、website）
-分类目录下的子目录（如 region/Map）并入所属分类；没有图标的分类目录不生成文件；全集中同名图标只保留一个。
+分类目录下的子目录（如 region/map）并入所属分类；没有图标的分类目录不生成文件；全集中同名图标只保留一个。
 格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同：{"name", "description", "icons": [{"name", "url"}]}。
 
 用法：

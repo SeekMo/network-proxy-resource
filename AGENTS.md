@@ -138,7 +138,7 @@ python3 01_scripts/gen_icon_json.py                  # 生成所有集合
 python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
 ```
 
-每个集合生成全集 `collection_<序号>.json` 与每个分类目录一份 `collection_<序号>_<分类>.json`（子目录并入所属分类，如 `region/Map` 并入 region），格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同。新增或删除图标后重新运行，并同步更新该集合 README 中的数量（新图标先缩放到该集合的统一尺寸，如 collection_01 为 144 × 144），以及 `image/README.md`「集合一览」中的数量。
+每个集合生成全集 `collection_<序号>.json` 与每个分类目录一份 `collection_<序号>_<分类>.json`（子目录并入所属分类，如 `region/map` 并入 region），格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同。新增或删除图标后重新运行，并同步更新该集合 README 中的数量（新图标先缩放到该集合的统一尺寸，如 collection_01 为 144 × 144），以及 `image/README.md`「集合一览」中的数量。
 
 ## 新增规则流程
 

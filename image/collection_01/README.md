@@ -21,7 +21,7 @@
 | [app/](./app/) | 76 | 应用与服务图标，如 YouTube、Telegram、ChatGPT、Meitu |
 | [option/](./option/) | 34 | 策略组与功能图标，如 Proxy、Direct、Reject、AdBlock、Auto |
 | [region/](./region/) | 24 | 国家与地区旗帜，如 HongKong、Japan、UnitedStates |
-| [region/Map/](./region/Map/) | 6 | 地图图标，如 WorldMap、AsiaMap、ChinaMap |
+| [region/map/](./region/map/) | 6 | 地图图标，如 WorldMap、AsiaMap、ChinaMap |
 | [website/](./website/) | 7 | 网站类图标，如 CryptoCurrency |
 
 ## 图标订阅
@@ -31,7 +31,7 @@
 | [collection_01.json](./collection_01.json) | 147 | 全部图标 |
 | [collection_01_app.json](./collection_01_app.json) | 76 | `app/` 应用与服务 |
 | [collection_01_option.json](./collection_01_option.json) | 34 | `option/` 策略组与功能 |
-| [collection_01_region.json](./collection_01_region.json) | 30 | `region/` 国家与地区旗帜，含 `region/Map/` 地图 |
+| [collection_01_region.json](./collection_01_region.json) | 30 | `region/` 国家与地区旗帜，含 `region/map/` 地图 |
 | [collection_01_website.json](./collection_01_website.json) | 7 | `website/` 网站类 |
 
 JSON格式如下：
