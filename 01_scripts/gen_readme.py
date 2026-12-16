@@ -141,56 +141,68 @@ def collect(client, name):
     return parsed, stat
 
 
-def section_shadowrocket(name, rf):
+def policy_of(name, meta):
+    """返回 (策略, 规则名称, 是否固定策略)：rules_meta.json 中写了 policy 时策略固定（如 LAN 固定为 DIRECT），
+    否则策略组与规则名称都用规则名作示例。"""
+    return meta.get("policy", name), meta.get("tag", name), "policy" in meta
+
+
+def section_shadowrocket(name, rf, meta):
+    policy, _, fixed = policy_of(name, meta)
     u = url(SRC, "Shadowrocket", name, f"{name}.list")
-    usage = f"""在配置文件的 `[Rule]` 段中引用，最后一项为策略组名称：
+    usage = f"""在配置文件的 `[Rule]` 段中引用，最后一项为{'策略' if fixed else '策略组名称'}：
 
 ```ini
 [Rule]
-RULE-SET,{u},{name}
+RULE-SET,{u},{policy}
 ```"""
-    notes = [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
     if rf[f"{name}.list"].no_resolve:
         notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
-    notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
+    if not fixed:
+        notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
 
-def section_loon(name, rf):
+def section_loon(name, rf, meta):
+    policy, tag, fixed = policy_of(name, meta)
     u = url(SRC, "Loon", name, f"{name}.list")
-    usage = f"""在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+    usage = f"""在配置文件的 `[Remote Rule]` 段中引用，`policy` 为{'策略' if fixed else '策略组名称'}，`tag` 为规则名称：
 
 ```ini
 [Remote Rule]
-{u}, policy = {name}, tag = {name}, enabled = true
+{u}, policy = {policy}, tag = {tag}, enabled = true
 ```"""
-    notes = [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
     if rf[f"{name}.list"].no_resolve:
         notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
-    notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
+    if not fixed:
+        notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
 
-def section_quantumultx(name, rf):
+def section_quantumultx(name, rf, meta):
+    policy, tag, fixed = policy_of(name, meta)
     u = url(SRC, "QuantumultX", name, f"{name}.list")
     usage = f"""在配置文件的 `[filter_remote]` 段中引用：
 
 ```ini
 [filter_remote]
-{u}, tag = {name}, img-url = {ICON}, force-policy = {name}, update-interval = 604800, opt-parser = false, enabled = true
+{u}, tag = {tag}, img-url = {ICON}, force-policy = {policy}, update-interval = 604800, opt-parser = false, enabled = true
 ```
 
 参数说明：
 
 | 参数 | 说明 |
 | --- | --- |
-| `tag` | 规则名称，按实际配置填写 |
+| `tag` | 规则名称{'' if fixed else '，按实际配置填写'} |
 | `img-url` | 规则图标链接，`{ICON}` 为占位符，按实际配置替换 |
-| `force-policy` | 强制使用的策略组，会替换规则文件内每行指定的策略，按实际配置替换 |
+| `force-policy` | {f'强制使用的策略，会替换规则文件内每行指定的策略，本规则固定为 `{policy}`' if fixed else '强制使用的策略组，会替换规则文件内每行指定的策略，按实际配置替换'} |
 | `update-interval` | 自动更新间隔，单位秒，固定为 `604800`（7 天） |
 | `opt-parser` | 是否通过资源解析器处理。本规则已是 QuantumultX 原生格式，固定为 `false` |
 | `enabled` | 是否启用，固定为 `true` |"""
-    notes = [f"QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `{name}`，引用时请务必通过 `force-policy` 指定实际策略组。"]
+    notes = [f"QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `{name}`，引用时请务必通过 `force-policy` 指定"
+             + (f"为 `{policy}`。" if fixed else "实际策略组。")]
     types = rf[f"{name}.list"].types
     if any(t.startswith("IP") or t == "GEOIP" for t in types):
         notes += [
@@ -200,7 +212,8 @@ def section_quantumultx(name, rf):
     return None, usage, notes
 
 
-def section_stash(name, rf):
+def section_stash(name, rf, meta):
+    policy, _, fixed = policy_of(name, meta)
     low = name.lower()
     has = lambda kind, ext: f"{name}_{kind}.{ext}" in rf
     kinds = [k for k in ("Domain", "IP") if has(k, "yaml") or has(k, "list")]
@@ -219,7 +232,7 @@ def section_stash(name, rf):
     url: {url(SRC, "Stash", name, f"{name}_{k}.{ext}")}
     path: ./rules/{name}_{k}.{ext}
     interval: 86400""")
-            rules.append(f"  - RULE-SET, {pid}, {name}" + (", no-resolve" if k == "IP" else ""))
+            rules.append(f"  - RULE-SET, {pid}, {policy}" + (", no-resolve" if k == "IP" else ""))
         return "```yaml\nrule-providers:\n" + "\n\n".join(providers) + "\n\nrules:\n" + "\n".join(rules) + "\n```"
 
     fmts = [(ext, fmt, title) for ext, fmt, title in (("yaml", "yaml", "YAML 格式"), ("list", "text", "TEXT 格式"))
@@ -265,7 +278,8 @@ def section_stash(name, rf):
         ]
     else:
         notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")
-    notes.append(f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
+    if not fixed:
+        notes.append(f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
     return diff, "\n".join(usage).rstrip(), notes
 
 
@@ -316,7 +330,7 @@ def build(client, name, meta):
             if g is not None:
                 groups[g] = groups.get(g, 0) + n
     updated = max((rf[f].updated for f in stat if rf[f].updated), default="未知")
-    diff, usage, notes = SECTIONS[client](name, rf)
+    diff, usage, notes = SECTIONS[client](name, rf, meta)
     notes = notes + meta.get("notes", {}).get(client, [])
 
     parts = [f"# {name}", ""]

@@ -194,5 +194,79 @@
         "`domain` 类型规则集不支持关键字与 `*mask*` 这类通配，因此 Stash 版本不含其它客户端中的 2 条 `DOMAIN-KEYWORD`（`openai`、`anthropic`）与 4 条 `DOMAIN-WILDCARD`（Apple Intelligence 的 3 条与 ChatGPT 的 `chatgpt-async-webps-prod-*.webpubsub.azure.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, *siri*.apple.com, AI`。"
       ]
     }
+  },
+  "LAN": {
+    "description": "本地与局域网地址的分流规则，覆盖局域网专用域名后缀、常见路由器管理域名、指向本机的回环服务域名、内网直连服务、私有地址的反向解析域名，以及 IANA 登记的私有与保留 IPv4 / IPv6 段。由 Loyalsoldier、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，IP 段以 IANA 特殊用途地址登记表中不可全局路由的地址为准。",
+    "policy": "DIRECT",
+    "tag": "本地/私有/局域网络",
+    "groups": {
+      "特殊用途域名": "`.lan`、`.local`、`.localhost`、`.internal`、`home.arpa` 等局域网与 RFC 保留的域名后缀",
+      "路由器管理": "华硕、TP-Link、小米、网件、腾达、中兴等路由器的管理页面域名",
+      "本地回环服务": "QQ、微信、AdGuard、卡巴斯基等解析到本机 127.0.0.1 的本地服务域名",
+      "内网直连服务": "Plex 媒体服务器直连域名、Tailscale MagicDNS 域名",
+      "反向解析": "私有与保留地址的 in-addr.arpa / ip6.arpa 反向解析域名",
+      "IPv4": "私有网络、回环、链路本地、运营商级 NAT、文档示例、基准测试、组播与保留地址",
+      "IPv6": "回环与未指定地址、唯一本地地址、链路本地、组播、文档示例与丢弃前缀"
+    },
+    "notes": {
+      "Shadowrocket": [
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+      ],
+      "QuantumultX": [
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+      ],
+      "Loon": [
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+      ],
+      "Stash": [
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+      ]
+    },
+    "sources": [
+      {
+        "name": "Loyalsoldier/clash-rules",
+        "usage": "私有与保留 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
+        ]
+      },
+      {
+        "name": "Loyalsoldier/surge-rules",
+        "usage": "局域网域名、路由器管理域名与反向解析域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/private.txt"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "RFC 保留域名、反向解析域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名与 IP 段参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
+        ]
+      },
+      {
+        "name": "IANA 特殊用途地址登记表",
+        "usage": "核对 IP 段是否可全局路由",
+        "urls": [
+          "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
+          "https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml"
+        ],
+        "thanks": false
+      }
+    ]
   }
 }

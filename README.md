@@ -4,43 +4,44 @@
 
 ## 支持的客户端
 
-| 客户端       | 分流规则              | 模块类资源                                 |
-| ------------ | --------------------- | ------------------------------------------ |
-| Shadowrocket | `Shadowrocket/rules/` | 模块：`Shadowrocket/module/`（`.module`）  |
-| QuantumultX  | `QuantumultX/rules/`  | 重写：`QuantumultX/rewrite/`（`.snippet`） |
-| Loon         | `Loon/rules/`         | 插件：`Loon/plugin/`（`.lpx`）             |
-| Stash        | `Stash/rules/`        | 覆写：`Stash/override/`（`.stoverride`）   |
+| 客户端 | 分流规则 | 模块类资源 |
+| --- | --- | --- |
+| Shadowrocket | `Shadowrocket/rules/` | 模块：`Shadowrocket/module/`（`.module`） |
+| QuantumultX | `QuantumultX/rules/` | 重写：`QuantumultX/rewrite/`（`.snippet`） |
+| Loon | `Loon/rules/` | 插件：`Loon/plugin/`（`.lpx`） |
+| Stash | `Stash/rules/` | 覆写：`Stash/override/`（`.stoverride`） |
 
 ## 分流规则
 
 点击条目数可查看该客户端的规则说明、使用方法与引用链接。
 
-| 名称     | Shadowrocket                                     | QuantumultX                                     | Loon                                     | Stash                                     |
-| -------- | ------------------------------------------------ | ----------------------------------------------- | ---------------------------------------- | ----------------------------------------- |
-| AI       | [295 条](./Shadowrocket/rules/AI/README.md)      | [295 条](./QuantumultX/rules/AI/README.md)      | [295 条](./Loon/rules/AI/README.md)      | [289 条](./Stash/rules/AI/README.md)      |
+| 名称 | Shadowrocket | QuantumultX | Loon | Stash |
+| --- | --- | --- | --- | --- |
+| AI | [295 条](./Shadowrocket/rules/AI/README.md) | [295 条](./QuantumultX/rules/AI/README.md) | [295 条](./Loon/rules/AI/README.md) | [289 条](./Stash/rules/AI/README.md) |
+| LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |
 | Telegram | [50 条](./Shadowrocket/rules/Telegram/README.md) | [50 条](./QuantumultX/rules/Telegram/README.md) | [50 条](./Loon/rules/Telegram/README.md) | [44 条](./Stash/rules/Telegram/README.md) |
 
 ## 模块 / 插件 / 重写 / 覆写
 
 点击条目数可查看该客户端的说明与引用链接。QuantumultX、Stash 可点击「一键安装」直接添加；Shadowrocket、Loon 的一键安装地址为自定义协议，GitHub 上无法点击，请进入「安装说明」复制后在 Safari 中打开。
 
-|                                             图标                                             | 名称            | 说明           | Shadowrocket                                                                                                               | QuantumultX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Loon                                                                                                       | Stash                                                                                                                                                                                                                      |
-| :------------------------------------------------------------------------------------------: | --------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="./image/collection_01/app/Meitu.png" alt="美图秀秀去广告" width="32" height="32">  | Meitu_AdBlock   | 美图秀秀去广告 | [8 条](./Shadowrocket/module/Meitu/README.md)<br>[安装说明](./Shadowrocket/module/Meitu/README.md#使用说明)                | [8 条](./QuantumultX/rewrite/Meitu/README.md)（需 MITM）<br>[一键安装](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FMeitu%2FMeitu_AdBlock.snippet%2C%20tag%3D%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FMeitu.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D) | [8 条](./Loon/plugin/Meitu/README.md)<br>[安装说明](./Loon/plugin/Meitu/README.md#使用说明)                | [8 条](./Stash/override/Meitu/README.md)<br>[一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/Meitu/Meitu_AdBlock.stoverride)                  |
-| <img src="./image/collection_01/app/YouTube.png" alt="YouTube去广告" width="32" height="32"> | YouTube_AdBlock | YouTube去广告  | [7 条](./Shadowrocket/module/YouTube/README.md)（需 MITM）<br>[安装说明](./Shadowrocket/module/YouTube/README.md#使用说明) | [5 条](./QuantumultX/rewrite/YouTube/README.md)（需 MITM）<br>[一键安装](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FYouTube.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D)                      | [7 条](./Loon/plugin/YouTube/README.md)（需 MITM）<br>[安装说明](./Loon/plugin/YouTube/README.md#使用说明) | [7 条](./Stash/override/YouTube/README.md)（需 MITM）<br>[一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride) |
+| 图标 | 名称 | 说明 | Shadowrocket | QuantumultX | Loon | Stash |
+| :---: | --- | --- | --- | --- | --- | --- |
+| <img src="./image/collection_01/app/Meitu.png" alt="美图秀秀去广告" width="32" height="32"> | Meitu_AdBlock | 美图秀秀去广告 | [8 条](./Shadowrocket/module/Meitu/README.md)<br>[安装说明](./Shadowrocket/module/Meitu/README.md#使用说明) | [8 条](./QuantumultX/rewrite/Meitu/README.md)（需 MITM）<br>[一键安装](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FMeitu%2FMeitu_AdBlock.snippet%2C%20tag%3D%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FMeitu.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D) | [8 条](./Loon/plugin/Meitu/README.md)<br>[安装说明](./Loon/plugin/Meitu/README.md#使用说明) | [8 条](./Stash/override/Meitu/README.md)<br>[一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/Meitu/Meitu_AdBlock.stoverride) |
+| <img src="./image/collection_01/app/YouTube.png" alt="YouTube去广告" width="32" height="32"> | YouTube_AdBlock | YouTube去广告 | [7 条](./Shadowrocket/module/YouTube/README.md)（需 MITM）<br>[安装说明](./Shadowrocket/module/YouTube/README.md#使用说明) | [5 条](./QuantumultX/rewrite/YouTube/README.md)（需 MITM）<br>[一键安装](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2FQuantumultX%2Frewrite%2FYouTube%2FYouTube_AdBlock.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20img-url%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2FSeekMo%2Fnetwork-proxy-resource%2Fmain%2Fimage%2Fcollection_01%2Fapp%2FYouTube.png%2C%20update-interval%3D604800%2C%20opt-parser%3Dfalse%2C%20enabled%3Dtrue%22%5D%7D) | [7 条](./Loon/plugin/YouTube/README.md)（需 MITM）<br>[安装说明](./Loon/plugin/YouTube/README.md#使用说明) | [7 条](./Stash/override/YouTube/README.md)（需 MITM）<br>[一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Stash/override/YouTube/YouTube_AdBlock.stoverride) |
 
 ## 引用方式
 
 所有资源都可以通过以下地址远程引用，`<路径>` 为文件在仓库中的路径。各资源 README 中列出了完整链接与备用线路。
 
-| 线路         | 用途 | 地址格式                                                                                           |
-| ------------ | ---- | -------------------------------------------------------------------------------------------------- |
-| GitHub Raw   | 主用 | `https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<路径>`                      |
-| jsDelivr CDN | 主用 | `https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>`                            |
-| Fastly       | 备用 | `https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>`                         |
-| GCore        | 备用 | `https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>`                          |
-| Cloudflare   | 备用 | `https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>`                      |
-| GHProxy      | 备用 | `https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<路径>` |
+| 线路 | 用途 | 地址格式 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | `https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<路径>` |
+| jsDelivr CDN | 主用 | `https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>` |
+| Fastly | 备用 | `https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>` |
+| GCore | 备用 | `https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>` |
+| Cloudflare | 备用 | `https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/<路径>` |
+| GHProxy | 备用 | `https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/<路径>` |
 
 ## 目录结构
 
@@ -57,22 +58,21 @@ image/collection_<序号>/         图标等图片资源，按样式与尺寸分
 
 ## 说明
 
-- 同一规则或模块在四个客户端中使用相同的名称，条目保持一致。
-- Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD` 等类型，这类条目只出现在其它三个客户端。
-
+- 同一规则或模块在四个客户端中使用相同的名称，条目保持一致；Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD` 等类型，这类条目只出现在其它三个客户端。
+- 问题反馈与建议请提交 [Issue](https://github.com/SeekMo/network-proxy-resource/issues)。
 
 ## 特别感谢
 
 本仓库的规则、模块与图标参考或整理自以下项目，感谢各位作者的分享！
 
-- **分流规则**：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
+- **分流规则**：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
 - **模块 / 插件 / 重写 / 覆写**：[xxxjacc/SurgeModule](https://github.com/xxxjacc/SurgeModule) · [Maasea/sgmodule](https://github.com/Maasea/sgmodule)
 - **图标**：[Koolson/Qure](https://github.com/Koolson/Qure)
 
 ## 免责声明
 
 - 本仓库的规则、模块、脚本与图标仅供学习研究与个人使用，不保证其合法性、准确性、完整性与有效性，请自行判断是否使用。
-- 请勿将任何内容用于商业或非法用途，由此产生的后果由使用者自行承担。
+- 本仓库只收录分流规则以及去广告、去追踪等用途的资源，不提供解锁会员、绕过付费等破解内容；请勿将任何内容用于商业或非法用途，由此产生的后果由使用者自行承担。
 - 使用本仓库资源导致的任何直接或间接损失（包括但不限于隐私泄露、账号异常、数据丢失），本仓库概不负责。
-- 图标的版权归原作者及对应品牌所有，本仓库仅收集整理。
+- 部分内容参考或整理自「特别感谢」中列出的项目，版权归原作者所有；图标的版权归原作者及对应品牌所有，本仓库仅收集整理，用于代理客户端中的策略组与模块展示。
 - 如认为本仓库的内容侵犯了您的权利，请通过 [Issue](https://github.com/SeekMo/network-proxy-resource/issues) 联系并提供相关证明，核实后将及时删除。
