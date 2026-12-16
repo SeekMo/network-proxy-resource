@@ -5,6 +5,9 @@
   Shadowrocket / Loon / QuantumultX : <规则名>.list
   Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
                                       <规则名>_IP.yaml / .list（behavior: ipcidr）
+一个规则目录拆成多个规则文件时（如 China 的 ChinaDomain / ChinaIP / ChinaIPv6），在 rules_meta.json 的
+files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "ChinaDomain", "tag": "直连域名"}, ...]；
+四个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
@@ -122,18 +125,49 @@ def url(tpl, client, name, fname):
     return tpl.format(p=f"{client}/rules/{name}/{fname}")
 
 
+_META = None
+
+
+def load_meta():
+    global _META
+    if _META is None:
+        with open(META_FILE, encoding="utf-8") as fh:
+            _META = json.load(fh)
+    return _META
+
+
+def stems(client, name, meta=None):
+    """规则文件名（不含扩展名），按引用顺序排列。"""
+    meta = load_meta().get(name, {}) if meta is None else meta
+    if meta.get("files"):
+        return [f["name"] for f in meta["files"]]
+    return [f"{name}_Domain", f"{name}_IP"] if client == "Stash" else [name]
+
+
+def units(client, name, rf, meta):
+    """README 中逐个引用的规则集：[{stem, tag, files}]，files 为该规则集存在的文件（yaml 在前）。"""
+    tags = {f["name"]: f.get("tag", name) for f in meta.get("files", [])}
+    out = []
+    for st in stems(client, name, meta):
+        fs = [f for f in rf if os.path.splitext(f)[0] == st]
+        if fs:
+            out.append({"stem": st, "tag": tags.get(st, meta.get("tag", name)), "files": fs})
+    return out
+
+
 def collect(client, name):
     """返回 (规则文件列表, 用于统计的文件列表)；目录或文件不存在时返回 None。"""
     d = os.path.join(ROOT, client, "rules", name)
     if not os.path.isdir(d):
         return None
+    sts = stems(client, name)
     if client == "Stash":
-        files = [f"{name}_{kind}.{ext}" for ext in ("yaml", "list") for kind in ("Domain", "IP")]
+        files = [f"{st}.{ext}" for ext in ("yaml", "list") for st in sts]
         files = [f for f in files if os.path.isfile(os.path.join(d, f))]
-        yamls = [f for f in files if f.endswith(".yaml")]
-        stat = yamls or files
+        yamls = {os.path.splitext(f)[0] for f in files if f.endswith(".yaml")}
+        stat = [f for f in files if f.endswith(".yaml") or os.path.splitext(f)[0] not in yamls]
     else:
-        files = [f"{name}.list"] if os.path.isfile(os.path.join(d, f"{name}.list")) else []
+        files = [f"{st}.list" for st in sts if os.path.isfile(os.path.join(d, f"{st}.list"))]
         stat = files
     if not files:
         return None
@@ -147,48 +181,79 @@ def policy_of(name, meta):
     return meta.get("policy", name), meta.get("tag", name), "policy" in meta
 
 
+def is_domain(r):
+    return r.behavior == "domain" if r.behavior else not any(t.startswith("IP") or t == "GEOIP" for t in r.types)
+
+
+def code_list(fs):
+    return " / ".join(f"`{f}`" for f in fs)
+
+
+def order_note(rf, us):
+    """多个规则文件时：说明哪些是域名规则、哪些是 IP 规则，以及引用顺序。"""
+    dom = [u["files"][0] for u in us if is_domain(rf[u["files"][0]])]
+    ips = [u["files"][0] for u in us if not is_domain(rf[u["files"][0]])]
+    if len(us) < 2 or not dom or not ips:
+        return []
+    return [f"{code_list(dom)} 为域名规则，{code_list(ips)} 为 IP 规则，可按需引用；同时引用时域名规则放在 IP 规则之前，"
+            "大部分请求在域名阶段即可命中，不会触发 DNS 解析。"]
+
+
+def common_notes(name, rf, us, fixed):
+    """Shadowrocket / Loon 共用：策略组示例、no-resolve、多文件引用顺序。"""
+    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    nr = [u["files"][0] for u in us if rf[u["files"][0]].no_resolve]
+    if nr:
+        notes.append(f"{'、'.join(f'`{f}`' for f in nr)} 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
+    return notes + order_note(rf, us)
+
+
 def section_shadowrocket(name, rf, meta):
     policy, _, fixed = policy_of(name, meta)
-    u = url(SRC, "Shadowrocket", name, f"{name}.list")
+    us = units("Shadowrocket", name, rf, meta)
+    lines = "\n".join(f"RULE-SET,{url(SRC, 'Shadowrocket', name, u['files'][0])},{policy}" for u in us)
     usage = f"""在配置文件的 `[Rule]` 段中引用，最后一项为{'策略' if fixed else '策略组名称'}：
 
 ```ini
 [Rule]
-RULE-SET,{u},{policy}
+{lines}
 ```"""
-    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
-    if rf[f"{name}.list"].no_resolve:
-        notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
+    notes = common_notes(name, rf, us, fixed)
     if not fixed:
         notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
 
 def section_loon(name, rf, meta):
-    policy, tag, fixed = policy_of(name, meta)
-    u = url(SRC, "Loon", name, f"{name}.list")
+    policy, _, fixed = policy_of(name, meta)
+    us = units("Loon", name, rf, meta)
+    lines = "\n".join(f"{url(SRC, 'Loon', name, u['files'][0])}, policy = {policy}, tag = {u['tag']}, enabled = true" for u in us)
     usage = f"""在配置文件的 `[Remote Rule]` 段中引用，`policy` 为{'策略' if fixed else '策略组名称'}，`tag` 为规则名称：
 
 ```ini
 [Remote Rule]
-{u}, policy = {policy}, tag = {tag}, enabled = true
+{lines}
 ```"""
-    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
-    if rf[f"{name}.list"].no_resolve:
-        notes.append(f"`{name}.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
+    notes = common_notes(name, rf, us, fixed)
     if not fixed:
         notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
 
+NO_RESOLVE_QX = ("QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)"
+                 "中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。")
+
+
 def section_quantumultx(name, rf, meta):
-    policy, tag, fixed = policy_of(name, meta)
-    u = url(SRC, "QuantumultX", name, f"{name}.list")
+    policy, _, fixed = policy_of(name, meta)
+    us = units("QuantumultX", name, rf, meta)
+    lines = "\n".join(f"{url(SRC, 'QuantumultX', name, u['files'][0])}, tag = {u['tag']}, img-url = {ICON}, force-policy = {policy}, "
+                      "update-interval = 604800, opt-parser = false, enabled = true" for u in us)
     usage = f"""在配置文件的 `[filter_remote]` 段中引用：
 
 ```ini
 [filter_remote]
-{u}, tag = {tag}, img-url = {ICON}, force-policy = {policy}, update-interval = 604800, opt-parser = false, enabled = true
+{lines}
 ```
 
 参数说明：
@@ -201,12 +266,20 @@ def section_quantumultx(name, rf, meta):
 | `update-interval` | 自动更新间隔，单位秒，固定为 `604800`（7 天） |
 | `opt-parser` | 是否通过资源解析器处理。本规则已是 QuantumultX 原生格式，固定为 `false` |
 | `enabled` | 是否启用，固定为 `true` |"""
-    notes = [f"QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `{name}`，引用时请务必通过 `force-policy` 指定"
+    one = "本文件" if len(us) == 1 else "各规则文件"
+    notes = [f"QuantumultX 远程分流规则要求每行带策略名，{one}统一使用 `{name}`，引用时请务必通过 `force-policy` 指定"
              + (f"为 `{policy}`。" if fixed else "实际策略组。")]
-    types = rf[f"{name}.list"].types
-    if any(t.startswith("IP") or t == "GEOIP" for t in types):
+    types = Counter()
+    for f in rf:
+        types.update(rf[f].types)
+    has_ip = any(t.startswith("IP") or t == "GEOIP" for t in types)
+    if len(us) > 1:
+        notes += order_note(rf, us)
+        if has_ip:
+            notes.append(NO_RESOLVE_QX)
+    elif has_ip:
         notes += [
-            "QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。",
+            NO_RESOLVE_QX,
             f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{name} 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。",
         ]
     return None, usage, notes
@@ -214,29 +287,29 @@ def section_quantumultx(name, rf, meta):
 
 def section_stash(name, rf, meta):
     policy, _, fixed = policy_of(name, meta)
-    low = name.lower()
-    has = lambda kind, ext: f"{name}_{kind}.{ext}" in rf
-    kinds = [k for k in ("Domain", "IP") if has(k, "yaml") or has(k, "list")]
-    behavior = {"Domain": "domain", "IP": "ipcidr"}
+    us = units("Stash", name, rf, meta)
+    has = lambda st, ext: f"{st}.{ext}" in rf
+    pid = lambda st: (f"{name}-{st[len(name):].lstrip('_')}" if st.startswith(name) and st != name else st).lower()
+    beh = {u["stem"]: rf[u["files"][0]].behavior or "classical" for u in us}
 
     def block(ext, fmt):
         providers, rules = [], []
-        for k in kinds:
-            if not has(k, ext):
+        for u in us:
+            st = u["stem"]
+            if not has(st, ext):
                 continue
-            pid = f"{low}-{k.lower()}"
-            providers.append(f"""  {pid}:
+            providers.append(f"""  {pid(st)}:
     type: http
-    behavior: {behavior[k]}
+    behavior: {beh[st]}
     format: {fmt}
-    url: {url(SRC, "Stash", name, f"{name}_{k}.{ext}")}
-    path: ./rules/{name}_{k}.{ext}
+    url: {url(SRC, "Stash", name, f"{st}.{ext}")}
+    path: ./rules/{st}.{ext}
     interval: 86400""")
-            rules.append(f"  - RULE-SET, {pid}, {policy}" + (", no-resolve" if k == "IP" else ""))
+            rules.append(f"  - RULE-SET, {pid(st)}, {policy}" + (", no-resolve" if beh[st] == "ipcidr" else ""))
         return "```yaml\nrule-providers:\n" + "\n\n".join(providers) + "\n\nrules:\n" + "\n".join(rules) + "\n```"
 
     fmts = [(ext, fmt, title) for ext, fmt, title in (("yaml", "yaml", "YAML 格式"), ("list", "text", "TEXT 格式"))
-            if any(has(k, ext) for k in kinds)]
+            if any(has(u["stem"], ext) for u in us)]
     intro = "在配置文件中通过 `rule-providers` 引用，并在 `rules` 中使用 `RULE-SET`。"
     if len(fmts) > 1:
         intro += "YAML 与 TEXT 两种格式任选其一，`format` 与 `path` 的扩展名需与所选文件一致。"
@@ -260,21 +333,28 @@ def section_stash(name, rf, meta):
 | `interval` | 自动更新间隔，单位秒，`86400` 为 1 天 |""")
 
     diff = []
-    if "Domain" in kinds:
-        names = " / ".join(f"`{name}_Domain.{e}`" for e in ("yaml", "list") if has("Domain", e))
-        diff.append(f"{names}：`behavior: domain`，仅包含域名，`+.` 前缀匹配域名本身及其所有子域名（等同 `DOMAIN-SUFFIX`），无前缀为精确匹配（等同 `DOMAIN`）。")
-    if "IP" in kinds:
-        names = " / ".join(f"`{name}_IP.{e}`" for e in ("yaml", "list") if has("IP", e))
-        diff.append(f"{names}：`behavior: ipcidr`，仅包含 IP 段，`no-resolve` 需要写在 `RULE-SET` 那一行。")
+    files_of = lambda b: " / ".join(f"`{u['stem']}.{e}`" for u in us if beh[u["stem"]] == b
+                                    for e in ("yaml", "list") if has(u["stem"], e))
+    if "domain" in beh.values():
+        diff.append(f"{files_of('domain')}：`behavior: domain`，仅包含域名，`+.` 前缀匹配域名本身及其所有子域名（等同 `DOMAIN-SUFFIX`），无前缀为精确匹配（等同 `DOMAIN`）。")
+    if "ipcidr" in beh.values():
+        diff.append(f"{files_of('ipcidr')}：`behavior: ipcidr`，仅包含 IP 段，`no-resolve` 需要写在 `RULE-SET` 那一行。")
     if len(fmts) > 1:
         diff.append("`.yaml` 与 `.list` 内容完全相同，仅格式不同：`.yaml` 为 YAML 格式（`payload:` 列表），`.list` 为纯文本格式（每行一条），任选其一即可。")
     diff.append("相比 `classical`，`domain` / `ipcidr` 类型使用域名树、前缀树匹配，性能更好、内存占用更低。")
 
     notes = []
-    if len(kinds) > 1:
+    doms = [f"`{pid(u['stem'])}`" for u in us if beh[u["stem"]] == "domain"]
+    ips = [f"`{pid(u['stem'])}`" for u in us if beh[u["stem"]] == "ipcidr"]
+    if len(us) > 1 and meta.get("files"):
+        notes += [
+            f"共 {len(us)} 个规则集，可按需引用，`behavior` 必须与各文件类型一致，不能写成 `classical`。",
+            f"同时引用时 {' / '.join(doms)} 建议放在 {' / '.join(ips)} 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。",
+        ]
+    elif len(us) > 1:
         notes += [
             "域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。",
-            f"`{low}-domain` 建议放在 `{low}-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。",
+            f"{doms[0]} 建议放在 {ips[0]} 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。",
         ]
     else:
         notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")

@@ -67,6 +67,8 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/<
   - Stash 官方规则集支持 `behavior`：`domain` / `ipcidr` / `classical`，`format`：`yaml` / `text`（`domain` / `ipcidr` 另支持二进制 MRS）。按官方建议，条目多时用性能与内存更优的 `domain` / `ipcidr`，因此不用 `classical`，也暂不提供 MRS；`no-resolve` 写在用户配置引用规则集的 `RULE-SET` 行，不写进规则文件。
   - 修改规则文件后缀或文件名时，同步修改 `01_scripts/gen_readme.py` 中的文件名并重新生成 README。改名会让已发布的旧链接失效。
 
+一个规则需要按域名、IP 拆成多个文件供按需引用时（如 `China` 的 `ChinaDomain` / `ChinaIP` / `ChinaIPv6`），四个客户端都用这些文件名（Stash 为 `.yaml` / `.list` 各一份），并在 `rules_meta.json` 的 `files` 中按引用顺序登记文件名与规则名称（`[{name, tag}]`），README 会为每个文件各写一行引用；此时 Stash 不再使用 `<名>_Domain` / `<名>_IP` 命名。
+
 Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD`、`IP-ASN` 等类型，这类规则只出现在其它三个客户端，并在 Stash README 中说明。
 
 每个规则文件顶部有统计头，数字必须与实际条目一致：
@@ -100,7 +102,7 @@ python3 01_scripts/gen_readme.py AI         # 只生成指定规则
 - 规则统计、「规则信息」中的文件链接、`no-resolve` 相关说明从规则文件解析（README 不单独列「规则文件」一节）；最后更新时间取文件头的 `# UPDATED:`。
 - 规则简介、分组说明、某客户端额外的注意事项写在 `01_scripts/rules_meta.json`（`description`、`groups`、`notes.<客户端>`）。
 - 规则参考的上游地址写在 `rules_meta.json` 的 `sources`（`[{name, usage, urls}]`），生成 README 的「数据来源」一节；表格只列「来源」与「地址」，`usage` 仅作维护备注，不写入 README。GitHub 上的来源一律写成 `https://raw.githubusercontent.com/<用户>/<仓库>/<分支>/<路径>` 源站地址，不用 jsDelivr 等 CDN 地址。同一仓库为同一应用提供多个客户端版本、内容相同时（如 blackmatrix7/ios_rule_script 的 Telegram、X、TikTok 等），只收录 Shadowrocket 版一个地址，不重复列出其它客户端；AI 这类按厂商拆成多个应用（OpenAI、Anthropic、Gemini 等）的，每个应用各收录一个地址。「来源」名称自动链接到 GitHub 仓库主页（从 Raw 地址推出）；非 GitHub 来源如需链接，在该条来源中加 `link` 字段。用户要求更新某条规则时，先读该规则的 `sources`，逐个重新检索、合并去重，并按「整理规则」的要求核对后再改规则文件；新的参考来源也补进 `sources`。
-- 使用说明中的示例统一用 GitHub Raw 源站地址，策略组写成规则名、QuantumultX 图标写成 `{ICON-URL}` 占位符，仅作格式示范。策略固定的规则（如 LAN 固定为 `DIRECT`）在 `rules_meta.json` 中写 `policy`（示例中的策略）与 `tag`（Loon、QuantumultX 的规则名称），README 改用这两个值，并省略「策略组为示例名称」之类的说明。
+- 使用说明中的示例统一用 GitHub Raw 源站地址，策略组写成规则名、QuantumultX 图标写成 `{ICON-URL}` 占位符，仅作格式示范。策略固定的规则（如 LAN 固定为 `DIRECT`）在 `rules_meta.json` 中写 `policy`（示例中的策略）与 `tag`（Loon、QuantumultX 的规则名称），README 改用这两个值，并省略「策略组为示例名称」之类的说明；拆成多个文件的规则，各文件的规则名称写在 `files[].tag`。
 - 规则链接共 6 条线路：GitHub Raw、jsDelivr CDN 为主用，直接展示；Fastly / GCore / Cloudflare（jsDelivr 其它节点）与 GHProxy 为备用，收在 `<details>` 折叠中。
 - 仓库地址、镜像线路、各客户端的说明文案都在 `gen_readme.py` 顶部常量与 `section_*` 函数中修改。
 
