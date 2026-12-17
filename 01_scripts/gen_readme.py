@@ -5,8 +5,8 @@
   Shadowrocket / Loon / QuantumultX : <规则名>.list
   Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
                                       <规则名>_IP.yaml / .list（behavior: ipcidr）
-一个规则目录拆成多个规则文件时（如 China 的 ChinaDomain / ChinaIP / ChinaIPv6），在 rules_meta.json 的
-files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "ChinaDomain", "tag": "直连域名"}, ...]；
+一个规则目录拆成多个规则文件时（如 China 的 China_Domain / China_IPv4 / China_IPv6），在 rules_meta.json 的
+files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "China_Domain", "tag": "国内直连域名"}, ...]；
 四个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，

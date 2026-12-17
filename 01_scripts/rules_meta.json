@@ -270,20 +270,20 @@
     ]
   },
   "China": {
-    "description": "中国大陆直连规则，拆为域名（ChinaDomain）、IPv4（ChinaIP）、IPv6（ChinaIPv6）三个文件，可按需引用。域名覆盖国内顶级域名、常见服务关键词与国内常用网站，IP 段为中国大陆 IPv4 / IPv6 地址段。由 ACL4SSR、Loyalsoldier、blackmatrix7 的规则合并去重，IP 段聚合后去除重叠。",
+    "description": "中国大陆直连规则，拆为域名（China_Domain）、IPv4（China_IPv4）、IPv6（China_IPv6）三个文件，可按需引用。域名覆盖国内顶级域名、常见服务关键词与国内常用网站，IP 段为中国大陆 IPv4 / IPv6 地址段。由 ACL4SSR、Loyalsoldier、blackmatrix7 的规则合并去重，IP 段聚合后去除重叠。",
     "policy": "DIRECT",
     "files": [
       {
-        "name": "ChinaDomain",
-        "tag": "直连域名"
+        "name": "China_Domain",
+        "tag": "国内直连域名"
       },
       {
-        "name": "ChinaIP",
-        "tag": "直连IP"
+        "name": "China_IPv4",
+        "tag": "国内直连IPv4"
       },
       {
-        "name": "ChinaIPv6",
-        "tag": "直连IPv6"
+        "name": "China_IPv6",
+        "tag": "国内直连IPv6"
       }
     ],
     "groups": {
@@ -302,7 +302,7 @@
       ],
       "QuantumultX": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`；建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
-        "QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `ChinaIP` / `ChinaIPv6`。"
+        "QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `China_IPv4` / `China_IPv6`。"
       ],
       "Loon": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`；建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
@@ -310,7 +310,7 @@
       ],
       "Stash": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`；建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
-        "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`ChinaDomain` 中的「关键词」分组只出现在其它三个客户端。",
+        "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`China_Domain` 中的「关键词」分组只出现在其它三个客户端。",
         "IP 规则集在 `RULE-SET` 行带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。"
       ]
     },

@@ -1,6 +1,6 @@
 # China
 
-> 中国大陆直连规则，拆为域名（ChinaDomain）、IPv4（ChinaIP）、IPv6（ChinaIPv6）三个文件，可按需引用。域名覆盖国内顶级域名、常见服务关键词与国内常用网站，IP 段为中国大陆 IPv4 / IPv6 地址段。由 ACL4SSR、Loyalsoldier、blackmatrix7 的规则合并去重，IP 段聚合后去除重叠。
+> 中国大陆直连规则，拆为域名（China_Domain）、IPv4（China_IPv4）、IPv6（China_IPv6）三个文件，可按需引用。域名覆盖国内顶级域名、常见服务关键词与国内常用网站，IP 段为中国大陆 IPv4 / IPv6 地址段。由 ACL4SSR、Loyalsoldier、blackmatrix7 的规则合并去重，IP 段聚合后去除重叠。
 
 ## 规则信息
 
@@ -9,7 +9,7 @@
 | 名称 | China |
 | 类型 | QuantumultX 分流规则 |
 | 最后更新时间 | `2026-12-16` |
-| 规则文件 | [ChinaDomain.list](./ChinaDomain.list)<br>[ChinaIP.list](./ChinaIP.list)<br>[ChinaIPv6.list](./ChinaIPv6.list) |
+| 规则文件 | [China_Domain.list](./China_Domain.list)<br>[China_IPv4.list](./China_IPv4.list)<br>[China_IPv6.list](./China_IPv6.list) |
 
 ## 规则统计
 
@@ -42,9 +42,9 @@
 
 ```ini
 [filter_remote]
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaDomain.list, tag = 直连域名, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIP.list, tag = 直连IP, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIPv6.list, tag = 直连IPv6, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_Domain.list, tag = 国内直连域名, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv4.list, tag = 国内直连IPv4, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv6.list, tag = 国内直连IPv6, img-url = {ICON-URL}, force-policy = DIRECT, update-interval = 604800, opt-parser = false, enabled = true
 ```
 
 参数说明：
@@ -61,10 +61,10 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 ### 注意事项
 
 - QuantumultX 远程分流规则要求每行带策略名，各规则文件统一使用 `China`，引用时请务必通过 `force-policy` 指定为 `DIRECT`。
-- `ChinaDomain.list` 为域名规则，`ChinaIP.list` / `ChinaIPv6.list` 为 IP 规则，可按需引用；同时引用时域名规则放在 IP 规则之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
+- `China_Domain.list` 为域名规则，`China_IPv4.list` / `China_IPv6.list` 为 IP 规则，可按需引用；同时引用时域名规则放在 IP 规则之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。
 - 本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`；建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。
-- QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `ChinaIP` / `ChinaIPv6`。
+- QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `China_IPv4` / `China_IPv6`。
 
 ## 规则链接
 
@@ -80,18 +80,18 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 | Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
 | GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
 
-### 📄 ChinaDomain.list
+### 📄 China_Domain.list
 
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaDomain.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_Domain.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaDomain.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_Domain.list
 ```
 
 <details>
@@ -100,41 +100,41 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaDomain.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_Domain.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaDomain.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_Domain.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaDomain.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_Domain.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaDomain.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_Domain.list
 ```
 
 </details>
 
-### 📄 ChinaIP.list
+### 📄 China_IPv4.list
 
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIP.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIP.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 <details>
@@ -143,41 +143,41 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIP.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIP.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIP.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIP.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv4.list
 ```
 
 </details>
 
-### 📄 ChinaIPv6.list
+### 📄 China_IPv6.list
 
 **GitHub Raw**
 
 ```
-https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIPv6.list
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 **jsDelivr CDN**
 
 ```
-https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIPv6.list
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 <details>
@@ -186,25 +186,25 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules
 **Fastly**
 
 ```
-https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIPv6.list
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 **GCore**
 
 ```
-https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIPv6.list
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 **Cloudflare**
 
 ```
-https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/ChinaIPv6.list
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 **GHProxy**
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/ChinaIPv6.list
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/China/China_IPv6.list
 ```
 
 </details>

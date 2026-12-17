@@ -67,7 +67,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/<
   - Stash 官方规则集支持 `behavior`：`domain` / `ipcidr` / `classical`，`format`：`yaml` / `text`（`domain` / `ipcidr` 另支持二进制 MRS）。按官方建议，条目多时用性能与内存更优的 `domain` / `ipcidr`，因此不用 `classical`，也暂不提供 MRS；`no-resolve` 写在用户配置引用规则集的 `RULE-SET` 行，不写进规则文件。
   - 修改规则文件后缀或文件名时，同步修改 `01_scripts/gen_readme.py` 中的文件名并重新生成 README。改名会让已发布的旧链接失效。
 
-一个规则需要按域名、IP 拆成多个文件供按需引用时（如 `China` 的 `ChinaDomain` / `ChinaIP` / `ChinaIPv6`），四个客户端都用这些文件名（Stash 为 `.yaml` / `.list` 各一份），并在 `rules_meta.json` 的 `files` 中按引用顺序登记文件名与规则名称（`[{name, tag}]`），README 会为每个文件各写一行引用；此时 Stash 不再使用 `<名>_Domain` / `<名>_IP` 命名。
+一个规则需要按域名、IP 拆成多个文件供按需引用时（如 `China` 的 `China_Domain` / `China_IPv4` / `China_IPv6`），四个客户端都用这些文件名（Stash 为 `.yaml` / `.list` 各一份），并在 `rules_meta.json` 的 `files` 中按引用顺序登记文件名与规则名称（`[{name, tag}]`），README 会为每个文件各写一行引用；此时 Stash 不再使用 `<名>_Domain` / `<名>_IP` 命名。
 
 Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD`、`IP-ASN` 等类型，这类规则只出现在其它三个客户端，并在 Stash README 中说明。
 
