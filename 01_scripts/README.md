@@ -1,0 +1,94 @@
+# 01_scripts
+
+> **生成工具**
+>
+> 存放本仓库的生成脚本与元数据：规则文件生成脚本从上游来源同步并整理出四个客户端的原生格式规则，README 生成脚本从规则、模块文件解析统计数据并生成各级 README，元数据 JSON 保存简介、分组说明、注意事项与数据来源等无法从文件解析的内容。生成出来的文件都不要手动编辑，修改脚本或元数据后重新运行即可。
+
+## 文件一览
+
+| 文件 | 类型 | 作用 |
+| --- | --- | --- |
+| [build_rules_common.py](./build_rules_common.py) | 公共模块 | 规则文件生成脚本共用的函数：读取来源、去掉被上级后缀覆盖的域名、按四个客户端的格式输出并写统计头 |
+| [build_lan_rules.py](./build_lan_rules.py) | 规则文件生成 | 生成 LAN 规则 |
+| [build_china_rules.py](./build_china_rules.py) | 规则文件生成 | 生成 China 规则 |
+| [build_global_rules.py](./build_global_rules.py) | 规则文件生成 | 生成 Global 规则 |
+| [build_adblock_rules_exclude.py](./build_adblock_rules_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
+| [gen_readme.py](./gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
+| [gen_module_readme.py](./gen_module_readme.py) | README 生成 | 生成各模块、插件、重写、覆写目录下的 README.md |
+| [gen_root_readme.py](./gen_root_readme.py) | README 生成 | 生成仓库根目录的 README.md，汇总规则与模块，并整理「特别感谢」 |
+| [gen_icon_json.py](./gen_icon_json.py) | 订阅生成 | 生成 `image/collection_<序号>/` 下的图标订阅 JSON |
+| [rules_meta.json](./rules_meta.json) | 元数据 | 分流规则的简介、分组说明、注意事项、使用说明示例与数据来源 |
+| [modules_meta.json](./modules_meta.json) | 元数据 | 模块、插件、重写、覆写额外的注意事项 |
+
+## 规则文件生成
+
+以下规则的规则文件由脚本生成。修改条目、来源或排除名单时改脚本，再重新生成。
+
+| 规则 | 脚本 | 数据 | 排除名单 |
+| --- | --- | --- | --- |
+| LAN | `build_lan_rules.py` | 脚本内手工整理的 `GROUPS`，IP 段以 IANA 特殊用途地址登记表为准，不下载来源 | — |
+| China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
+| Global | `build_global_rules.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
+| AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
+
+```bash
+python3 01_scripts/build_china_rules.py                       # 在线下载来源并生成，UPDATED 取今天
+python3 01_scripts/build_china_rules.py --updated 2026-12-16  # 指定 UPDATED
+python3 01_scripts/build_china_rules.py --src <目录>           # 用已下载的来源文件（文件名同脚本 SOURCES 的键）
+```
+
+- 四个脚本用法相同；LAN 不下载来源，只有 `--updated` 参数。
+- 脚本中的 `SOURCES` 与 `rules_meta.json` 中该规则的 `sources` 保持一致；只列为参考、不参与合并的来源只写在 `rules_meta.json`。
+- 发现误拦或不该收录的条目时，补进对应脚本的排除名单，并在注释中写明原因。
+- 改输出格式时只改 `build_rules_common.py`，四个脚本会一起生效。
+
+## 无需生成脚本
+
+AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，直接修改四个客户端的规则文件。
+
+| 规则 | 不用脚本生成的原因 |
+| --- | --- |
+| AI | 只收录 AI 专用的子域名，`googleapis.com`、`facebook.com`、`cloudflare.com` 这类整站共用的域名不收录，同一来源中哪些能收需要逐条判断。参考了 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 等七个仓库，各家口径不一：有的整站收录、有的只收子域名，还有 `DOMAIN-REGEX` 需改写成 `DOMAIN-WILDCARD`。IP 段还要用 RIPEstat 核对持有人，剔除属于云服务商的条目。这些都写不成固定的合并逻辑 |
+| Telegram | 条目少（约 50 条），按「核心与生态」「Telegraph」「CDN与文件」等分组手工整理。IP 段以 Telegram 官方 `cidr.txt` 为准，ASN 需用 RIPEstat 核对实际公告的 IP 段，剔除不属于 Telegram 的条目，各来源只作参考 |
+
+更新这两条规则时：
+
+1. 读 `rules_meta.json` 中该规则的 `sources`，逐个重新检索。
+2. 列出现有规则还没覆盖的条目，逐条核对后决定是否收录，并按 AGENTS.md「整理规则」的要求去重。
+3. 四个客户端的规则文件同步修改，并更新文件头的统计数与 `# UPDATED:`。
+
+## README 与订阅生成
+
+```bash
+python3 01_scripts/gen_readme.py              # 生成所有规则的 README
+python3 01_scripts/gen_readme.py AI           # 只生成指定规则
+python3 01_scripts/gen_module_readme.py       # 生成所有模块的 README
+python3 01_scripts/gen_root_readme.py         # 生成根目录 README
+python3 01_scripts/gen_icon_json.py           # 生成所有图标集合的订阅 JSON
+```
+
+- 规则统计、分类统计、最后更新时间从规则文件解析；简介、分组说明、注意事项、数据来源取自 `rules_meta.json`。
+- 模块的名称、简介、图标、更新时间、参考来源取自文件头；额外的注意事项取自 `modules_meta.json`。
+- 根目录 README 复用规则与模块 README 的解析结果，新增、删除或修改规则与模块后都要重新运行。
+- 新增或删除图标后运行 `gen_icon_json.py`，并同步更新该集合 README 与 `image/README.md` 中的数量。
+
+## 元数据
+
+### rules_meta.json
+
+以规则名为键，每条规则可写以下字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `description` | 规则简介，显示在 README 顶部 |
+| `groups` | 分组说明，键为规则文件中的 `# 分组名` 注释 |
+| `notes.<客户端>` | 追加到该客户端 README「注意事项」末尾的说明 |
+| `sources` | 数据来源 `[{name, usage, urls, link?, thanks?}]`：`usage` 仅作维护备注，不写入 README；非 GitHub 来源可用 `link` 指定链接；数据服务、官方 IP 段等不算参考项目的来源加 `"thanks": false`，不列进根目录「特别感谢」 |
+| `policy` / `tag` | 使用说明示例中的策略与规则名称（Loon、QuantumultX），不写时都用规则名 |
+| `policy_fixed` | `policy` 为 `DIRECT` / `REJECT` 时默认视为固定策略；示例写内置策略、实际会换成自定义策略组时设为 `false`（如 AdBlock） |
+| `position_note` | 设为 `false` 时不输出「放在 `GEOIP,CN` 之前」的通用位置说明，由 `notes` 自行说明（如 AdBlock 应放在最前面） |
+| `files` | 一个规则拆成多个文件时，按引用顺序登记文件名与规则名称 `[{name, tag}]`（如 China、Global） |
+
+### modules_meta.json
+
+以模块名为键，`notes.common` 对四个客户端都生效，`notes.<客户端>` 只对该客户端生效，内容追加到模块 README 的「注意事项」。

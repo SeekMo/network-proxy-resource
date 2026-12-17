@@ -56,7 +56,7 @@ Loon/plugin/<应用>/              Loon 插件 <模块名>.lpx
 Stash/override/<应用>/           Stash 覆写 <模块名>.stoverride
 common-js/<应用>/                模块、插件、重写、覆写共用的 JS 脚本
 image/collection_<序号>/         图标等图片资源，按样式与尺寸分组（见 image/README.md）
-01_scripts/                      README 生成脚本
+01_scripts/                      规则文件与 README 生成脚本、元数据（见 01_scripts/README.md）
 ```
 
 ## 说明
