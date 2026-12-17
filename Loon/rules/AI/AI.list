@@ -1,12 +1,12 @@
 # NAME: AI
-# UPDATED: 2026-12-13
+# UPDATED: 2026-12-17
 # DOMAIN: 59
-# DOMAIN-SUFFIX: 227
+# DOMAIN-SUFFIX: 229
 # DOMAIN-WILDCARD: 4
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 2
 # IP-CIDR6: 1
-# TOTAL: 295
+# TOTAL: 297
 
 # OpenAI（ChatGPT/Sora/Codex）
 DOMAIN-SUFFIX,openai.com
@@ -78,6 +78,7 @@ DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,bard.google.com
@@ -285,6 +286,7 @@ DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,comfy.org
 DOMAIN-SUFFIX,comfyci.org
 DOMAIN-SUFFIX,comfyregistry.org
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,gateway.ai.cloudflare.com
 # 通用依赖（登录验证/支付/客服/监控）
 DOMAIN-SUFFIX,identrust.com

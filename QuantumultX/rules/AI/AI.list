@@ -1,12 +1,12 @@
 # NAME: AI
-# UPDATED: 2026-12-13
+# UPDATED: 2026-12-17
 # HOST: 59
-# HOST-SUFFIX: 227
+# HOST-SUFFIX: 229
 # HOST-WILDCARD: 4
 # HOST-KEYWORD: 2
 # IP-CIDR: 2
 # IP6-CIDR: 1
-# TOTAL: 295
+# TOTAL: 297
 # POLICY: AI（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # OpenAI（ChatGPT/Sora/Codex）
@@ -79,6 +79,7 @@ HOST-SUFFIX,labs.google,AI
 HOST-SUFFIX,flow.google,AI
 HOST-SUFFIX,opal.google,AI
 HOST-SUFFIX,gemma.ai,AI
+HOST-SUFFIX,g.ai,AI
 HOST-SUFFIX,ai.studio,AI
 HOST-SUFFIX,gemini.google.com,AI
 HOST-SUFFIX,bard.google.com,AI
@@ -286,6 +287,7 @@ HOST-SUFFIX,spicywriter.com,AI
 HOST-SUFFIX,comfy.org,AI
 HOST-SUFFIX,comfyci.org,AI
 HOST-SUFFIX,comfyregistry.org,AI
+HOST-SUFFIX,undetectable.ai,AI
 HOST-SUFFIX,gateway.ai.cloudflare.com,AI
 # 通用依赖（登录验证/支付/客服/监控）
 HOST-SUFFIX,identrust.com,AI

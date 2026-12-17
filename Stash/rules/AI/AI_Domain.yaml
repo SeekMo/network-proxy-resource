@@ -1,10 +1,10 @@
 # NAME: AI
-# UPDATED: 2026-12-13
+# UPDATED: 2026-12-17
 # BEHAVIOR: domain
 # FORMAT: yaml
 # DOMAIN: 59
-# DOMAIN-SUFFIX: 227
-# TOTAL: 286
+# DOMAIN-SUFFIX: 229
+# TOTAL: 288
 
 payload:
   # OpenAI（ChatGPT/Sora/Codex）
@@ -71,6 +71,7 @@ payload:
   - '+.flow.google'
   - '+.opal.google'
   - '+.gemma.ai'
+  - '+.g.ai'
   - '+.ai.studio'
   - '+.gemini.google.com'
   - '+.bard.google.com'
@@ -275,6 +276,7 @@ payload:
   - '+.comfy.org'
   - '+.comfyci.org'
   - '+.comfyregistry.org'
+  - '+.undetectable.ai'
   - '+.gateway.ai.cloudflare.com'
   # 通用依赖（登录验证/支付/客服/监控）
   - '+.identrust.com'

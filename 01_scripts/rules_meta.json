@@ -132,9 +132,9 @@
       },
       {
         "name": "LM-Firefly/Rules",
-        "usage": "OpenAI 域名参考",
+        "usage": "境外 AI 服务域名参考",
         "urls": [
-          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/OpenAI.list"
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/AI-Oversea.list"
         ]
       },
       {
