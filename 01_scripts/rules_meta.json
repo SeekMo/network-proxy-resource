@@ -341,5 +341,82 @@
         ]
       }
     ]
+  },
+  "Global": {
+    "description": "境外常用网站与服务的代理规则，作为分流策略中的兜底补充。同步 blackmatrix7 的 Global 规则，去掉被上级后缀覆盖的子域名；MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则仅列为参考来源，未合并。",
+    "policy": "PROXY",
+    "files": [
+      {
+        "name": "Global_Domain",
+        "tag": "国际代理域名"
+      },
+      {
+        "name": "Global_IP",
+        "tag": "国际代理IP"
+      }
+    ],
+    "groups": {
+      "域名": "境外常用网站与服务的域名",
+      "关键词": "Google、YouTube、Facebook、Telegram 等境外服务的域名关键词",
+      "IPv4": "Telegram、Facebook、Google、LINE 等境外服务的 IPv4 段",
+      "IPv6": "Telegram 等境外服务的 IPv6 段"
+    },
+    "notes": {
+      "Shadowrocket": [
+        "本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示；如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。",
+        "本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。"
+      ],
+      "QuantumultX": [
+        "本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示；如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。",
+        "本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。"
+      ],
+      "Loon": [
+        "本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示；如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。",
+        "本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。"
+      ],
+      "Stash": [
+        "本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示；如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。",
+        "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`Global_Domain` 中的「关键词」分组只出现在其它三个客户端。",
+        "本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。"
+      ]
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/proxy.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY.list"
+        ]
+      },
+      {
+        "name": "Loyalsoldier/clash-rules",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "规则数据的同步来源（域名、关键词、IP 段）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global_Domain.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list"
+        ]
+      }
+    ]
   }
 }

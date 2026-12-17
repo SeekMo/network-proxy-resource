@@ -175,10 +175,15 @@ def collect(client, name):
     return parsed, stat
 
 
+# 客户端内置策略：示例中写这些时视为固定策略，不再提示「策略组为示例名称」
+BUILTIN_POLICIES = {"DIRECT", "REJECT"}
+
+
 def policy_of(name, meta):
-    """返回 (策略, 规则名称, 是否固定策略)：rules_meta.json 中写了 policy 时策略固定（如 LAN 固定为 DIRECT），
-    否则策略组与规则名称都用规则名作示例。"""
-    return meta.get("policy", name), meta.get("tag", name), "policy" in meta
+    """返回 (策略, 规则名称, 是否固定策略)：策略与规则名称取 rules_meta.json 的 policy / tag，未写时都用规则名作示例；
+    policy 为 DIRECT 等内置策略时视为固定策略（如 LAN、China），否则视为示例策略组（如 Global 的 PROXY）。"""
+    policy = meta.get("policy", name)
+    return policy, meta.get("tag", name), policy in BUILTIN_POLICIES
 
 
 def is_domain(r):
@@ -199,9 +204,9 @@ def order_note(rf, us):
             "大部分请求在域名阶段即可命中，不会触发 DNS 解析。"]
 
 
-def common_notes(name, rf, us, fixed):
+def common_notes(name, rf, us, fixed, policy):
     """Shadowrocket / Loon 共用：策略组示例、no-resolve、多文件引用顺序。"""
-    notes = [] if fixed else [f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    notes = [] if fixed else [f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组。"]
     nr = [u["files"][0] for u in us if rf[u["files"][0]].no_resolve]
     if nr:
         notes.append(f"{'、'.join(f'`{f}`' for f in nr)} 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。")
@@ -218,7 +223,7 @@ def section_shadowrocket(name, rf, meta):
 [Rule]
 {lines}
 ```"""
-    notes = common_notes(name, rf, us, fixed)
+    notes = common_notes(name, rf, us, fixed, policy)
     if not fixed:
         notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
@@ -234,7 +239,7 @@ def section_loon(name, rf, meta):
 [Remote Rule]
 {lines}
 ```"""
-    notes = common_notes(name, rf, us, fixed)
+    notes = common_notes(name, rf, us, fixed, policy)
     if not fixed:
         notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
@@ -359,7 +364,7 @@ def section_stash(name, rf, meta):
     else:
         notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")
     if not fixed:
-        notes.append(f"策略组 `{name}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
+        notes.append(f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
     return diff, "\n".join(usage).rstrip(), notes
 
 
