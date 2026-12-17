@@ -18,6 +18,7 @@
 | 名称 | Shadowrocket | QuantumultX | Loon | Stash |
 | --- | --- | --- | --- | --- |
 | AI | [297 条](./Shadowrocket/rules/AI/README.md) | [297 条](./QuantumultX/rules/AI/README.md) | [297 条](./Loon/rules/AI/README.md) | [291 条](./Stash/rules/AI/README.md) |
+| AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
 | LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |

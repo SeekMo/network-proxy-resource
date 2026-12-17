@@ -418,5 +418,59 @@
         ]
       }
     ]
+  },
+  "AdBlock": {
+    "description": "广告、追踪与统计服务的拦截规则，覆盖国内外广告联盟、App 内广告与统计 SDK、运营商广告等。同步 ACL4SSR 的 BanAD 与 LM-Firefly 的 Adblock 规则，合并去重并去掉被上级后缀覆盖的子域名，另去掉会误拦正常服务的关键词（如 `admobile`、`adsystem`）与整站主域（如 `lufax.com`、`gvt2.com`）；Loyalsoldier 的 reject 规则仅列为参考来源，未合并。",
+    "policy": "REJECT",
+    "policy_fixed": false,
+    "position_note": false,
+    "tag": "广告拦截",
+    "groups": {
+      "广告与追踪域名": "国内外广告联盟、App 内广告与统计 SDK、运营商广告、恶意推广站点等域名",
+      "广告关键词": "`admaster`、`appsflyer`、`omniture` 等广告与统计服务的域名关键词",
+      "广告 IP": "App 内广告直接以 IP 发起请求时使用的 IP 段"
+    },
+    "notes": {
+      "Shadowrocket": [
+        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦；遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
+      ],
+      "QuantumultX": [
+        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦；遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
+      ],
+      "Loon": [
+        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦；遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
+      ],
+      "Stash": [
+        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，「广告关键词」分组只出现在其它三个客户端。",
+        "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦；遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
+      ]
+    },
+    "sources": [
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "规则数据的同步来源（广告关键词、广告联盟域名）",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "规则数据的同步来源（App 广告与统计域名、广告 IP）",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Adblock/Adblock.list"
+        ]
+      },
+      {
+        "name": "Loyalsoldier/surge-rules",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/reject.txt"
+        ]
+      }
+    ]
   }
 }

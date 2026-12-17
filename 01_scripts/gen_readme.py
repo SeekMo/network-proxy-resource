@@ -181,9 +181,11 @@ BUILTIN_POLICIES = {"DIRECT", "REJECT"}
 
 def policy_of(name, meta):
     """返回 (策略, 规则名称, 是否固定策略)：策略与规则名称取 rules_meta.json 的 policy / tag，未写时都用规则名作示例；
-    policy 为 DIRECT 等内置策略时视为固定策略（如 LAN、China），否则视为示例策略组（如 Global 的 PROXY）。"""
+    policy 为 DIRECT 等内置策略时视为固定策略（如 LAN、China），否则视为示例策略组（如 Global 的 PROXY）；
+    可用 policy_fixed 覆盖（如 AdBlock 示例写 REJECT，但实际会换成「广告拦截」等策略组，设为 false）。
+    position_note 为 false 时不输出「建议放在 GEOIP,CN 之前」的通用位置说明（由 notes 自行说明）。"""
     policy = meta.get("policy", name)
-    return policy, meta.get("tag", name), policy in BUILTIN_POLICIES
+    return policy, meta.get("tag", name), meta.get("policy_fixed", policy in BUILTIN_POLICIES)
 
 
 def is_domain(r):
@@ -224,7 +226,7 @@ def section_shadowrocket(name, rf, meta):
 {lines}
 ```"""
     notes = common_notes(name, rf, us, fixed, policy)
-    if not fixed:
+    if not fixed and meta.get("position_note", True):
         notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
@@ -240,7 +242,7 @@ def section_loon(name, rf, meta):
 {lines}
 ```"""
     notes = common_notes(name, rf, us, fixed, policy)
-    if not fixed:
+    if not fixed and meta.get("position_note", True):
         notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
     return None, usage, notes
 
@@ -364,7 +366,8 @@ def section_stash(name, rf, meta):
     else:
         notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")
     if not fixed:
-        notes.append(f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。")
+        notes.append(f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组"
+                     + ("；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。" if meta.get("position_note", True) else "。"))
     return diff, "\n".join(usage).rstrip(), notes
 
 
