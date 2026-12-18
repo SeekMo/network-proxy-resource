@@ -19,7 +19,7 @@ image/collection_<序号>/     图片资源：图标等，按样式、尺寸分�
 01_scripts/                  生成工具
 ```
 
-各客户端下的 `rules/`、`module/`、`plugin/`、`rewrite/`、`override/` 目录名一律小写。规则目录直接放在 `rules/` 下，不再加分类层（不写成 `rules/AI/OpenAI/` 这样的两级目录）。同一规则在四个客户端中使用相同的规则名。
+各客户端下的 `rules/`、`module/`、`plugin/`、`rewrite/`、`override/` 目录名一律小写。规则目录直接放在 `rules/` 下，不再加分类层；唯一的例外是 AI 的细分规则，放在 `rules/AI/<厂商>/`（OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple、Others，以及多家共用的「通用依赖」Common），由 AI 规则拆分生成，规则名写成 `AI/OpenAI`，文件名用最后一段（`OpenAI.list`、Stash 为 `OpenAI_Domain` / `OpenAI_IP`）。同一规则在四个客户端中使用相同的规则名。
 
 模块、插件、重写、覆写中用到的 JS 脚本统一放在 `common-js/`，各客户端的配置通过链接引用，不在客户端目录下重复存放：
 
@@ -102,7 +102,7 @@ python3 01_scripts/gen_readme.py AI         # 只生成指定规则
 - 规则统计、「规则信息」中的文件链接、`no-resolve` 相关说明从规则文件解析（README 不单独列「规则文件」一节）；最后更新时间取文件头的 `# UPDATED:`。
 - 规则简介、分组说明、某客户端额外的注意事项写在 `01_scripts/rules_meta.json`（`description`、`groups`、`notes.<客户端>`）。
 - 规则参考的上游地址写在 `rules_meta.json` 的 `sources`（`[{name, usage, urls}]`），生成 README 的「数据来源」一节；表格只列「来源」与「地址」，`usage` 仅作维护备注，不写入 README。GitHub 上的来源一律写成 `https://raw.githubusercontent.com/<用户>/<仓库>/<分支>/<路径>` 源站地址，不用 jsDelivr 等 CDN 地址。同一仓库为同一应用提供多个客户端版本、内容相同时（如 blackmatrix7/ios_rule_script 的 Telegram、X、TikTok 等），只收录 Shadowrocket 版一个地址，不重复列出其它客户端；AI 这类按厂商拆成多个应用（OpenAI、Anthropic、Gemini 等）的，每个应用各收录一个地址。「来源」名称自动链接到 GitHub 仓库主页（从 Raw 地址推出）；非 GitHub 来源如需链接，在该条来源中加 `link` 字段。用户要求更新某条规则时，先读该规则的 `sources`，逐个重新检索、合并去重，并按「整理规则」的要求核对后再改规则文件；新的参考来源也补进 `sources`。
-- 使用说明中的示例统一用 GitHub Raw 源站地址，策略组写成规则名、QuantumultX 图标写成 `{ICON-URL}` 占位符，仅作格式示范。示例策略或规则名称不用规则名时，在 `rules_meta.json` 中写 `policy`（示例中的策略）与 `tag`（Loon、QuantumultX 的规则名称），README 改用这两个值；`policy` 为 `DIRECT` / `REJECT` 等内置策略时（如 LAN、China）视为固定策略，省略「策略组为示例名称」之类的说明，其它值（如 Global 的 `PROXY`）仍按示例策略组说明；示例写内置策略、实际会换成自定义策略组时（如 AdBlock 示例写 `REJECT`，之后换成「广告拦截」），加 `"policy_fixed": false` 按示例策略组说明；通用的「放在 `GEOIP,CN` 之前」位置说明不适用时（如广告规则应放在最前面），加 `"position_note": false` 并在 `notes` 中自行说明；拆成多个文件的规则，各文件的规则名称写在 `files[].tag`。
+- 使用说明中的示例统一用 GitHub Raw 源站地址，策略组写成规则名、QuantumultX 图标写成 `{ICON-URL}` 占位符，仅作格式示范。示例策略或规则名称不用规则名时，在 `rules_meta.json` 中写 `policy`（示例中的策略）与 `tag`（Loon、QuantumultX 的规则名称），README 改用这两个值；`policy` 为 `DIRECT` / `REJECT` 等内置策略时（如 LAN、China）视为固定策略，省略「策略组为示例名称」之类的说明，其它值（如 Global 的 `PROXY`）仍按示例策略组说明；示例写内置策略、实际会换成自定义策略组时（如 AdBlock 示例写 `REJECT`，之后换成「广告拦截」），加 `"policy_fixed": false` 按示例策略组说明；通用的「放在 `GEOIP,CN` 之前」位置说明不适用时（如广告规则应放在最前面），加 `"position_note": false` 并在 `notes` 中自行说明；拆成多个文件的规则，各文件的规则名称写在 `files[].tag`；有细分规则的上级规则（AI）用 `children` 指定细分规则在 README 中的排列顺序，细分规则在 `rules_meta.json` 中以 `AI/OpenAI` 为键。
 - 规则链接共 6 条线路：GitHub Raw、jsDelivr CDN 为主用，直接展示；Fastly / GCore / Cloudflare（jsDelivr 其它节点）与 GHProxy 为备用，收在 `<details>` 折叠中。
 - 仓库地址、镜像线路、各客户端的说明文案都在 `gen_readme.py` 顶部常量与 `section_*` 函数中修改。
 
@@ -144,7 +144,7 @@ python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
 
 ## 规则文件生成
 
-LAN、China、Global、AdBlock 的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成：
+LAN、China、Global、AdBlock 与 AI 细分规则的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
 
 | 规则 | 脚本 | 数据 |
 | --- | --- | --- |
@@ -152,6 +152,7 @@ LAN、China、Global、AdBlock 的规则文件由脚本生成，不要手动编�
 | China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7，排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_global_rules.py` | 只同步 blackmatrix7 |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
+| AI 细分规则 | `build_ai_split_rules.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |
 
 ```bash
 python3 01_scripts/build_china_rules.py                       # 在线下载来源并生成，UPDATED 取今天
@@ -159,7 +160,7 @@ python3 01_scripts/build_china_rules.py --updated 2026-12-16  # 指定 UPDATED
 python3 01_scripts/build_china_rules.py --src <目录>           # 用已下载的来源文件（文件名同脚本 SOURCES 的键）
 ```
 
-- 四个脚本共用 `build_rules_common.py`（读取来源、去掉被上级后缀覆盖的域名、按各客户端格式输出、写统计头）；改输出格式时只改这个文件。
+- 这些脚本共用 `build_rules_common.py`（读取来源、去掉被上级后缀覆盖的域名、按各客户端格式输出、写统计头）；改输出格式时只改这个文件。
 - 脚本中的 `SOURCES` 与 `rules_meta.json` 的 `sources` 保持一致；只列为参考、不参与合并的来源只写在 `rules_meta.json`。
 - 发现新的误拦或不该收录的条目时，补进对应脚本的排除名单并写明原因。
 - 生成后运行 `gen_readme.py <规则名>` 与 `gen_root_readme.py`。

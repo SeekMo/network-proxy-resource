@@ -1,0 +1,18 @@
+# NAME: Apple
+# UPDATED: 2026-12-17
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 1
+# DOMAIN-WILDCARD: 3
+# TOTAL: 10
+
+# Apple（Apple Intelligence）
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-WILDCARD,*mask*.icloud.com
+DOMAIN-WILDCARD,*siri*.apple.com

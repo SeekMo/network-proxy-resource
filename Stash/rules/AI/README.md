@@ -42,6 +42,22 @@
 | 其它AI服务 | 65 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
 | 通用依赖（登录验证/支付/客服/监控） | 32 | 多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计 |
 
+### 细分规则
+
+按厂商拆分出的细分规则，可单独引用；条目均来自本规则，点击名称查看。
+
+| 规则 | 数量(条) | 包含分组 |
+| --- | --- | --- |
+| [OpenAI](./OpenAI/README.md) | 25 | OpenAI（ChatGPT/Sora/Codex） |
+| [Anthropic](./Anthropic/README.md) | 25 | Anthropic（Claude/Claude Code） |
+| [Google](./Google/README.md) | 58 | Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） |
+| [xAI](./xAI/README.md) | 12 | xAI（Grok/Cursor） |
+| [Meta](./Meta/README.md) | 18 | Meta（Meta AI/Muse/Llama） |
+| [Microsoft](./Microsoft/README.md) | 14 | Microsoft（Copilot/GitHub Copilot） |
+| [Apple](./Apple/README.md) | 7 | Apple（Apple Intelligence） |
+| [Others](./Others/README.md) | 100 | Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf/DeepWiki）、JetBrains AI、国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）、其它AI服务 |
+| [Common](./Common/README.md) | 32 | 通用依赖（登录验证/支付/客服/监控） |
+
 ## Stash
 
 ### 文件区别
@@ -125,6 +141,7 @@ rules:
 - `ai-domain` 建议放在 `ai-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `AI` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - `domain` 类型规则集不支持关键字与 `*mask*` 这类通配，因此 Stash 版本不含其它客户端中的 2 条 `DOMAIN-KEYWORD`（`openai`、`anthropic`）与 4 条 `DOMAIN-WILDCARD`（Apple Intelligence 的 3 条与 ChatGPT 的 `chatgpt-async-webps-prod-*.webpubsub.azure.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, *siri*.apple.com, AI`。
+- 如需按厂商分别指定线路，可改用「细分规则」中的 OpenAI、Anthropic 等规则；本规则的「通用依赖」分组单独拆为 Common，按厂商引用时需在各厂商规则之后再引用 Common。
 
 ## 规则链接
 

@@ -1,0 +1,22 @@
+# NAME: Microsoft
+# UPDATED: 2026-12-17
+# HOST: 7
+# HOST-SUFFIX: 7
+# TOTAL: 14
+# POLICY: Microsoft（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Microsoft（Copilot/GitHub Copilot）
+HOST-SUFFIX,githubcopilot.com,Microsoft
+HOST-SUFFIX,copilot.com,Microsoft
+HOST-SUFFIX,copilot-stg.com,Microsoft
+HOST-SUFFIX,copilot.cloud.microsoft,Microsoft
+HOST-SUFFIX,copilot.microsoft.com,Microsoft
+HOST-SUFFIX,ai.azure.com,Microsoft
+HOST-SUFFIX,edgeservices.bing.com,Microsoft
+HOST,sydney.bing.com,Microsoft
+HOST,copilot-proxy.githubusercontent.com,Microsoft
+HOST,copilot-telemetry.githubusercontent.com,Microsoft
+HOST,copilot-telemetry-service.githubusercontent.com,Microsoft
+HOST,copilot-workspace.githubnext.com,Microsoft
+HOST,copilotprodattachments.blob.core.windows.net,Microsoft
+HOST,production-copilot-host-westus.webpubsub.azure.com,Microsoft

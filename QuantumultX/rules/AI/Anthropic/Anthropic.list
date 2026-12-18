@@ -1,0 +1,37 @@
+# NAME: Anthropic
+# UPDATED: 2026-12-17
+# HOST: 4
+# HOST-SUFFIX: 18
+# HOST-KEYWORD: 1
+# IP-CIDR: 2
+# IP6-CIDR: 1
+# TOTAL: 26
+# POLICY: Anthropic（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Anthropic（Claude/Claude Code）
+HOST-SUFFIX,anthropic.com,Anthropic
+HOST-SUFFIX,claude.com,Anthropic
+HOST-SUFFIX,claude.ai,Anthropic
+HOST-SUFFIX,claude.app,Anthropic
+HOST-SUFFIX,clau.de,Anthropic
+HOST-SUFFIX,claude.new,Anthropic
+HOST-SUFFIX,claude.site,Anthropic
+HOST-SUFFIX,claude.dev,Anthropic
+HOST-SUFFIX,claudeusercontent.com,Anthropic
+HOST-SUFFIX,claudemcpcontent.com,Anthropic
+HOST-SUFFIX,claudemcpclient.com,Anthropic
+HOST-SUFFIX,claudeacademy.com,Anthropic
+HOST-SUFFIX,claudepages.dev,Anthropic
+HOST-SUFFIX,claudestudio.com,Anthropic
+HOST-SUFFIX,chatbotclaude.com,Anthropic
+HOST-SUFFIX,ant.dev,Anthropic
+HOST-SUFFIX,anthropic.team,Anthropic
+HOST-SUFFIX,antspace.dev,Anthropic
+HOST,anthropic.auth0.com,Anthropic
+HOST,anthropic-com.ghost.io,Anthropic
+HOST,servd-anthropic-website.b-cdn.net,Anthropic
+HOST,anthropic.com.cdn.cloudflare.net,Anthropic
+HOST-KEYWORD,anthropic,Anthropic
+IP-CIDR,153.61.0.0/16,Anthropic
+IP-CIDR,160.79.104.0/21,Anthropic
+IP6-CIDR,2607:6bc0::/32,Anthropic

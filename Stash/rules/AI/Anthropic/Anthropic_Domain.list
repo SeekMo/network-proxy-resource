@@ -1,0 +1,31 @@
+# NAME: Anthropic
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 18
+# TOTAL: 22
+
+# Anthropic（Claude/Claude Code）
++.anthropic.com
++.claude.com
++.claude.ai
++.claude.app
++.clau.de
++.claude.new
++.claude.site
++.claude.dev
++.claudeusercontent.com
++.claudemcpcontent.com
++.claudemcpclient.com
++.claudeacademy.com
++.claudepages.dev
++.claudestudio.com
++.chatbotclaude.com
++.ant.dev
++.anthropic.team
++.antspace.dev
+anthropic.auth0.com
+anthropic-com.ghost.io
+servd-anthropic-website.b-cdn.net
+anthropic.com.cdn.cloudflare.net

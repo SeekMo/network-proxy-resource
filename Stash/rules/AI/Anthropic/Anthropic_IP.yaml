@@ -1,0 +1,13 @@
+# NAME: Anthropic
+# UPDATED: 2026-12-17
+# BEHAVIOR: ipcidr
+# FORMAT: yaml
+# IP-CIDR: 2
+# IP-CIDR6: 1
+# TOTAL: 3
+
+payload:
+  # Anthropic（Claude/Claude Code）
+  - '153.61.0.0/16'
+  - '160.79.104.0/21'
+  - '2607:6bc0::/32'

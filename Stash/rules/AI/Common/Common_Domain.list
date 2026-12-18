@@ -1,0 +1,41 @@
+# NAME: Common
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 31
+# TOTAL: 32
+
+# 通用依赖（登录验证/支付/客服/监控）
++.identrust.com
++.withpersona.com
++.yoti.com
++.hcaptcha.com
++.px-cloud.net
++.siftscience.com
++.stripe.com
++.stripe.network
++.stripecdn.com
++.intercom.io
++.intercom-messenger.com
++.intercomcdn.com
++.intercomassets.com
++.algolia.net
++.sentry.io
++.usefathom.com
++.cloudflareinsights.com
++.statsigapi.net
++.api.statsig.com
++.featuregates.org
++.launchdarkly.com
++.segment.io
++.observeit.net
++.us5.datadoghq.com
++.browser-intake-datadoghq.com
++.browser-intake-us3-datadoghq.com
++.browser-intake-us5-datadoghq.com
++.browser-intake-ap1-datadoghq.com
++.browser-intake-ap2-datadoghq.com
++.browser-intake-datadoghq.eu
++.browser-intake-ddog-gov.com
+client-api.arkoselabs.com

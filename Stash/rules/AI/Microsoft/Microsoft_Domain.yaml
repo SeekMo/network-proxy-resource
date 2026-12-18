@@ -1,0 +1,24 @@
+# NAME: Microsoft
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 7
+# TOTAL: 14
+
+payload:
+  # Microsoft（Copilot/GitHub Copilot）
+  - '+.githubcopilot.com'
+  - '+.copilot.com'
+  - '+.copilot-stg.com'
+  - '+.copilot.cloud.microsoft'
+  - '+.copilot.microsoft.com'
+  - '+.ai.azure.com'
+  - '+.edgeservices.bing.com'
+  - 'sydney.bing.com'
+  - 'copilot-proxy.githubusercontent.com'
+  - 'copilot-telemetry.githubusercontent.com'
+  - 'copilot-telemetry-service.githubusercontent.com'
+  - 'copilot-workspace.githubnext.com'
+  - 'copilotprodattachments.blob.core.windows.net'
+  - 'production-copilot-host-westus.webpubsub.azure.com'

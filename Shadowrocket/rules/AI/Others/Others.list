@@ -1,0 +1,114 @@
+# NAME: Others
+# UPDATED: 2026-12-17
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 98
+# TOTAL: 100
+
+# Perplexity
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN,pplx-res.cloudinary.com
+DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
+# Mistral
+DOMAIN-SUFFIX,mistral.ai
+# Hugging Face
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+# Poe
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net
+# Cognition（Devin/Windsurf/DeepWiki）
+DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,windsurf.build
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeiumdata.com
+DOMAIN-SUFFIX,deepwiki.com
+DOMAIN-SUFFIX,deepwiki.org
+# JetBrains AI
+DOMAIN-SUFFIX,jetbrains.ai
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN-SUFFIX,grazie.aws.intellij.net
+# 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,marscode.com
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,dola.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
+DOMAIN-SUFFIX,qwen.com
+DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,kimi.ai
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,minimax.io
+# 其它AI服务
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com
+DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,cohere.ai
+DOMAIN-SUFFIX,together.ai
+DOMAIN-SUFFIX,together.xyz
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabs.com
+DOMAIN-SUFFIX,elevenlabsusercontent.com
+DOMAIN-SUFFIX,zed.dev
+DOMAIN-SUFFIX,ollama.com
+DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,langchain.com
+DOMAIN-SUFFIX,crewai.com
+DOMAIN-SUFFIX,cline.bot
+DOMAIN-SUFFIX,context7.com
+DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,coderabbit.ai
+DOMAIN-SUFFIX,coderabbit.gallery.vsassets.io
+DOMAIN-SUFFIX,duck.ai
+DOMAIN-SUFFIX,diabrowser.com
+DOMAIN-SUFFIX,diabrowser.engineering
+DOMAIN-SUFFIX,arena.ai
+DOMAIN-SUFFIX,artificialanalysis.ai
+DOMAIN-SUFFIX,clipdrop.co
+DOMAIN-SUFFIX,jasper.ai
+DOMAIN-SUFFIX,novelai.net
+DOMAIN-SUFFIX,openart.ai
+DOMAIN-SUFFIX,sider.ai
+DOMAIN-SUFFIX,notegpt.io
+DOMAIN-SUFFIX,tripo3d.ai
+DOMAIN-SUFFIX,lovart.ai
+DOMAIN-SUFFIX,magnific.com
+DOMAIN-SUFFIX,mozilla.ai
+DOMAIN-SUFFIX,nousresearch.com
+DOMAIN-SUFFIX,h2o.ai
+DOMAIN-SUFFIX,anythingllm.com
+DOMAIN-SUFFIX,agentclientprotocol.com
+DOMAIN-SUFFIX,chutes.ai
+DOMAIN-SUFFIX,clawhub.ai
+DOMAIN-SUFFIX,openclaw.ai
+DOMAIN-SUFFIX,commandcode.ai
+DOMAIN-SUFFIX,typesafe.ai
+DOMAIN-SUFFIX,youmind.com
+DOMAIN-SUFFIX,youmind.ai
+DOMAIN-SUFFIX,youmind.site
+DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,tapnow.ai
+DOMAIN-SUFFIX,plannotator.ai
+DOMAIN-SUFFIX,openspec.dev
+DOMAIN-SUFFIX,syntx.ai
+DOMAIN-SUFFIX,talkai.info
+DOMAIN-SUFFIX,dreamgen.com
+DOMAIN-SUFFIX,spicywriter.com
+DOMAIN-SUFFIX,comfy.org
+DOMAIN-SUFFIX,comfyci.org
+DOMAIN-SUFFIX,comfyregistry.org
+DOMAIN-SUFFIX,undetectable.ai
+DOMAIN-SUFFIX,gateway.ai.cloudflare.com

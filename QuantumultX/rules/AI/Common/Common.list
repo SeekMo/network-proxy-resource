@@ -1,0 +1,40 @@
+# NAME: Common
+# UPDATED: 2026-12-17
+# HOST: 1
+# HOST-SUFFIX: 31
+# TOTAL: 32
+# POLICY: Common（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 通用依赖（登录验证/支付/客服/监控）
+HOST-SUFFIX,identrust.com,Common
+HOST-SUFFIX,withpersona.com,Common
+HOST-SUFFIX,yoti.com,Common
+HOST-SUFFIX,hcaptcha.com,Common
+HOST-SUFFIX,px-cloud.net,Common
+HOST-SUFFIX,siftscience.com,Common
+HOST-SUFFIX,stripe.com,Common
+HOST-SUFFIX,stripe.network,Common
+HOST-SUFFIX,stripecdn.com,Common
+HOST-SUFFIX,intercom.io,Common
+HOST-SUFFIX,intercom-messenger.com,Common
+HOST-SUFFIX,intercomcdn.com,Common
+HOST-SUFFIX,intercomassets.com,Common
+HOST-SUFFIX,algolia.net,Common
+HOST-SUFFIX,sentry.io,Common
+HOST-SUFFIX,usefathom.com,Common
+HOST-SUFFIX,cloudflareinsights.com,Common
+HOST-SUFFIX,statsigapi.net,Common
+HOST-SUFFIX,api.statsig.com,Common
+HOST-SUFFIX,featuregates.org,Common
+HOST-SUFFIX,launchdarkly.com,Common
+HOST-SUFFIX,segment.io,Common
+HOST-SUFFIX,observeit.net,Common
+HOST-SUFFIX,us5.datadoghq.com,Common
+HOST-SUFFIX,browser-intake-datadoghq.com,Common
+HOST-SUFFIX,browser-intake-us3-datadoghq.com,Common
+HOST-SUFFIX,browser-intake-us5-datadoghq.com,Common
+HOST-SUFFIX,browser-intake-ap1-datadoghq.com,Common
+HOST-SUFFIX,browser-intake-ap2-datadoghq.com,Common
+HOST-SUFFIX,browser-intake-datadoghq.eu,Common
+HOST-SUFFIX,browser-intake-ddog-gov.com,Common
+HOST,client-api.arkoselabs.com,Common

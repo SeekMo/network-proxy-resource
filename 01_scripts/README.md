@@ -13,6 +13,7 @@
 | [build_china_rules.py](./build_china_rules.py) | 规则文件生成 | 生成 China 规则 |
 | [build_global_rules.py](./build_global_rules.py) | 规则文件生成 | 生成 Global 规则 |
 | [build_adblock_rules_exclude.py](./build_adblock_rules_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
+| [build_ai_split_rules.py](./build_ai_split_rules.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
 | [gen_readme.py](./gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
 | [gen_module_readme.py](./gen_module_readme.py) | README 生成 | 生成各模块、插件、重写、覆写目录下的 README.md |
 | [gen_root_readme.py](./gen_root_readme.py) | README 生成 | 生成仓库根目录的 README.md，汇总规则与模块，并整理「特别感谢」 |
@@ -30,6 +31,7 @@
 | China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_global_rules.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
+| AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others；不下载来源，也没有参数 | — |
 
 ```bash
 python3 01_scripts/build_china_rules.py                       # 在线下载来源并生成，UPDATED 取今天
@@ -37,14 +39,14 @@ python3 01_scripts/build_china_rules.py --updated 2026-12-16  # 指定 UPDATED
 python3 01_scripts/build_china_rules.py --src <目录>           # 用已下载的来源文件（文件名同脚本 SOURCES 的键）
 ```
 
-- 四个脚本用法相同；LAN 不下载来源，只有 `--updated` 参数。
+- 前四个脚本用法相同；LAN 不下载来源，只有 `--updated` 参数；`build_ai_split_rules.py` 直接运行即可，UPDATED 沿用 AI 规则。
 - 脚本中的 `SOURCES` 与 `rules_meta.json` 中该规则的 `sources` 保持一致；只列为参考、不参与合并的来源只写在 `rules_meta.json`。
 - 发现误拦或不该收录的条目时，补进对应脚本的排除名单，并在注释中写明原因。
-- 改输出格式时只改 `build_rules_common.py`，四个脚本会一起生效。
+- 改输出格式时只改 `build_rules_common.py`，所有规则文件生成脚本会一起生效。
 
 ## 无需生成脚本
 
-AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，直接修改四个客户端的规则文件。
+AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，直接修改四个客户端的规则文件。AI 的细分规则（`AI/<厂商>/`）不在此列：它们由 `build_ai_split_rules.py` 从 AI 规则拆分生成，改完 AI 规则后重新运行即可，不要直接修改细分规则文件。
 
 | 规则 | 不用脚本生成的原因 |
 | --- | --- |
@@ -56,6 +58,7 @@ AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，�
 1. 读 `rules_meta.json` 中该规则的 `sources`，逐个重新检索。
 2. 列出现有规则还没覆盖的条目，逐条核对后决定是否收录，并按 AGENTS.md「整理规则」的要求去重。
 3. 四个客户端的规则文件同步修改，并更新文件头的统计数与 `# UPDATED:`。
+4. AI 规则修改后，运行 `build_ai_split_rules.py` 重新拆分细分规则，再生成 README。
 
 ## README 与订阅生成
 
@@ -88,6 +91,7 @@ python3 01_scripts/gen_icon_json.py           # 生成所有图标集合的订�
 | `policy_fixed` | `policy` 为 `DIRECT` / `REJECT` 时默认视为固定策略；示例写内置策略、实际会换成自定义策略组时设为 `false`（如 AdBlock） |
 | `position_note` | 设为 `false` 时不输出「放在 `GEOIP,CN` 之前」的通用位置说明，由 `notes` 自行说明（如 AdBlock 应放在最前面） |
 | `files` | 一个规则拆成多个文件时，按引用顺序登记文件名与规则名称 `[{name, tag}]`（如 China、Global） |
+| `children` | 有细分规则的上级规则（AI）中，细分规则在 README「细分规则」表中的排列顺序；细分规则本身以 `AI/OpenAI` 这样的路径为键 |
 
 ### modules_meta.json
 

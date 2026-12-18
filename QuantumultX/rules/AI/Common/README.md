@@ -1,0 +1,115 @@
+# Common
+
+> 各 AI 平台共用的第三方服务分流规则：Persona / Yoti 身份验证、Arkose / hCaptcha 人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计。从 AI 规则的「通用依赖」分组拆分，配合 OpenAI、Anthropic 等细分规则使用。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | Common |
+| 类型 | QuantumultX 分流规则（[AI](../README.md) 的细分规则） |
+| 最后更新时间 | `2026-12-17` |
+| 规则文件 | [Common.list](./Common.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| HOST | 1 |
+| HOST-SUFFIX | 31 |
+| TOTAL | 32 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| 通用依赖（登录验证/支付/客服/监控） | 32 | 多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计 |
+
+## QuantumultX
+
+### 使用说明
+
+在配置文件的 `[filter_remote]` 段中引用：
+
+```ini
+[filter_remote]
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/Common/Common.list, tag = Common, img-url = {ICON-URL}, force-policy = Common, update-interval = 604800, opt-parser = false, enabled = true
+```
+
+参数说明：
+
+| 参数 | 说明 |
+| --- | --- |
+| `tag` | 规则名称，按实际配置填写 |
+| `img-url` | 规则图标链接，`{ICON-URL}` 为占位符，按实际配置替换 |
+| `force-policy` | 强制使用的策略组，会替换规则文件内每行指定的策略，按实际配置替换 |
+| `update-interval` | 自动更新间隔，单位秒，固定为 `604800`（7 天） |
+| `opt-parser` | 是否通过资源解析器处理。本规则已是 QuantumultX 原生格式，固定为 `false` |
+| `enabled` | 是否启用，固定为 `true` |
+
+### 注意事项
+
+- QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `Common`，引用时请务必通过 `force-policy` 指定实际策略组。
+- 本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。
+- 这些服务也被大量非 AI 网站使用，引用后其它网站的 Stripe 支付、Sentry 监控、hCaptcha 验证等请求也会走同一策略组；只用一家 AI 时，也可以不引用本规则，或改用 AI 集合规则。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 Common.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/Common/Common.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/Common/Common.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/Common/Common.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/Common/Common.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/QuantumultX/rules/AI/Common/Common.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX/rules/AI/Common/Common.list
+```
+
+</details>
+
+## 数据来源
+
+本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护；数据来源见 AI 规则的「数据来源」。

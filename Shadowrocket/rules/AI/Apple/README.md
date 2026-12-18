@@ -1,0 +1,106 @@
+# Apple
+
+> Apple 的 AI 服务分流规则：Apple Intelligence、Siri 与 ChatGPT 扩展所需的中继与验证域名。从 AI 规则中按分组拆分。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | Apple |
+| 类型 | Shadowrocket 分流规则（[AI](../README.md) 的细分规则） |
+| 最后更新时间 | `2026-12-17` |
+| 规则文件 | [Apple.list](./Apple.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| DOMAIN | 6 |
+| DOMAIN-SUFFIX | 1 |
+| DOMAIN-WILDCARD | 3 |
+| TOTAL | 10 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| Apple（Apple Intelligence） | 10 | Apple Intelligence、Siri 与 ChatGPT 扩展所需的中继与验证域名 |
+
+## Shadowrocket
+
+### 使用说明
+
+在配置文件的 `[Rule]` 段中引用，最后一项为策略组名称：
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/rules/AI/Apple/Apple.list,Apple
+```
+
+### 注意事项
+
+- 策略组 `Apple` 为示例名称，按实际配置替换为你自己的策略组。
+- 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 Apple 流量被提前直连。
+- 本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组；不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)；需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 Apple.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/rules/AI/Apple/Apple.list
+```
+
+</details>
+
+## 数据来源
+
+本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护；数据来源见 AI 规则的「数据来源」。

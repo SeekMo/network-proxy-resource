@@ -1,6 +1,6 @@
 """规则生成脚本（build_*_rules*.py）共用的读取、整理与输出函数。
 
-条目统一表示为 (类型, 值)：D 精确域名、S 域名后缀、K 域名关键词、4 IPv4 段、6 IPv6 段；
+条目统一表示为 (类型, 值)：D 精确域名、S 域名后缀、W 域名通配、K 域名关键词、4 IPv4 段、6 IPv6 段；
 分组为 [(分组名, [(类型, 值), ...]), ...]，输出时每组前写 `# 分组名` 注释（README 的分类统计依赖它）。
 各客户端格式见 AGENTS.md「分流规则格式」。
 """
@@ -11,10 +11,10 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SR = {"D": "DOMAIN", "S": "DOMAIN-SUFFIX", "K": "DOMAIN-KEYWORD", "4": "IP-CIDR", "6": "IP-CIDR6"}
-QX = {"D": "HOST", "S": "HOST-SUFFIX", "K": "HOST-KEYWORD", "4": "IP-CIDR", "6": "IP6-CIDR"}
-ORDER = "DSK46"
-STASH_TYPES = {"domain": "DS", "ipcidr": "46"}  # Stash 的 domain 规则集无法表达关键词
+SR = {"D": "DOMAIN", "S": "DOMAIN-SUFFIX", "W": "DOMAIN-WILDCARD", "K": "DOMAIN-KEYWORD", "4": "IP-CIDR", "6": "IP-CIDR6"}
+QX = {"D": "HOST", "S": "HOST-SUFFIX", "W": "HOST-WILDCARD", "K": "HOST-KEYWORD", "4": "IP-CIDR", "6": "IP6-CIDR"}
+ORDER = "DSWK46"
+STASH_TYPES = {"domain": "DS", "ipcidr": "46"}  # Stash 的 domain 规则集无法表达通配与关键词
 
 
 def parse_args(desc, sources=True):
@@ -81,9 +81,11 @@ def write(rel, lines):
     print(f"[完成] {rel}  ({total} 条)")
 
 
-def write_list(rule, stem, groups, updated):
-    """写 Shadowrocket / Loon / QuantumultX 的 <客户端>/rules/<rule>/<stem>.list。"""
+def write_list(rule, stem, groups, updated, policy=None):
+    """写 Shadowrocket / Loon / QuantumultX 的 <客户端>/rules/<rule>/<stem>.list。
+    policy 为 QuantumultX 每行的策略名，默认同 rule（rule 为 AI/OpenAI 这类二级目录时传入 OpenAI）。"""
     groups = [(g, es) for g, es in groups if es]
+    policy = policy or rule
     for client in ("Shadowrocket", "Loon"):
         lines = header(stem, groups, SR, updated)
         for g, es in groups:
@@ -91,10 +93,10 @@ def write_list(rule, stem, groups, updated):
             lines += [f"{SR[t]},{v},no-resolve" if t in "46" else f"{SR[t]},{v}" for t, v in es]
         write(f"{client}/rules/{rule}/{stem}.list", lines)
     lines = header(stem, groups, QX, updated,
-                   bottom=[f"# POLICY: {rule}（在 filter_remote 中可用 force-policy 指定实际策略）"])
+                   bottom=[f"# POLICY: {policy}（在 filter_remote 中可用 force-policy 指定实际策略）"])
     for g, es in groups:
         lines.append(f"# {g}")
-        lines += [f"{QX[t]},{v},{rule}" for t, v in es]
+        lines += [f"{QX[t]},{v},{policy}" for t, v in es]
     write(f"QuantumultX/rules/{rule}/{stem}.list", lines)
 
 

@@ -1,0 +1,17 @@
+# NAME: Apple
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 1
+# TOTAL: 7
+
+payload:
+  # Apple（Apple Intelligence）
+  - '+.smoot.apple.com'
+  - 'apple-relay.apple.com'
+  - 'apple-relay.cloudflare.com'
+  - 'apple-relay.fastly-edge.com'
+  - 'cp4.cloudflare.com'
+  - 'gspe1-ssl.ls.apple.com'
+  - 'guzzoni.apple.com'

@@ -1,0 +1,21 @@
+# NAME: xAI
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN-SUFFIX: 12
+# TOTAL: 12
+
+payload:
+  # xAI（Grok/Cursor）
+  - '+.x.ai'
+  - '+.grok.com'
+  - '+.grok.x.com'
+  - '+.grokusercontent.com'
+  - '+.grokcli.io'
+  - '+.grokbot.com'
+  - '+.grokipedia.com'
+  - '+.cursor.com'
+  - '+.cursor.sh'
+  - '+.cursorapi.com'
+  - '+.cursor-cdn.com'
+  - '+.cursorvm.com'

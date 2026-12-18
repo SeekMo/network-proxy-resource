@@ -1,0 +1,19 @@
+# NAME: Apple
+# UPDATED: 2026-12-17
+# HOST: 6
+# HOST-SUFFIX: 1
+# HOST-WILDCARD: 3
+# TOTAL: 10
+# POLICY: Apple（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Apple（Apple Intelligence）
+HOST-SUFFIX,smoot.apple.com,Apple
+HOST,apple-relay.apple.com,Apple
+HOST,apple-relay.cloudflare.com,Apple
+HOST,apple-relay.fastly-edge.com,Apple
+HOST,cp4.cloudflare.com,Apple
+HOST,gspe1-ssl.ls.apple.com,Apple
+HOST,guzzoni.apple.com,Apple
+HOST-WILDCARD,*mask*.apple-dns.net,Apple
+HOST-WILDCARD,*mask*.icloud.com,Apple
+HOST-WILDCARD,*siri*.apple.com,Apple

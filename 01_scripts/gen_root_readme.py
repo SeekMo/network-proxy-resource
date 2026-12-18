@@ -160,6 +160,7 @@ def main():
         "",
         "```",
         "<客户端>/rules/<规则名>/         分流规则文件 + README.md",
+        "<客户端>/rules/AI/<厂商>/        AI 细分规则（由 AI 规则按厂商拆分生成）",
         "Shadowrocket/module/<应用>/      Shadowrocket 模块 <模块名>.module",
         "QuantumultX/rewrite/<应用>/      QuantumultX 重写 <模块名>.snippet",
         "Loon/plugin/<应用>/              Loon 插件 <模块名>.lpx",

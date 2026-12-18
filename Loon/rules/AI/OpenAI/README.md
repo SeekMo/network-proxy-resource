@@ -1,0 +1,106 @@
+# OpenAI
+
+> OpenAI 的 AI 服务分流规则：ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证。从 AI 规则中按分组拆分。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | OpenAI |
+| 类型 | Loon 分流规则（[AI](../README.md) 的细分规则） |
+| 最后更新时间 | `2026-12-17` |
+| 规则文件 | [OpenAI.list](./OpenAI.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| DOMAIN | 9 |
+| DOMAIN-SUFFIX | 16 |
+| DOMAIN-WILDCARD | 1 |
+| DOMAIN-KEYWORD | 1 |
+| TOTAL | 27 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| OpenAI（ChatGPT/Sora/Codex） | 27 | ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证 |
+
+## Loon
+
+### 使用说明
+
+在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/OpenAI/OpenAI.list, policy = OpenAI, tag = OpenAI, enabled = true
+```
+
+### 注意事项
+
+- 策略组 `OpenAI` 为示例名称，按实际配置替换为你自己的策略组。
+- 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 OpenAI 流量被提前直连。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)；需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 OpenAI.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/OpenAI/OpenAI.list
+```
+
+</details>
+
+## 数据来源
+
+本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护；数据来源见 AI 规则的「数据来源」。

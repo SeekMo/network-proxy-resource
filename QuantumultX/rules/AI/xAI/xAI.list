@@ -1,0 +1,19 @@
+# NAME: xAI
+# UPDATED: 2026-12-17
+# HOST-SUFFIX: 12
+# TOTAL: 12
+# POLICY: xAI（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# xAI（Grok/Cursor）
+HOST-SUFFIX,x.ai,xAI
+HOST-SUFFIX,grok.com,xAI
+HOST-SUFFIX,grok.x.com,xAI
+HOST-SUFFIX,grokusercontent.com,xAI
+HOST-SUFFIX,grokcli.io,xAI
+HOST-SUFFIX,grokbot.com,xAI
+HOST-SUFFIX,grokipedia.com,xAI
+HOST-SUFFIX,cursor.com,xAI
+HOST-SUFFIX,cursor.sh,xAI
+HOST-SUFFIX,cursorapi.com,xAI
+HOST-SUFFIX,cursor-cdn.com,xAI
+HOST-SUFFIX,cursorvm.com,xAI

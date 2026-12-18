@@ -1,0 +1,115 @@
+# NAME: Others
+# UPDATED: 2026-12-17
+# HOST: 2
+# HOST-SUFFIX: 98
+# TOTAL: 100
+# POLICY: Others（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Perplexity
+HOST-SUFFIX,perplexity.ai,Others
+HOST-SUFFIX,perplexity.com,Others
+HOST-SUFFIX,pplx.ai,Others
+HOST,pplx-res.cloudinary.com,Others
+HOST,ppl-ai-file-upload.s3.amazonaws.com,Others
+# Mistral
+HOST-SUFFIX,mistral.ai,Others
+# Hugging Face
+HOST-SUFFIX,huggingface.co,Others
+HOST-SUFFIX,hf.co,Others
+HOST-SUFFIX,hf.space,Others
+# Poe
+HOST-SUFFIX,poe.com,Others
+HOST-SUFFIX,poecdn.net,Others
+# Cognition（Devin/Windsurf/DeepWiki）
+HOST-SUFFIX,devin.ai,Others
+HOST-SUFFIX,windsurf.com,Others
+HOST-SUFFIX,windsurf.build,Others
+HOST-SUFFIX,codeium.com,Others
+HOST-SUFFIX,codeiumdata.com,Others
+HOST-SUFFIX,deepwiki.com,Others
+HOST-SUFFIX,deepwiki.org,Others
+# JetBrains AI
+HOST-SUFFIX,jetbrains.ai,Others
+HOST-SUFFIX,grazie.ai,Others
+HOST-SUFFIX,grazie.aws.intellij.net,Others
+# 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）
+HOST-SUFFIX,coze.com,Others
+HOST-SUFFIX,marscode.com,Others
+HOST-SUFFIX,trae.ai,Others
+HOST-SUFFIX,cici.com,Others
+HOST-SUFFIX,ciciai.com,Others
+HOST-SUFFIX,ciciaicdn.com,Others
+HOST-SUFFIX,dola.com,Others
+HOST-SUFFIX,qwen.ai,Others
+HOST-SUFFIX,qwenlm.ai,Others
+HOST-SUFFIX,qwen.com,Others
+HOST-SUFFIX,qoder.com,Others
+HOST-SUFFIX,kimi.ai,Others
+HOST-SUFFIX,moonshot.ai,Others
+HOST-SUFFIX,minimax.io,Others
+# 其它AI服务
+HOST-SUFFIX,midjourney.com,Others
+HOST-SUFFIX,openrouter.ai,Others
+HOST-SUFFIX,manus.im,Others
+HOST-SUFFIX,manuscdn.com,Others
+HOST-SUFFIX,dify.ai,Others
+HOST-SUFFIX,cerebras.ai,Others
+HOST-SUFFIX,groq.com,Others
+HOST-SUFFIX,cohere.com,Others
+HOST-SUFFIX,cohere.ai,Others
+HOST-SUFFIX,together.ai,Others
+HOST-SUFFIX,together.xyz,Others
+HOST-SUFFIX,elevenlabs.io,Others
+HOST-SUFFIX,elevenlabs.com,Others
+HOST-SUFFIX,elevenlabsusercontent.com,Others
+HOST-SUFFIX,zed.dev,Others
+HOST-SUFFIX,ollama.com,Others
+HOST-SUFFIX,lmstudio.ai,Others
+HOST-SUFFIX,langchain.com,Others
+HOST-SUFFIX,crewai.com,Others
+HOST-SUFFIX,cline.bot,Others
+HOST-SUFFIX,context7.com,Others
+HOST-SUFFIX,kiro.dev,Others
+HOST-SUFFIX,opencode.ai,Others
+HOST-SUFFIX,coderabbit.ai,Others
+HOST-SUFFIX,coderabbit.gallery.vsassets.io,Others
+HOST-SUFFIX,duck.ai,Others
+HOST-SUFFIX,diabrowser.com,Others
+HOST-SUFFIX,diabrowser.engineering,Others
+HOST-SUFFIX,arena.ai,Others
+HOST-SUFFIX,artificialanalysis.ai,Others
+HOST-SUFFIX,clipdrop.co,Others
+HOST-SUFFIX,jasper.ai,Others
+HOST-SUFFIX,novelai.net,Others
+HOST-SUFFIX,openart.ai,Others
+HOST-SUFFIX,sider.ai,Others
+HOST-SUFFIX,notegpt.io,Others
+HOST-SUFFIX,tripo3d.ai,Others
+HOST-SUFFIX,lovart.ai,Others
+HOST-SUFFIX,magnific.com,Others
+HOST-SUFFIX,mozilla.ai,Others
+HOST-SUFFIX,nousresearch.com,Others
+HOST-SUFFIX,h2o.ai,Others
+HOST-SUFFIX,anythingllm.com,Others
+HOST-SUFFIX,agentclientprotocol.com,Others
+HOST-SUFFIX,chutes.ai,Others
+HOST-SUFFIX,clawhub.ai,Others
+HOST-SUFFIX,openclaw.ai,Others
+HOST-SUFFIX,commandcode.ai,Others
+HOST-SUFFIX,typesafe.ai,Others
+HOST-SUFFIX,youmind.com,Others
+HOST-SUFFIX,youmind.ai,Others
+HOST-SUFFIX,youmind.site,Others
+HOST-SUFFIX,vibes.ai,Others
+HOST-SUFFIX,tapnow.ai,Others
+HOST-SUFFIX,plannotator.ai,Others
+HOST-SUFFIX,openspec.dev,Others
+HOST-SUFFIX,syntx.ai,Others
+HOST-SUFFIX,talkai.info,Others
+HOST-SUFFIX,dreamgen.com,Others
+HOST-SUFFIX,spicywriter.com,Others
+HOST-SUFFIX,comfy.org,Others
+HOST-SUFFIX,comfyci.org,Others
+HOST-SUFFIX,comfyregistry.org,Others
+HOST-SUFFIX,undetectable.ai,Others
+HOST-SUFFIX,gateway.ai.cloudflare.com,Others

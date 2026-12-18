@@ -1,0 +1,116 @@
+# NAME: Others
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 98
+# TOTAL: 100
+
+# Perplexity
++.perplexity.ai
++.perplexity.com
++.pplx.ai
+pplx-res.cloudinary.com
+ppl-ai-file-upload.s3.amazonaws.com
+# Mistral
++.mistral.ai
+# Hugging Face
++.huggingface.co
++.hf.co
++.hf.space
+# Poe
++.poe.com
++.poecdn.net
+# Cognition（Devin/Windsurf/DeepWiki）
++.devin.ai
++.windsurf.com
++.windsurf.build
++.codeium.com
++.codeiumdata.com
++.deepwiki.com
++.deepwiki.org
+# JetBrains AI
++.jetbrains.ai
++.grazie.ai
++.grazie.aws.intellij.net
+# 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）
++.coze.com
++.marscode.com
++.trae.ai
++.cici.com
++.ciciai.com
++.ciciaicdn.com
++.dola.com
++.qwen.ai
++.qwenlm.ai
++.qwen.com
++.qoder.com
++.kimi.ai
++.moonshot.ai
++.minimax.io
+# 其它AI服务
++.midjourney.com
++.openrouter.ai
++.manus.im
++.manuscdn.com
++.dify.ai
++.cerebras.ai
++.groq.com
++.cohere.com
++.cohere.ai
++.together.ai
++.together.xyz
++.elevenlabs.io
++.elevenlabs.com
++.elevenlabsusercontent.com
++.zed.dev
++.ollama.com
++.lmstudio.ai
++.langchain.com
++.crewai.com
++.cline.bot
++.context7.com
++.kiro.dev
++.opencode.ai
++.coderabbit.ai
++.coderabbit.gallery.vsassets.io
++.duck.ai
++.diabrowser.com
++.diabrowser.engineering
++.arena.ai
++.artificialanalysis.ai
++.clipdrop.co
++.jasper.ai
++.novelai.net
++.openart.ai
++.sider.ai
++.notegpt.io
++.tripo3d.ai
++.lovart.ai
++.magnific.com
++.mozilla.ai
++.nousresearch.com
++.h2o.ai
++.anythingllm.com
++.agentclientprotocol.com
++.chutes.ai
++.clawhub.ai
++.openclaw.ai
++.commandcode.ai
++.typesafe.ai
++.youmind.com
++.youmind.ai
++.youmind.site
++.vibes.ai
++.tapnow.ai
++.plannotator.ai
++.openspec.dev
++.syntx.ai
++.talkai.info
++.dreamgen.com
++.spicywriter.com
++.comfy.org
++.comfyci.org
++.comfyregistry.org
++.undetectable.ai
++.gateway.ai.cloudflare.com

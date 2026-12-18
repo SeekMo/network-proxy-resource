@@ -1,0 +1,111 @@
+# Others
+
+> 主流厂商以外的 AI 服务分流规则：Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf）、JetBrains AI、国产 AI 海外版，以及 Midjourney、OpenRouter、ElevenLabs 等其它 AI 产品与开发工具。从 AI 规则中按分组拆分。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | Others |
+| 类型 | Loon 分流规则（[AI](../README.md) 的细分规则） |
+| 最后更新时间 | `2026-12-17` |
+| 规则文件 | [Others.list](./Others.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| DOMAIN | 2 |
+| DOMAIN-SUFFIX | 98 |
+| TOTAL | 100 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| Perplexity | 5 | Perplexity 及其图片、文件上传存储 |
+| Mistral | 1 | Mistral AI（Le Chat、控制台、API） |
+| Hugging Face | 3 | Hugging Face 模型仓库与 Spaces |
+| Poe | 2 | Quora 旗下 Poe |
+| Cognition（Devin/Windsurf/DeepWiki） | 7 | Devin、Windsurf（原 Codeium）、DeepWiki |
+| JetBrains AI | 3 | JetBrains AI Assistant |
+| 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax） | 14 | 字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版 |
+| 其它AI服务 | 65 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
+
+## Loon
+
+### 使用说明
+
+在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/Others/Others.list, policy = Others, tag = Others, enabled = true
+```
+
+### 注意事项
+
+- 策略组 `Others` 为示例名称，按实际配置替换为你自己的策略组。
+- 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 Others 流量被提前直连。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)；需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 Others.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/Others/Others.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/Others/Others.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/Others/Others.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/Others/Others.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/AI/Others/Others.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/AI/Others/Others.list
+```
+
+</details>
+
+## 数据来源
+
+本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护；数据来源见 AI 规则的「数据来源」。

@@ -1,0 +1,39 @@
+# NAME: Common
+# UPDATED: 2026-12-17
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 31
+# TOTAL: 32
+
+# 通用依赖（登录验证/支付/客服/监控）
+DOMAIN-SUFFIX,identrust.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,px-cloud.net
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercom-messenger.com
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,algolia.net
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,usefathom.com
+DOMAIN-SUFFIX,cloudflareinsights.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,api.statsig.com
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,launchdarkly.com
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,observeit.net
+DOMAIN-SUFFIX,us5.datadoghq.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-us3-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-ap1-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-ap2-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.eu
+DOMAIN-SUFFIX,browser-intake-ddog-gov.com
+DOMAIN,client-api.arkoselabs.com

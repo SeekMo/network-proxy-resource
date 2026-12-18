@@ -1,0 +1,66 @@
+# NAME: Google
+# UPDATED: 2026-12-17
+# HOST: 22
+# HOST-SUFFIX: 36
+# TOTAL: 58
+# POLICY: Google（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs）
+HOST-SUFFIX,gemini.google,Google
+HOST-SUFFIX,deepmind.google,Google
+HOST-SUFFIX,deepmind.com,Google
+HOST-SUFFIX,generativeai.google,Google
+HOST-SUFFIX,antigravity.google,Google
+HOST-SUFFIX,antigravity-unleash.goog,Google
+HOST-SUFFIX,antigravity.google.com,Google
+HOST-SUFFIX,notebooklm.google,Google
+HOST-SUFFIX,notebook.google,Google
+HOST-SUFFIX,jules.google,Google
+HOST-SUFFIX,labs.google,Google
+HOST-SUFFIX,flow.google,Google
+HOST-SUFFIX,opal.google,Google
+HOST-SUFFIX,gemma.ai,Google
+HOST-SUFFIX,g.ai,Google
+HOST-SUFFIX,ai.studio,Google
+HOST-SUFFIX,gemini.google.com,Google
+HOST-SUFFIX,bard.google.com,Google
+HOST-SUFFIX,aistudio.google.com,Google
+HOST-SUFFIX,makersuite.google.com,Google
+HOST-SUFFIX,notebooklm.google.com,Google
+HOST-SUFFIX,notebook.google.com,Google
+HOST-SUFFIX,jules.google.com,Google
+HOST-SUFFIX,labs.google.com,Google
+HOST-SUFFIX,flow.google.com,Google
+HOST-SUFFIX,opal.google.com,Google
+HOST-SUFFIX,stitch.withgoogle.com,Google
+HOST-SUFFIX,gemini.gstatic.com,Google
+HOST-SUFFIX,generativelanguage.googleapis.com,Google
+HOST-SUFFIX,geller-pa.googleapis.com,Google
+HOST-SUFFIX,aisandbox-pa.googleapis.com,Google
+HOST-SUFFIX,aicode.googleapis.com,Google
+HOST-SUFFIX,aida.googleapis.com,Google
+HOST-SUFFIX,robinfrontend-pa.googleapis.com,Google
+HOST-SUFFIX,proactivebackend-pa.googleapis.com,Google
+HOST-SUFFIX,labstailwind.pa.googleapis.com,Google
+HOST,ai.google.dev,Google
+HOST,alkalicore-pa.clients6.google.com,Google
+HOST,alkalimakersuite-pa.clients6.google.com,Google
+HOST,webchannel-alkalimakersuite-pa.clients6.google.com,Google
+HOST,alkalicore-pa.clients.google.com,Google
+HOST,alkalimakersuite-pa.clients.google.com,Google
+HOST,webchannel-alkalimakersuite-pa.clients.google.com,Google
+HOST,aicode.clients.google.com,Google
+HOST,aicode.clients6.google.com,Google
+HOST,antigravity.static.usercontent.goog,Google
+HOST,geminiweb-pa.clients.google.com,Google
+HOST,geminiweb-pa.clients6.google.com,Google
+HOST,appsgenaiserver-pa.clients.google.com,Google
+HOST,appsgenaiserver-pa.clients6.google.com,Google
+HOST,appsgenaiserver-pa.googleapis.com,Google
+HOST,cloudaicompanion.googleapis.com,Google
+HOST,cloudcode-pa.googleapis.com,Google
+HOST,daily-cloudcode-pa.googleapis.com,Google
+HOST,notebooklm-pa.googleapis.com,Google
+HOST,notebooklm.googleapis.com,Google
+HOST,antigravity-pa.googleapis.com,Google
+HOST,antigravity.googleapis.com,Google

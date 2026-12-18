@@ -18,6 +18,15 @@
 | 名称 | Shadowrocket | QuantumultX | Loon | Stash |
 | --- | --- | --- | --- | --- |
 | AI | [297 条](./Shadowrocket/rules/AI/README.md) | [297 条](./QuantumultX/rules/AI/README.md) | [297 条](./Loon/rules/AI/README.md) | [291 条](./Stash/rules/AI/README.md) |
+| AI/OpenAI | [27 条](./Shadowrocket/rules/AI/OpenAI/README.md) | [27 条](./QuantumultX/rules/AI/OpenAI/README.md) | [27 条](./Loon/rules/AI/OpenAI/README.md) | [25 条](./Stash/rules/AI/OpenAI/README.md) |
+| AI/Anthropic | [26 条](./Shadowrocket/rules/AI/Anthropic/README.md) | [26 条](./QuantumultX/rules/AI/Anthropic/README.md) | [26 条](./Loon/rules/AI/Anthropic/README.md) | [25 条](./Stash/rules/AI/Anthropic/README.md) |
+| AI/Google | [58 条](./Shadowrocket/rules/AI/Google/README.md) | [58 条](./QuantumultX/rules/AI/Google/README.md) | [58 条](./Loon/rules/AI/Google/README.md) | [58 条](./Stash/rules/AI/Google/README.md) |
+| AI/xAI | [12 条](./Shadowrocket/rules/AI/xAI/README.md) | [12 条](./QuantumultX/rules/AI/xAI/README.md) | [12 条](./Loon/rules/AI/xAI/README.md) | [12 条](./Stash/rules/AI/xAI/README.md) |
+| AI/Meta | [18 条](./Shadowrocket/rules/AI/Meta/README.md) | [18 条](./QuantumultX/rules/AI/Meta/README.md) | [18 条](./Loon/rules/AI/Meta/README.md) | [18 条](./Stash/rules/AI/Meta/README.md) |
+| AI/Microsoft | [14 条](./Shadowrocket/rules/AI/Microsoft/README.md) | [14 条](./QuantumultX/rules/AI/Microsoft/README.md) | [14 条](./Loon/rules/AI/Microsoft/README.md) | [14 条](./Stash/rules/AI/Microsoft/README.md) |
+| AI/Apple | [10 条](./Shadowrocket/rules/AI/Apple/README.md) | [10 条](./QuantumultX/rules/AI/Apple/README.md) | [10 条](./Loon/rules/AI/Apple/README.md) | [7 条](./Stash/rules/AI/Apple/README.md) |
+| AI/Others | [100 条](./Shadowrocket/rules/AI/Others/README.md) | [100 条](./QuantumultX/rules/AI/Others/README.md) | [100 条](./Loon/rules/AI/Others/README.md) | [100 条](./Stash/rules/AI/Others/README.md) |
+| AI/Common | [32 条](./Shadowrocket/rules/AI/Common/README.md) | [32 条](./QuantumultX/rules/AI/Common/README.md) | [32 条](./Loon/rules/AI/Common/README.md) | [32 条](./Stash/rules/AI/Common/README.md) |
 | AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
@@ -50,6 +59,7 @@
 
 ```
 <客户端>/rules/<规则名>/         分流规则文件 + README.md
+<客户端>/rules/AI/<厂商>/        AI 细分规则（由 AI 规则按厂商拆分生成）
 Shadowrocket/module/<应用>/      Shadowrocket 模块 <模块名>.module
 QuantumultX/rewrite/<应用>/      QuantumultX 重写 <模块名>.snippet
 Loon/plugin/<应用>/              Loon 插件 <模块名>.lpx

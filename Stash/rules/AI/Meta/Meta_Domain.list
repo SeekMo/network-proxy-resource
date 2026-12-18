@@ -1,0 +1,27 @@
+# NAME: Meta
+# UPDATED: 2026-12-17
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 8
+# DOMAIN-SUFFIX: 10
+# TOTAL: 18
+
+# Meta（Meta AI/Muse/Llama）
++.meta.ai
++.metaaivm.com
++.metaaiusercontent.com
++.muse.ai
++.museai.com
++.llama.com
++.llamameta.net
++.ai.meta.com
++.aidemos.meta.com
++.customer.prod.willow606.com
+imagine.meta.com
+ar-genai.graph.meta.com
+genai-hatch-realtime.facebook.com
+meta-ai-realtime.facebook.com
+meta-ohttp-config-prod.fastly-edge.com
+meta-ohttp-relay-prod.fastly-edge.com
+hatch.ecto1.ai
+node.hatch.one

@@ -44,6 +44,22 @@
 | 其它AI服务 | 65 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
 | 通用依赖（登录验证/支付/客服/监控） | 32 | 多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计 |
 
+### 细分规则
+
+按厂商拆分出的细分规则，可单独引用；条目均来自本规则，点击名称查看。
+
+| 规则 | 数量(条) | 包含分组 |
+| --- | --- | --- |
+| [OpenAI](./OpenAI/README.md) | 27 | OpenAI（ChatGPT/Sora/Codex） |
+| [Anthropic](./Anthropic/README.md) | 26 | Anthropic（Claude/Claude Code） |
+| [Google](./Google/README.md) | 58 | Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） |
+| [xAI](./xAI/README.md) | 12 | xAI（Grok/Cursor） |
+| [Meta](./Meta/README.md) | 18 | Meta（Meta AI/Muse/Llama） |
+| [Microsoft](./Microsoft/README.md) | 14 | Microsoft（Copilot/GitHub Copilot） |
+| [Apple](./Apple/README.md) | 10 | Apple（Apple Intelligence） |
+| [Others](./Others/README.md) | 100 | Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf/DeepWiki）、JetBrains AI、国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）、其它AI服务 |
+| [Common](./Common/README.md) | 32 | 通用依赖（登录验证/支付/客服/监控） |
+
 ## Shadowrocket
 
 ### 使用说明
@@ -61,6 +77,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 - `AI.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 AI 流量被提前直连。
 - Apple 分组含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 AI 策略组；不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。
+- 如需按厂商分别指定线路，可改用「细分规则」中的 OpenAI、Anthropic 等规则；本规则的「通用依赖」分组单独拆为 Common，按厂商引用时需在各厂商规则之后再引用 Common。
 
 ## 规则链接
 

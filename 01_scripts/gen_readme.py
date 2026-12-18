@@ -8,6 +8,8 @@
 一个规则目录拆成多个规则文件时（如 China 的 China_Domain / China_IPv4 / China_IPv6），在 rules_meta.json 的
 files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "China_Domain", "tag": "国内直连域名"}, ...]；
 四个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
+细分规则放在上级规则目录下（如 AI 的 <客户端>/rules/AI/OpenAI/），规则名写成 AI/OpenAI，文件名、标题与示例策略用最后一段
+（OpenAI）；上级规则的 README 会列出细分规则，细分规则的 README 指向上级规则的数据来源。
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
@@ -136,22 +138,28 @@ def load_meta():
     return _META
 
 
+def leaf(name):
+    """规则名的最后一段：AI/OpenAI → OpenAI。"""
+    return name.rsplit("/", 1)[-1]
+
+
 def stems(client, name, meta=None):
     """规则文件名（不含扩展名），按引用顺序排列。"""
     meta = load_meta().get(name, {}) if meta is None else meta
     if meta.get("files"):
         return [f["name"] for f in meta["files"]]
-    return [f"{name}_Domain", f"{name}_IP"] if client == "Stash" else [name]
+    base = leaf(name)
+    return [f"{base}_Domain", f"{base}_IP"] if client == "Stash" else [base]
 
 
 def units(client, name, rf, meta):
     """README 中逐个引用的规则集：[{stem, tag, files}]，files 为该规则集存在的文件（yaml 在前）。"""
-    tags = {f["name"]: f.get("tag", name) for f in meta.get("files", [])}
+    tags = {f["name"]: f.get("tag", leaf(name)) for f in meta.get("files", [])}
     out = []
     for st in stems(client, name, meta):
         fs = [f for f in rf if os.path.splitext(f)[0] == st]
         if fs:
-            out.append({"stem": st, "tag": tags.get(st, meta.get("tag", name)), "files": fs})
+            out.append({"stem": st, "tag": tags.get(st, meta.get("tag", leaf(name))), "files": fs})
     return out
 
 
@@ -184,8 +192,8 @@ def policy_of(name, meta):
     policy 为 DIRECT 等内置策略时视为固定策略（如 LAN、China），否则视为示例策略组（如 Global 的 PROXY）；
     可用 policy_fixed 覆盖（如 AdBlock 示例写 REJECT，但实际会换成「广告拦截」等策略组，设为 false）。
     position_note 为 false 时不输出「建议放在 GEOIP,CN 之前」的通用位置说明（由 notes 自行说明）。"""
-    policy = meta.get("policy", name)
-    return policy, meta.get("tag", name), meta.get("policy_fixed", policy in BUILTIN_POLICIES)
+    policy = meta.get("policy", leaf(name))
+    return policy, meta.get("tag", leaf(name)), meta.get("policy_fixed", policy in BUILTIN_POLICIES)
 
 
 def is_domain(r):
@@ -227,7 +235,7 @@ def section_shadowrocket(name, rf, meta):
 ```"""
     notes = common_notes(name, rf, us, fixed, policy)
     if not fixed and meta.get("position_note", True):
-        notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {name} 流量被提前直连。")
+        notes.append(f"建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 {leaf(name)} 流量被提前直连。")
     return None, usage, notes
 
 
@@ -243,7 +251,7 @@ def section_loon(name, rf, meta):
 ```"""
     notes = common_notes(name, rf, us, fixed, policy)
     if not fixed and meta.get("position_note", True):
-        notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {name} 流量被提前直连。")
+        notes.append(f"建议放在 `GEOIP,CN` 等国内直连规则之前，避免 {leaf(name)} 流量被提前直连。")
     return None, usage, notes
 
 
@@ -274,7 +282,7 @@ def section_quantumultx(name, rf, meta):
 | `opt-parser` | 是否通过资源解析器处理。本规则已是 QuantumultX 原生格式，固定为 `false` |
 | `enabled` | 是否启用，固定为 `true` |"""
     one = "本文件" if len(us) == 1 else "各规则文件"
-    notes = [f"QuantumultX 远程分流规则要求每行带策略名，{one}统一使用 `{name}`，引用时请务必通过 `force-policy` 指定"
+    notes = [f"QuantumultX 远程分流规则要求每行带策略名，{one}统一使用 `{leaf(name)}`，引用时请务必通过 `force-policy` 指定"
              + (f"为 `{policy}`。" if fixed else "实际策略组。")]
     types = Counter()
     for f in rf:
@@ -287,7 +295,7 @@ def section_quantumultx(name, rf, meta):
     elif has_ip:
         notes += [
             NO_RESOLVE_QX,
-            f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{name} 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。",
+            f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{leaf(name)} 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。",
         ]
     return None, usage, notes
 
@@ -296,7 +304,8 @@ def section_stash(name, rf, meta):
     policy, _, fixed = policy_of(name, meta)
     us = units("Stash", name, rf, meta)
     has = lambda st, ext: f"{st}.{ext}" in rf
-    pid = lambda st: (f"{name}-{st[len(name):].lstrip('_')}" if st.startswith(name) and st != name else st).lower()
+    base = leaf(name)
+    pid = lambda st: (f"{base}-{st[len(base):].lstrip('_')}" if st.startswith(base) and st != base else st).lower()
     beh = {u["stem"]: rf[u["files"][0]].behavior or "classical" for u in us}
 
     def block(ext, fmt):
@@ -421,17 +430,21 @@ def build(client, name, meta):
     diff, usage, notes = SECTIONS[client](name, rf, meta)
     notes = notes + meta.get("notes", {}).get(client, [])
 
-    parts = [f"# {name}", ""]
+    parent = name.rsplit("/", 1)[0] if "/" in name else None
+    parts = [f"# {leaf(name)}", ""]
     if meta.get("description"):
         parts += [f"> {meta['description']}", ""]
     parts += ["## 规则信息", "", "| 项目 | 内容 |", "| --- | --- |",
-              f"| 名称 | {name} |",
-              f"| 类型 | {client} 分流规则 |",
+              f"| 名称 | {leaf(name)} |",
+              f"| 类型 | {client} 分流规则" + (f"（[{leaf(parent)}](../README.md) 的细分规则）" if parent else "") + " |",
               f"| 最后更新时间 | `{updated}` |",
               "| 规则文件 | " + "<br>".join(f"[{f}](./{f})" for f in rf) + " |", ""]
     parts += ["## 规则统计", "", stats_table(types), ""]
     if groups:
         parts += ["### 分类统计", "", groups_table(groups, meta.get("groups", {})), ""]
+    subs = children_table(client, name)
+    if subs:
+        parts += ["### 细分规则", "", f"按厂商拆分出的细分规则，可单独引用；条目均来自本规则，点击名称查看。", "", subs, ""]
 
     parts += [f"## {client}", ""]
     if diff:
@@ -454,7 +467,10 @@ def build(client, name, meta):
                 parts += [f"**{label}**", "", "```", url(tpl, client, name, f), "```", ""]
             parts += ["</details>", ""]
 
-    if meta.get("sources"):
+    if parent:
+        parts += ["## 数据来源", "", f"本规则由 `01_scripts/build_ai_split_rules.py` 从 [{leaf(parent)}](../README.md) 规则中按分组拆分生成，"
+                  f"不单独维护；数据来源见 {leaf(parent)} 规则的「数据来源」。", ""]
+    elif meta.get("sources"):
         parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
                   "| 来源 | 地址 |", "| --- | --- |"]
         for s in meta["sources"]:
@@ -464,13 +480,46 @@ def build(client, name, meta):
     return "\n".join(parts).rstrip("\n") + "\n", types
 
 
+def has_rule_files(d):
+    return any(f.endswith((".list", ".yaml")) for f in os.listdir(d))
+
+
+def child_names(name):
+    """上级规则目录下的细分规则名（如 AI/OpenAI），四个客户端取并集。"""
+    names = set()
+    for c in CLIENTS:
+        d = os.path.join(ROOT, c, "rules", name)
+        if os.path.isdir(d):
+            names.update(f"{name}/{n}" for n in os.listdir(d)
+                         if os.path.isdir(os.path.join(d, n)) and has_rule_files(os.path.join(d, n)))
+    order = load_meta().get(name, {}).get("children", [])
+    rank = lambda n: order.index(leaf(n)) if leaf(n) in order else len(order)
+    return sorted(names, key=lambda n: (rank(n), n.lower()))
+
+
+def children_table(client, name):
+    rows = []
+    for child in child_names(name):
+        found = collect(client, child)
+        if not found:
+            continue
+        rf, stat = found
+        total = sum(rf[f].total for f in stat)
+        groups = list(OrderedDict.fromkeys(g for f in stat for g in rf[f].groups if g))
+        rows.append(f"| [{leaf(child)}](./{leaf(child)}/README.md) | {total} | {'、'.join(groups)} |")
+    return "\n".join(["| 规则 | 数量(条) | 包含分组 |", "| --- | --- | --- |"] + rows) if rows else ""
+
+
 def all_rule_names():
     names = set()
     for c in CLIENTS:
         d = os.path.join(ROOT, c, "rules")
         if os.path.isdir(d):
             names.update(n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)))
-    return sorted(names)
+    out = []
+    for n in sorted(names):
+        out += [n] + child_names(n)
+    return out
 
 
 def main(argv):

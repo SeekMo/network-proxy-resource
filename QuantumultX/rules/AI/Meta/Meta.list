@@ -1,0 +1,26 @@
+# NAME: Meta
+# UPDATED: 2026-12-17
+# HOST: 8
+# HOST-SUFFIX: 10
+# TOTAL: 18
+# POLICY: Meta（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# Meta（Meta AI/Muse/Llama）
+HOST-SUFFIX,meta.ai,Meta
+HOST-SUFFIX,metaaivm.com,Meta
+HOST-SUFFIX,metaaiusercontent.com,Meta
+HOST-SUFFIX,muse.ai,Meta
+HOST-SUFFIX,museai.com,Meta
+HOST-SUFFIX,llama.com,Meta
+HOST-SUFFIX,llamameta.net,Meta
+HOST-SUFFIX,ai.meta.com,Meta
+HOST-SUFFIX,aidemos.meta.com,Meta
+HOST-SUFFIX,customer.prod.willow606.com,Meta
+HOST,imagine.meta.com,Meta
+HOST,ar-genai.graph.meta.com,Meta
+HOST,genai-hatch-realtime.facebook.com,Meta
+HOST,meta-ai-realtime.facebook.com,Meta
+HOST,meta-ohttp-config-prod.fastly-edge.com,Meta
+HOST,meta-ohttp-relay-prod.fastly-edge.com,Meta
+HOST,hatch.ecto1.ai,Meta
+HOST,node.hatch.one,Meta
