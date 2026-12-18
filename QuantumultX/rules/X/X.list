@@ -1,0 +1,49 @@
+# NAME: X
+# UPDATED: 2026-12-18
+# HOST-SUFFIX: 26
+# HOST-KEYWORD: 1
+# IP-CIDR: 8
+# TOTAL: 35
+# POLICY: X（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 核心与生态
+HOST-SUFFIX,x.com,X
+HOST-SUFFIX,twitter.com,X
+HOST-SUFFIX,t.co,X
+HOST-SUFFIX,twitter.jp,X
+HOST-SUFFIX,twitter.biz,X
+HOST-SUFFIX,twttr.com,X
+HOST-SUFFIX,twttr.net,X
+HOST-SUFFIX,twitterinc.com,X
+HOST-SUFFIX,twittercommunity.com,X
+HOST-SUFFIX,twitterflightschool.com,X
+HOST-SUFFIX,twitteroauth.com,X
+HOST-SUFFIX,twitterstat.us,X
+HOST-SUFFIX,tweetdeck.com,X
+# 媒体与CDN
+HOST-SUFFIX,twimg.com,X
+HOST-SUFFIX,twimg.co,X
+HOST-SUFFIX,twimg.org,X
+HOST-SUFFIX,twvid.com,X
+HOST-SUFFIX,twitpic.com,X
+HOST-SUFFIX,cms-twdigitalassets.com,X
+HOST-SUFFIX,twtrdns.net,X
+HOST-SUFFIX,twitter.map.fastly.net,X
+# 广告与统计
+HOST-SUFFIX,ads-twitter.com,X
+HOST-SUFFIX,tellapart.com,X
+# Periscope与Vine
+HOST-SUFFIX,periscope.tv,X
+HOST-SUFFIX,pscp.tv,X
+HOST-SUFFIX,vine.co,X
+# 关键词
+HOST-KEYWORD,twitter,X
+# IP段
+IP-CIDR,69.195.160.0/19,X
+IP-CIDR,104.244.40.0/21,X
+IP-CIDR,192.133.76.0/22,X
+IP-CIDR,199.16.156.0/22,X
+IP-CIDR,199.59.148.0/22,X
+IP-CIDR,199.96.56.0/21,X
+IP-CIDR,202.160.128.0/22,X
+IP-CIDR,209.237.192.0/19,X

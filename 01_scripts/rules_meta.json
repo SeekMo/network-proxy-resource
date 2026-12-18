@@ -92,6 +92,62 @@
       ]
     }
   },
+  "X": {
+    "description": "X（原 Twitter）相关服务的分流规则，覆盖 x.com、twitter.com、t.co 短链、TweetDeck、媒体与 CDN、广告与统计，以及 Periscope、Vine 等旧产品，并收录 X 自有的 IPv4 段。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重。",
+    "groups": {
+      "核心与生态": "x.com、twitter.com、t.co 短链、开发者与社区、OAuth、状态页、TweetDeck 等官方域名",
+      "媒体与CDN": "图片、视频、静态资源与 DNS 等 X 专用 CDN 域名",
+      "广告与统计": "X 广告平台与广告追踪",
+      "Periscope与Vine": "已停止运营的 Periscope 直播与 Vine 短视频，旧链接仍会访问",
+      "关键词": "域名中包含 twitter 的请求",
+      "IP段": "X 自有的 IPv4 段"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与关键词参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Twitter.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名、关键词与 IP 段参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "来源中的 `grok.com` 属于 xAI 的 Grok，已收录在 [AI/xAI](../AI/xAI/README.md) 中，本规则不再重复收录。`grok.x.com` 同时被本规则的 `x.com` 覆盖，希望 Grok 走 AI 线路时，把 AI 规则放在本规则之前。"
+      ],
+      "Loon": [
+        "来源中的 `grok.com` 属于 xAI 的 Grok，已收录在 [AI/xAI](../AI/xAI/README.md) 中，本规则不再重复收录。`grok.x.com` 同时被本规则的 `x.com` 覆盖，希望 Grok 走 AI 线路时，把 AI 规则放在本规则之前。"
+      ],
+      "QuantumultX": [
+        "来源中的 `grok.com` 属于 xAI 的 Grok，已收录在 [AI/xAI](../AI/xAI/README.md) 中，本规则不再重复收录。`grok.x.com` 同时被本规则的 `x.com` 覆盖，希望 Grok 走 AI 线路时，把 AI 规则放在本规则之前。"
+      ],
+      "Stash": [
+        "来源中的 `grok.com` 属于 xAI 的 Grok，已收录在 [AI/xAI](../AI/xAI/README.md) 中，本规则不再重复收录。`grok.x.com` 同时被本规则的 `x.com` 覆盖，希望 Grok 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,twitter`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,twitter,X`。"
+      ]
+    }
+  },
   "AI": {
     "description": "整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重。只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。",
     "groups": {

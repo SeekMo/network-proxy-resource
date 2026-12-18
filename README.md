@@ -32,6 +32,7 @@
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
 | LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |
 | Telegram | [50 条](./Shadowrocket/rules/Telegram/README.md) | [50 条](./QuantumultX/rules/Telegram/README.md) | [50 条](./Loon/rules/Telegram/README.md) | [44 条](./Stash/rules/Telegram/README.md) |
+| X | [35 条](./Shadowrocket/rules/X/README.md) | [35 条](./QuantumultX/rules/X/README.md) | [35 条](./Loon/rules/X/README.md) | [34 条](./Stash/rules/X/README.md) |
 
 ## 模块 / 插件 / 重写 / 覆写
 
