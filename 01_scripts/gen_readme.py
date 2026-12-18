@@ -223,6 +223,16 @@ def common_notes(name, rf, us, fixed, policy):
     return notes + order_note(rf, us)
 
 
+def companion_tip(meta):
+    """rules_meta.json 的 companions（如 AI/Common）：在使用说明末尾提示建议配合使用的规则，不写进示例，避免复制时重复引用。"""
+    comps = meta.get("companions", [])
+    if not comps:
+        return ""
+    links = "、".join(f"[{leaf(c)}](../{leaf(c)}/README.md)" for c in comps)
+    return (f"\n\n> [!TIP]\n> 使用本规则时，建议配合 {links} 通用规则一起引用：放在本规则之后，策略与本规则相同。"
+            f"同时使用多家厂商规则时，{links} 只需引用一次。")
+
+
 def section_shadowrocket(name, rf, meta):
     policy, _, fixed = policy_of(name, meta)
     us = units("Shadowrocket", name, rf, meta)
@@ -449,7 +459,7 @@ def build(client, name, meta):
     parts += [f"## {client}", ""]
     if diff:
         parts += ["### 文件区别", ""] + [f"- {x}" for x in diff] + [""]
-    parts += ["### 使用说明", "", usage, "", "### 注意事项", ""]
+    parts += ["### 使用说明", "", usage + companion_tip(meta), "", "### 注意事项", ""]
     parts += [f"- {x}" for x in notes] + [""]
 
     parts += ["## 规则链接", "", MIRROR_TIP, ""]

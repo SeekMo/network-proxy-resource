@@ -37,12 +37,15 @@
 RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Shadowrocket/rules/AI/Apple/Apple.list,Apple
 ```
 
+> [!TIP]
+> 使用本规则时，建议配合 [Common](../Common/README.md) 通用规则一起引用：放在本规则之后，策略与本规则相同。同时使用多家厂商规则时，[Common](../Common/README.md) 只需引用一次。
+
 ### 注意事项
 
 - 策略组 `Apple` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 Apple 流量被提前直连。
 - 本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。
-- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。
 
 ## 规则链接
 

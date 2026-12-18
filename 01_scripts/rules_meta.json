@@ -495,19 +495,22 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
         "`domain` 类型规则集不支持关键字与通配，因此 Stash 版本不含其它客户端中的 1 条 `DOMAIN-KEYWORD`（`openai`）与 1 条 `DOMAIN-WILDCARD`（`chatgpt-async-webps-prod-*.webpubsub.azure.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, chatgpt-async-webps-prod-*.webpubsub.azure.com, OpenAI`。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Anthropic": {
     "description": "Anthropic 的 AI 服务分流规则：Claude 网页 / App / API、Claude Code、MCP，及 Anthropic 自有 IP 段。从 AI 规则中按分组拆分。",
@@ -516,19 +519,22 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
         "`domain` 类型规则集不支持关键字与通配，因此 Stash 版本不含其它客户端中的 1 条 `DOMAIN-KEYWORD`（`anthropic`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-KEYWORD, anthropic, Anthropic`。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Google": {
     "description": "Google 的 AI 服务分流规则：Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API。从 AI 规则中按分组拆分。",
@@ -537,18 +543,21 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/xAI": {
     "description": "xAI 的 AI 服务分流规则：Grok、x.ai、Grokipedia，以及 Cursor。从 AI 规则中按分组拆分。",
@@ -557,18 +566,21 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Meta": {
     "description": "Meta 的 AI 服务分流规则：Meta AI、Muse、Llama 及其实时语音、图片生成接口。从 AI 规则中按分组拆分。",
@@ -577,18 +589,21 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Microsoft": {
     "description": "Microsoft 的 AI 服务分流规则：Microsoft Copilot、Edge 侧边栏 Copilot、GitHub Copilot、Azure AI Foundry。从 AI 规则中按分组拆分。",
@@ -597,18 +612,21 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Apple": {
     "description": "Apple 的 AI 服务分流规则：Apple Intelligence、Siri 与 ChatGPT 扩展所需的中继与验证域名。从 AI 规则中按分组拆分。",
@@ -618,21 +636,24 @@
     "notes": {
       "Shadowrocket": [
         "本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
         "本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
         "本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
         "`domain` 类型规则集不支持关键字与通配，因此 Stash 版本不含其它客户端中的 3 条 `DOMAIN-WILDCARD`（`*mask*.apple-dns.net`、`*mask*.icloud.com`、`*siri*.apple.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, *mask*.apple-dns.net, Apple`。",
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Others": {
     "description": "主流厂商以外的 AI 服务分流规则：Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf）、JetBrains AI、国产 AI 海外版，以及 Midjourney、OpenRouter、ElevenLabs 等其它 AI 产品与开发工具。从 AI 规则中按分组拆分。",
@@ -648,18 +669,21 @@
     },
     "notes": {
       "Shadowrocket": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "QuantumultX": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Loon": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ],
       "Stash": [
-        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。"
+        "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
       ]
-    }
+    },
+    "companions": [
+      "AI/Common"
+    ]
   },
   "AI/Common": {
     "description": "各 AI 平台共用的第三方服务分流规则：Persona / Yoti 身份验证、Arkose / hCaptcha 人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计。从 AI 规则的「通用依赖」分组拆分，配合 OpenAI、Anthropic 等细分规则使用。",
@@ -670,18 +694,26 @@
     "notes": {
       "Shadowrocket": [
         "本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。",
+        "本规则应与最常用的 AI 厂商规则走同一线路。Arkose、hCaptcha、PerimeterX（`px-cloud.net`）、Sift 等风控服务与 Persona、Yoti 身份验证会采集 IP 等信息给账号打风险分，Stripe 也会比对 IP 所在国与卡片、账单国家。本规则与厂商规则的出口 IP 不在同一国家时（如本规则走亚洲节点、OpenAI 走美国节点），可能出现验证反复失败、登录被拦、实名审核不通过或支付被拒。",
+        "同时使用多家 AI 且各走不同节点时，本规则只能与其中一家一致，建议优先跟需要付费或实名验证的那家。更省心的做法是所有 AI 共用一个策略组，直接引用 AI 集合规则。",
         "这些服务也被大量非 AI 网站使用，引用后其它网站的 Stripe 支付、Sentry 监控、hCaptcha 验证等请求也会走同一策略组。只用一家 AI 时，也可以不引用本规则，或改用 AI 集合规则。"
       ],
       "QuantumultX": [
         "本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。",
+        "本规则应与最常用的 AI 厂商规则走同一线路。Arkose、hCaptcha、PerimeterX（`px-cloud.net`）、Sift 等风控服务与 Persona、Yoti 身份验证会采集 IP 等信息给账号打风险分，Stripe 也会比对 IP 所在国与卡片、账单国家。本规则与厂商规则的出口 IP 不在同一国家时（如本规则走亚洲节点、OpenAI 走美国节点），可能出现验证反复失败、登录被拦、实名审核不通过或支付被拒。",
+        "同时使用多家 AI 且各走不同节点时，本规则只能与其中一家一致，建议优先跟需要付费或实名验证的那家。更省心的做法是所有 AI 共用一个策略组，直接引用 AI 集合规则。",
         "这些服务也被大量非 AI 网站使用，引用后其它网站的 Stripe 支付、Sentry 监控、hCaptcha 验证等请求也会走同一策略组。只用一家 AI 时，也可以不引用本规则，或改用 AI 集合规则。"
       ],
       "Loon": [
         "本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。",
+        "本规则应与最常用的 AI 厂商规则走同一线路。Arkose、hCaptcha、PerimeterX（`px-cloud.net`）、Sift 等风控服务与 Persona、Yoti 身份验证会采集 IP 等信息给账号打风险分，Stripe 也会比对 IP 所在国与卡片、账单国家。本规则与厂商规则的出口 IP 不在同一国家时（如本规则走亚洲节点、OpenAI 走美国节点），可能出现验证反复失败、登录被拦、实名审核不通过或支付被拒。",
+        "同时使用多家 AI 且各走不同节点时，本规则只能与其中一家一致，建议优先跟需要付费或实名验证的那家。更省心的做法是所有 AI 共用一个策略组，直接引用 AI 集合规则。",
         "这些服务也被大量非 AI 网站使用，引用后其它网站的 Stripe 支付、Sentry 监控、hCaptcha 验证等请求也会走同一策略组。只用一家 AI 时，也可以不引用本规则，或改用 AI 集合规则。"
       ],
       "Stash": [
         "本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。",
+        "本规则应与最常用的 AI 厂商规则走同一线路。Arkose、hCaptcha、PerimeterX（`px-cloud.net`）、Sift 等风控服务与 Persona、Yoti 身份验证会采集 IP 等信息给账号打风险分，Stripe 也会比对 IP 所在国与卡片、账单国家。本规则与厂商规则的出口 IP 不在同一国家时（如本规则走亚洲节点、OpenAI 走美国节点），可能出现验证反复失败、登录被拦、实名审核不通过或支付被拒。",
+        "同时使用多家 AI 且各走不同节点时，本规则只能与其中一家一致，建议优先跟需要付费或实名验证的那家。更省心的做法是所有 AI 共用一个策略组，直接引用 AI 集合规则。",
         "这些服务也被大量非 AI 网站使用，引用后其它网站的 Stripe 支付、Sentry 监控、hCaptcha 验证等请求也会走同一策略组。只用一家 AI 时，也可以不引用本规则，或改用 AI 集合规则。"
       ]
     }

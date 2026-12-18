@@ -92,6 +92,7 @@ python3 01_scripts/gen_icon_json.py           # 生成所有图标集合的订�
 | `position_note` | 设为 `false` 时不输出「放在 `GEOIP,CN` 之前」的通用位置说明，由 `notes` 自行说明（如 AdBlock 应放在最前面） |
 | `files` | 一个规则拆成多个文件时，按引用顺序登记文件名与规则名称 `[{name, tag}]`（如 China、Global） |
 | `children` | 有细分规则的上级规则（AI）中，细分规则在 README「细分规则」表中的排列顺序。细分规则本身以 `AI/OpenAI` 这样的路径为键 |
+| `companions` | 建议配合本规则使用的其它规则，在使用说明末尾以提示列出，不写进引用示例，避免复制链接时重复引用（如各 AI 厂商细分规则提示配合 `AI/Common`） |
 
 ### modules_meta.json
 

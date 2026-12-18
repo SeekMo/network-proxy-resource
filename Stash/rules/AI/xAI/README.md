@@ -82,11 +82,14 @@ rules:
 | `path` | 规则集在本地的缓存路径，每个规则集需唯一 |
 | `interval` | 自动更新间隔，单位秒，`86400` 为 1 天 |
 
+> [!TIP]
+> 使用本规则时，建议配合 [Common](../Common/README.md) 通用规则一起引用：放在本规则之后，策略与本规则相同。同时使用多家厂商规则时，[Common](../Common/README.md) 只需引用一次。
+
 ### 注意事项
 
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `xAI` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
-- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。
 
 ## 规则链接
 
