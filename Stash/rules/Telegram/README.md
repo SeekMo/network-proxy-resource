@@ -7,7 +7,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Telegram |
-| 类型 | Stash 分流规则 |
 | 最后更新时间 | `2026-12-13` |
 | 规则文件 | [Telegram_Domain.yaml](./Telegram_Domain.yaml)<br>[Telegram_IP.yaml](./Telegram_IP.yaml)<br>[Telegram_Domain.list](./Telegram_Domain.list)<br>[Telegram_IP.list](./Telegram_IP.list) |
 
@@ -112,13 +111,13 @@ rules:
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `telegram-domain` 建议放在 `telegram-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
-- 策略组 `Telegram` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
-- `domain` / `ipcidr` 类型规则集不支持关键字与 ASN 匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,nicegram` 与 5 条 `IP-ASN`；Telegram 的 IP 段已完整收录在 `Telegram_IP` 中。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD, nicegram, Telegram`。
+- 策略组 `Telegram` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
+- `domain` / `ipcidr` 类型规则集不支持关键字与 ASN 匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,nicegram` 与 5 条 `IP-ASN`。Telegram 的 IP 段已完整收录在 `Telegram_IP` 中。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD, nicegram, Telegram`。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

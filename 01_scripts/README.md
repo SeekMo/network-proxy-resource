@@ -31,7 +31,7 @@
 | China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_global_rules.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
-| AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others；不下载来源，也没有参数 | — |
+| AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 
 ```bash
 python3 01_scripts/build_china_rules.py                       # 在线下载来源并生成，UPDATED 取今天
@@ -39,8 +39,8 @@ python3 01_scripts/build_china_rules.py --updated 2026-12-16  # 指定 UPDATED
 python3 01_scripts/build_china_rules.py --src <目录>           # 用已下载的来源文件（文件名同脚本 SOURCES 的键）
 ```
 
-- 前四个脚本用法相同；LAN 不下载来源，只有 `--updated` 参数；`build_ai_split_rules.py` 直接运行即可，UPDATED 沿用 AI 规则。
-- 脚本中的 `SOURCES` 与 `rules_meta.json` 中该规则的 `sources` 保持一致；只列为参考、不参与合并的来源只写在 `rules_meta.json`。
+- 前四个脚本用法相同。LAN 不下载来源，只有 `--updated` 参数。`build_ai_split_rules.py` 直接运行即可，UPDATED 沿用 AI 规则。
+- 脚本中的 `SOURCES` 与 `rules_meta.json` 中该规则的 `sources` 保持一致。只列为参考、不参与合并的来源只写在 `rules_meta.json`。
 - 发现误拦或不该收录的条目时，补进对应脚本的排除名单，并在注释中写明原因。
 - 改输出格式时只改 `build_rules_common.py`，所有规则文件生成脚本会一起生效。
 
@@ -70,8 +70,8 @@ python3 01_scripts/gen_root_readme.py         # 生成根目录 README
 python3 01_scripts/gen_icon_json.py           # 生成所有图标集合的订阅 JSON
 ```
 
-- 规则统计、分类统计、最后更新时间从规则文件解析；简介、分组说明、注意事项、数据来源取自 `rules_meta.json`。
-- 模块的名称、简介、图标、更新时间、参考来源取自文件头；额外的注意事项取自 `modules_meta.json`。
+- 规则统计、分类统计、最后更新时间从规则文件解析。简介、分组说明、注意事项、数据来源取自 `rules_meta.json`。
+- 模块的名称、简介、图标、更新时间、参考来源取自文件头。额外的注意事项取自 `modules_meta.json`。
 - 根目录 README 复用规则与模块 README 的解析结果，新增、删除或修改规则与模块后都要重新运行。
 - 新增或删除图标后运行 `gen_icon_json.py`，并同步更新该集合 README 与 `image/README.md` 中的数量。
 
@@ -86,12 +86,12 @@ python3 01_scripts/gen_icon_json.py           # 生成所有图标集合的订�
 | `description` | 规则简介，显示在 README 顶部 |
 | `groups` | 分组说明，键为规则文件中的 `# 分组名` 注释 |
 | `notes.<客户端>` | 追加到该客户端 README「注意事项」末尾的说明 |
-| `sources` | 数据来源 `[{name, usage, urls, link?, thanks?}]`：`usage` 仅作维护备注，不写入 README；非 GitHub 来源可用 `link` 指定链接；数据服务、官方 IP 段等不算参考项目的来源加 `"thanks": false`，不列进根目录「特别感谢」 |
+| `sources` | 数据来源 `[{name, usage, urls, link?, thanks?}]`：`usage` 仅作维护备注，不写入 README。非 GitHub 来源可用 `link` 指定链接。数据服务、官方 IP 段等不算参考项目的来源加 `"thanks": false`，不列进根目录「特别感谢」 |
 | `policy` / `tag` | 使用说明示例中的策略与规则名称（Loon、QuantumultX），不写时都用规则名 |
-| `policy_fixed` | `policy` 为 `DIRECT` / `REJECT` 时默认视为固定策略；示例写内置策略、实际会换成自定义策略组时设为 `false`（如 AdBlock） |
+| `policy_fixed` | `policy` 为 `DIRECT` / `REJECT` 时默认视为固定策略。示例写内置策略、实际会换成自定义策略组时设为 `false`（如 AdBlock） |
 | `position_note` | 设为 `false` 时不输出「放在 `GEOIP,CN` 之前」的通用位置说明，由 `notes` 自行说明（如 AdBlock 应放在最前面） |
 | `files` | 一个规则拆成多个文件时，按引用顺序登记文件名与规则名称 `[{name, tag}]`（如 China、Global） |
-| `children` | 有细分规则的上级规则（AI）中，细分规则在 README「细分规则」表中的排列顺序；细分规则本身以 `AI/OpenAI` 这样的路径为键 |
+| `children` | 有细分规则的上级规则（AI）中，细分规则在 README「细分规则」表中的排列顺序。细分规则本身以 `AI/OpenAI` 这样的路径为键 |
 
 ### modules_meta.json
 

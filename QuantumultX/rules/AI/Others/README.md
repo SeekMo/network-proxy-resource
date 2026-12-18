@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Others |
-| 类型 | QuantumultX 分流规则（[AI](../README.md) 的细分规则） |
+| 上级规则 | [AI](../README.md) |
 | 最后更新时间 | `2026-12-17` |
 | 规则文件 | [Others.list](./Others.list) |
 
@@ -57,12 +57,12 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 ### 注意事项
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `Others`，引用时请务必通过 `force-policy` 指定实际策略组。
-- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)；需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
+- 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。需要这些服务与本规则走同一线路时，在本规则之后再引用 Common。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |
@@ -118,4 +118,4 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 
 ## 数据来源
 
-本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护；数据来源见 AI 规则的「数据来源」。
+本规则由 `01_scripts/build_ai_split_rules.py` 从 [AI](../README.md) 规则中按分组拆分生成，不单独维护。数据来源见 AI 规则的「数据来源」。

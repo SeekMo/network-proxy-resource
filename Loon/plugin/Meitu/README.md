@@ -10,7 +10,6 @@
 | --- | --- |
 | 名称 | 美图秀秀去广告 |
 | 图标 | <img src="../../../image/collection_01/app/Meitu.png" alt="美图秀秀去广告" width="48" height="48"> |
-| 类型 | Loon 插件 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 否 |
 | 参考来源 | [xxxjacc/SurgeModule · MeiTu-AdBlock.sgmodule](https://github.com/xxxjacc/SurgeModule/blob/main/MeiTu-AdBlock.sgmodule) |
@@ -58,13 +57,13 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/plugin
 
 - 使用域名规则拦截，无需开启 MITM，也无需安装证书。
 - 未拦截 `meitu.com` 主域：美图的账号、配置、编辑等正常功能都在该主域下，拦截会导致 App 功能异常。
-- 开启后，其它 App 中的穿山甲（`tatstm.com`）广告也会被拦截；UC 浏览器信息流中来自 `uczzd.cn` 的图片可能无法加载，不需要时可关闭。
+- 开启后，其它 App 中的穿山甲（`tatstm.com`）广告也会被拦截。UC 浏览器信息流中来自 `uczzd.cn` 的图片可能无法加载，不需要时可关闭。
 - 如仍有广告未被拦截，可在客户端中抓包，找到对应的广告域名后补充。
 
 ## 插件链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，文件更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，文件更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

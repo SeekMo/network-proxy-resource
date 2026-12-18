@@ -12,7 +12,7 @@
 | 风格 | 彩色圆角图标，透明背景 |
 | 格式 | PNG |
 | 尺寸 | 144 × 144 |
-| 整理范围 | 只整理了 Color 目录；同项目的 [Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark) 与 [mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini) 目录暂未整理 |
+| 整理范围 | 只整理了 Color 目录，同项目的 [Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark) 与 [mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini) 目录暂未整理 |
 
 ## 分类统计
 

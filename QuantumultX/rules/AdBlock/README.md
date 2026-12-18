@@ -1,13 +1,12 @@
 # AdBlock
 
-> 广告、追踪与统计服务的拦截规则，覆盖国内外广告联盟、App 内广告与统计 SDK、运营商广告等。同步 ACL4SSR 的 BanAD 与 LM-Firefly 的 Adblock 规则，合并去重并去掉被上级后缀覆盖的子域名，另去掉会误拦正常服务的关键词（如 `admobile`、`adsystem`）与整站主域（如 `lufax.com`、`gvt2.com`）；Loyalsoldier 的 reject 规则仅列为参考来源，未合并。
+> 广告、追踪与统计服务的拦截规则，覆盖国内外广告联盟、App 内广告与统计 SDK、运营商广告等。同步 ACL4SSR 的 BanAD 与 LM-Firefly 的 Adblock 规则，合并去重并去掉被上级后缀覆盖的子域名，另去掉会误拦正常服务的关键词（如 `admobile`、`adsystem`）与整站主域（如 `lufax.com`、`gvt2.com`）。Loyalsoldier 的 reject 规则仅列为参考来源，未合并。
 
 ## 规则信息
 
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | AdBlock |
-| 类型 | QuantumultX 分流规则 |
 | 最后更新时间 | `2026-12-17` |
 | 规则文件 | [AdBlock.list](./AdBlock.list) |
 
@@ -55,14 +54,14 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `AdBlock`，引用时请务必通过 `force-policy` 指定实际策略组。
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。
-- QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，AdBlock 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。
+- QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析。只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，AdBlock 相关域名请求会先命中域名规则，不会走到 IP 规则。IP 段主要用于匹配直接以 IP 发起的连接。
 - 本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。
-- 规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦；遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。
+- 规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

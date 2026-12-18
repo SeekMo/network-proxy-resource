@@ -10,7 +10,6 @@
 | --- | --- |
 | 名称 | YouTube去广告 |
 | 图标 | <img src="../../../image/collection_01/app/YouTube.png" alt="YouTube去广告" width="48" height="48"> |
-| 类型 | QuantumultX 重写 |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 是 |
 | 参考来源 | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) |
@@ -70,17 +69,17 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 
 ### 注意事项
 
-- 只移除广告，不解锁后台播放、画中画、下载等 YouTube Premium 功能；Premium 用户本身无广告，无需启用。
+- 只移除广告，不解锁后台播放、画中画、下载等 YouTube Premium 功能。Premium 用户本身无广告，无需启用。
 - 去广告依赖 MITM 解密 YouTube 的 HTTPS 请求，必须同时屏蔽 YouTube 的 QUIC（UDP），否则 App 会绕过 MITM，广告仍会出现。
 - Onesie 预加载请求被拒绝后，App 会改走 `youtubei/v1/player` 接口获取播放信息，首次起播可能略慢。
-- 启用后需完全退出 YouTube App（从后台划掉）再打开；已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。
+- 启用后需完全退出 YouTube App（从后台划掉）再打开。已缓存的首页可能仍显示旧的广告卡片，下拉刷新即可。
 - 响应体脚本放在本仓库 `common-js/YouTube/YouTube_AdBlock.js`，只处理 iOS 客户端使用的 protobuf 接口，不适用于网页版 YouTube 与 tvOS。
 - QuantumultX 的重写资源不能包含分流规则，需自行在配置文件的 `[general]` 段加入 `udp_drop_list = 443` 屏蔽 QUIC。
 
 ## 重写链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，文件更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，文件更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

@@ -1,13 +1,12 @@
 # Global
 
-> 境外常用网站与服务的代理规则，作为分流策略中的兜底补充。同步 blackmatrix7 的 Global 规则，去掉被上级后缀覆盖的子域名；MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则仅列为参考来源，未合并。
+> 境外常用网站与服务的代理规则，作为分流策略中的兜底补充。同步 blackmatrix7 的 Global 规则，去掉被上级后缀覆盖的子域名。MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则仅列为参考来源，未合并。
 
 ## 规则信息
 
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Global |
-| 类型 | Stash 分流规则 |
 | 最后更新时间 | `2026-12-17` |
 | 规则文件 | [Global_Domain.yaml](./Global_Domain.yaml)<br>[Global_IP.yaml](./Global_IP.yaml)<br>[Global_Domain.list](./Global_Domain.list)<br>[Global_IP.list](./Global_IP.list) |
 
@@ -110,15 +109,15 @@ rules:
 
 - 共 2 个规则集，可按需引用，`behavior` 必须与各文件类型一致，不能写成 `classical`。
 - 同时引用时 `global-domain` 建议放在 `global-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
-- 策略组 `PROXY` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
-- 本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示；如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
+- 策略组 `PROXY` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
+- 本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示。如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
 - Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`Global_Domain` 中的「关键词」分组只出现在其它三个客户端。
 - 本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

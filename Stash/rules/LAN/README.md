@@ -7,7 +7,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | LAN |
-| 类型 | Stash 分流规则 |
 | 最后更新时间 | `2026-12-16` |
 | 规则文件 | [LAN_Domain.yaml](./LAN_Domain.yaml)<br>[LAN_IP.yaml](./LAN_IP.yaml)<br>[LAN_Domain.list](./LAN_Domain.list)<br>[LAN_IP.list](./LAN_IP.list) |
 
@@ -119,7 +118,7 @@ rules:
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

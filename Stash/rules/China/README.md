@@ -7,7 +7,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | China |
-| 类型 | Stash 分流规则 |
 | 最后更新时间 | `2026-12-16` |
 | 规则文件 | [China_Domain.yaml](./China_Domain.yaml)<br>[China_IPv4.yaml](./China_IPv4.yaml)<br>[China_IPv6.yaml](./China_IPv6.yaml)<br>[China_Domain.list](./China_Domain.list)<br>[China_IPv4.list](./China_IPv4.list)<br>[China_IPv6.list](./China_IPv6.list) |
 
@@ -28,7 +27,7 @@
 | 中国顶级域名 | 4 | `.cn`、`.中国`、`.公司`、`.网络` 国内顶级域名 |
 | 国内服务 | 3803 | 国内常用网站与服务的域名，以及在国内有直连节点的境外服务域名 |
 | 中国大陆 IPv4 | 7510 | 中国大陆 IPv4 地址段，ACL4SSR（17mon/china_ip_list）、Loyalsoldier、blackmatrix7 合并后聚合 |
-| 直连服务 IPv4 | 5 | 腾讯、TeamViewer 等服务需要直连的 IPv4 段，大部分不在中国大陆地址段内；其中已包含的大陆小段不再重复列出 |
+| 直连服务 IPv4 | 5 | 腾讯、TeamViewer 等服务需要直连的 IPv4 段，大部分不在中国大陆地址段内，已包含的大陆小段不再重复列出 |
 | 中国大陆 IPv6 | 4320 | 中国大陆 IPv6 地址段，ACL4SSR、Loyalsoldier、blackmatrix7 合并后聚合 |
 | 直连服务 IPv6 | 4 | TeamViewer 等服务需要直连的 IPv6 段 |
 
@@ -131,14 +130,14 @@ rules:
 
 - 共 3 个规则集，可按需引用，`behavior` 必须与各文件类型一致，不能写成 `classical`。
 - 同时引用时 `china-domain` 建议放在 `china-ipv4` / `china-ipv6` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
-- 本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`；建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。
+- 本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。
 - Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`China_Domain` 中的「关键词」分组只出现在其它三个客户端。
 - IP 规则集在 `RULE-SET` 行带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

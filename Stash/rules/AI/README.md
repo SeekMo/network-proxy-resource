@@ -1,13 +1,12 @@
 # AI
 
-> 整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重；只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。
+> 整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重。只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。
 
 ## 规则信息
 
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | AI |
-| 类型 | Stash 分流规则 |
 | 最后更新时间 | `2026-12-17` |
 | 规则文件 | [AI_Domain.yaml](./AI_Domain.yaml)<br>[AI_IP.yaml](./AI_IP.yaml)<br>[AI_Domain.list](./AI_Domain.list)<br>[AI_IP.list](./AI_IP.list) |
 
@@ -44,7 +43,7 @@
 
 ### 细分规则
 
-按厂商拆分出的细分规则，可单独引用；条目均来自本规则，点击名称查看。
+按厂商拆分出的细分规则，可单独引用。条目均来自本规则，点击名称查看。
 
 | 规则 | 数量(条) | 包含分组 |
 | --- | --- | --- |
@@ -139,14 +138,14 @@ rules:
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `ai-domain` 建议放在 `ai-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
-- 策略组 `AI` 为示例名称，按实际配置替换为你自己的策略组；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
+- 策略组 `AI` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - `domain` 类型规则集不支持关键字与 `*mask*` 这类通配，因此 Stash 版本不含其它客户端中的 2 条 `DOMAIN-KEYWORD`（`openai`、`anthropic`）与 4 条 `DOMAIN-WILDCARD`（Apple Intelligence 的 3 条与 ChatGPT 的 `chatgpt-async-webps-prod-*.webpubsub.azure.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, *siri*.apple.com, AI`。
-- 如需按厂商分别指定线路，可改用「细分规则」中的 OpenAI、Anthropic 等规则；本规则的「通用依赖」分组单独拆为 Common，按厂商引用时需在各厂商规则之后再引用 Common。
+- 如需按厂商分别指定线路，可改用「细分规则」中的 OpenAI、Anthropic 等规则。本规则的「通用依赖」分组单独拆为 Common，按厂商引用时需在各厂商规则之后再引用 Common。
 
 ## 规则链接
 
 > [!TIP]
-> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
 
 | 线路 | 用途 | 说明 |
 | --- | --- | --- |

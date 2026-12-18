@@ -49,7 +49,7 @@ BACKUP = [m for m in MIRRORS if m[1] == "备用"]
 
 MIRROR_TIP = (
     "> [!TIP]\n"
-    "> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可；"
+    "> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。"
     "无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，"
     "jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。"
 )
@@ -210,7 +210,7 @@ def order_note(rf, us):
     ips = [u["files"][0] for u in us if not is_domain(rf[u["files"][0]])]
     if len(us) < 2 or not dom or not ips:
         return []
-    return [f"{code_list(dom)} 为域名规则，{code_list(ips)} 为 IP 规则，可按需引用；同时引用时域名规则放在 IP 规则之前，"
+    return [f"{code_list(dom)} 为域名规则，{code_list(ips)} 为 IP 规则，可按需引用。同时引用时域名规则放在 IP 规则之前，"
             "大部分请求在域名阶段即可命中，不会触发 DNS 解析。"]
 
 
@@ -295,7 +295,7 @@ def section_quantumultx(name, rf, meta):
     elif has_ip:
         notes += [
             NO_RESOLVE_QX,
-            f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析；只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{leaf(name)} 相关域名请求会先命中域名规则，不会走到 IP 规则；IP 段主要用于匹配直接以 IP 发起的连接。",
+            f"QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析。只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，{leaf(name)} 相关域名请求会先命中域名规则，不会走到 IP 规则。IP 段主要用于匹配直接以 IP 发起的连接。",
         ]
     return None, usage, notes
 
@@ -376,7 +376,7 @@ def section_stash(name, rf, meta):
         notes.append("`behavior` 必须与文件类型一致，不能写成 `classical`。")
     if not fixed:
         notes.append(f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组"
-                     + ("；`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。" if meta.get("position_note", True) else "。"))
+                     + ("。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。" if meta.get("position_note", True) else "。"))
     return diff, "\n".join(usage).rstrip(), notes
 
 
@@ -436,7 +436,7 @@ def build(client, name, meta):
         parts += [f"> {meta['description']}", ""]
     parts += ["## 规则信息", "", "| 项目 | 内容 |", "| --- | --- |",
               f"| 名称 | {leaf(name)} |",
-              f"| 类型 | {client} 分流规则" + (f"（[{leaf(parent)}](../README.md) 的细分规则）" if parent else "") + " |",
+              *([f"| 上级规则 | [{leaf(parent)}](../README.md) |"] if parent else []),
               f"| 最后更新时间 | `{updated}` |",
               "| 规则文件 | " + "<br>".join(f"[{f}](./{f})" for f in rf) + " |", ""]
     parts += ["## 规则统计", "", stats_table(types), ""]
@@ -444,7 +444,7 @@ def build(client, name, meta):
         parts += ["### 分类统计", "", groups_table(groups, meta.get("groups", {})), ""]
     subs = children_table(client, name)
     if subs:
-        parts += ["### 细分规则", "", f"按厂商拆分出的细分规则，可单独引用；条目均来自本规则，点击名称查看。", "", subs, ""]
+        parts += ["### 细分规则", "", f"按厂商拆分出的细分规则，可单独引用。条目均来自本规则，点击名称查看。", "", subs, ""]
 
     parts += [f"## {client}", ""]
     if diff:
@@ -469,7 +469,7 @@ def build(client, name, meta):
 
     if parent:
         parts += ["## 数据来源", "", f"本规则由 `01_scripts/build_ai_split_rules.py` 从 [{leaf(parent)}](../README.md) 规则中按分组拆分生成，"
-                  f"不单独维护；数据来源见 {leaf(parent)} 规则的「数据来源」。", ""]
+                  f"不单独维护。数据来源见 {leaf(parent)} 规则的「数据来源」。", ""]
     elif meta.get("sources"):
         parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
                   "| 来源 | 地址 |", "| --- | --- |"]

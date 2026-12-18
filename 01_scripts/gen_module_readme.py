@@ -384,8 +384,7 @@ def build(client, app, name, meta):
     if mf.info.get("icon"):
         src = icon_src(mf.info["icon"], os.path.dirname(path))
         parts.append(f'| 图标 | <img src="{src}" alt="{title}" width="48" height="48"> |')
-    parts += [f"| 类型 | {client} {label} |",
-              f"| 最后更新时间 | `{mf.info.get('date', '未知')}` |",
+    parts += [f"| 最后更新时间 | `{mf.info.get('date', '未知')}` |",
               f"| 需要 MITM | {'是' if mitm else '否'} |"]
     if mf.info.get("reference"):
         parts.append(f"| 参考来源 | {ref_link(mf.info['reference'])} |")
