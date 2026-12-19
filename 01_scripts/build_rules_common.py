@@ -1,6 +1,6 @@
 """规则生成脚本（build_*_rules*.py）共用的读取、整理与输出函数。
 
-条目统一表示为 (类型, 值)：D 精确域名、S 域名后缀、W 域名通配、K 域名关键词、4 IPv4 段、6 IPv6 段；
+条目统一表示为 (类型, 值)：D 精确域名、S 域名后缀、W 域名通配、K 域名关键词、4 IPv4 段、6 IPv6 段、A 自治系统号（IP-ASN）；
 分组为 [(分组名, [(类型, 值), ...]), ...]，输出时每组前写 `# 分组名` 注释（README 的分类统计依赖它）。
 各客户端格式见 AGENTS.md「分流规则格式」。
 """
@@ -11,10 +11,10 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SR = {"D": "DOMAIN", "S": "DOMAIN-SUFFIX", "W": "DOMAIN-WILDCARD", "K": "DOMAIN-KEYWORD", "4": "IP-CIDR", "6": "IP-CIDR6"}
-QX = {"D": "HOST", "S": "HOST-SUFFIX", "W": "HOST-WILDCARD", "K": "HOST-KEYWORD", "4": "IP-CIDR", "6": "IP6-CIDR"}
-ORDER = "DSWK46"
-STASH_TYPES = {"domain": "DS", "ipcidr": "46"}  # Stash 的 domain 规则集无法表达通配与关键词
+SR = {"D": "DOMAIN", "S": "DOMAIN-SUFFIX", "W": "DOMAIN-WILDCARD", "K": "DOMAIN-KEYWORD", "4": "IP-CIDR", "6": "IP-CIDR6", "A": "IP-ASN"}
+QX = {"D": "HOST", "S": "HOST-SUFFIX", "W": "HOST-WILDCARD", "K": "HOST-KEYWORD", "4": "IP-CIDR", "6": "IP6-CIDR", "A": "IP-ASN"}
+ORDER = "DSWK46A"
+STASH_TYPES = {"domain": "DS", "ipcidr": "46"}  # Stash 的 domain / ipcidr 规则集无法表达通配、关键词与 ASN
 
 
 def parse_args(desc, sources=True):
@@ -90,7 +90,7 @@ def write_list(rule, stem, groups, updated, policy=None):
         lines = header(stem, groups, SR, updated)
         for g, es in groups:
             lines.append(f"# {g}")
-            lines += [f"{SR[t]},{v},no-resolve" if t in "46" else f"{SR[t]},{v}" for t, v in es]
+            lines += [f"{SR[t]},{v},no-resolve" if t in "46A" else f"{SR[t]},{v}" for t, v in es]
         write(f"{client}/rules/{rule}/{stem}.list", lines)
     lines = header(stem, groups, QX, updated,
                    bottom=[f"# POLICY: {policy}（在 filter_remote 中可用 force-policy 指定实际策略）"])

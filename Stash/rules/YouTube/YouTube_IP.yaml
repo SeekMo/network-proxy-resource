@@ -1,0 +1,13 @@
+# NAME: YouTube
+# UPDATED: 2026-12-19
+# BEHAVIOR: ipcidr
+# FORMAT: yaml
+# IP-CIDR: 2
+# IP-CIDR6: 1
+# TOTAL: 3
+
+payload:
+  # IP段
+  - '172.110.32.0/21'
+  - '216.73.80.0/20'
+  - '2620:120:e000::/40'

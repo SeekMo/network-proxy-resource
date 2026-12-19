@@ -1,0 +1,125 @@
+# Google
+
+> Google 相关服务的分流规则，覆盖搜索、账号、Gmail、Drive、Maps、Blogger 等核心服务，各国站点，CDN 与基础服务，广告与统计，Firebase、Go、Flutter 等开发者与开源项目，Fitbit、Nest、Waymo 等硬件与子公司，在中国大陆使用的 Google 域名，以及收购与品牌保护域名，并收录 Google 自有的 IP 段。由 MetaCubeX、ACL4SSR、LM-Firefly、Loyalsoldier、blackmatrix7 的规则合并去重。YouTube 相关域名不收录，另由 YouTube 规则提供。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | Google |
+| 最后更新时间 | `2026-12-19` |
+| 规则文件 | [Google.list](./Google.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| DOMAIN-SUFFIX | 715 |
+| DOMAIN-KEYWORD | 5 |
+| IP-CIDR | 2 |
+| TOTAL | 722 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| 核心与账号 | 47 | google.com、Gmail、Drive、Maps、Play、Blogger、短链 g.co / goo.gl，以及 .google、.goog、.android 等 Google 品牌顶级域 |
+| 广告与统计 | 50 | DoubleClick、AdSense、AdMob、Google Analytics、Tag Manager 等广告与统计域名 |
+| 中国大陆服务 | 20 | Google 面向中国大陆注册的 .cn 与 -cn 域名（字体、静态资源、广告、统计等），与其它条目一样走本规则的策略 |
+| CDN与基础服务 | 28 | gstatic、googleapis、googleusercontent、gvt1 / gvt2 更新、reCAPTCHA、证书与安全浏览等基础服务 |
+| 各国站点 | 263 | google.co.jp、google.com.hk 等各国搜索站点与 Blogspot 各国域名 |
+| 开发者与开源 | 91 | Firebase、App Engine、Go、Dart / Flutter、Chromium、TensorFlow、Kaggle、Angular、.dev 域名等 |
+| 硬件与子公司 | 29 | Fitbit、Nest、Chromecast、Waymo、Waze、Verily、Wing、X 实验室、GV / CapitalG 等 |
+| 收购、品牌保护与其它 | 187 | 历年收购的产品、活动站与 Google 防御性注册的拼写变体域名 |
+| 关键词 | 5 | 域名中包含 google、gmail、appspot、blogspot、recaptcha 的请求 |
+| IP段 | 2 | Google 自有 ASN（AS15169）的 IPv4 段，YouTube 使用的段归入 YouTube 规则 |
+
+## Loon
+
+### 使用说明
+
+在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Google/Google.list, policy = Google, tag = Google, enabled = true
+```
+
+### 注意事项
+
+- 策略组 `Google` 为示例名称，按实际配置替换为你自己的策略组。
+- `Google.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
+- 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 Google 流量被提前直连。
+- 本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。
+- 部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。
+- 本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。
+- 本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 Google.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Google/Google.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Google/Google.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Google/Google.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Google/Google.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/Google/Google.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/Google/Google.list
+```
+
+</details>
+
+## 数据来源
+
+更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。
+
+| 来源 | 地址 |
+| --- | --- |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/google.list> |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list> |
+| [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list> |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | <https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt> |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list> |

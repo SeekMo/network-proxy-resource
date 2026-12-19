@@ -1,0 +1,68 @@
+# NAME: TikTok
+# UPDATED: 2026-12-19
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 7
+# DOMAIN-SUFFIX: 47
+# TOTAL: 54
+
+# 核心与生态
++.tiktok.com
++.tik-tokapi.com
++.tiktokv.com
++.tiktokv.eu
++.tiktokv.us
++.tiktokw.eu
++.tiktokw.us
++.tiktokd.net
++.tiktokd.org
++.tiktok-row.net
++.tiktokvapp.com
++.tiktok-minis.com
++.tiktokminis.us
++.tiktokmusic.app
++.ttwebview.com
++.musical.ly
++.muscdn.com
+# CDN与静态资源
++.tiktokcdn.com
++.tiktokcdn-us.com
++.tiktokcdn-eu.com
++.tiktokeu-cdn.com
++.tiktokrow-cdn.com
++.ttcdn-us.com
++.ttlivecdn.com
++.ttwstatic.com
++.tiktokstaticb.com
++.ttoverseaus.net
++.tiktokcdn.com.akamaized.net
+p16-tiktokcdn-com.akamaized.net
++.tiktokcdn.com.edgesuite.net
++.tiktokcdn-us.com.edgesuite.net
++.tiktokv.com.edgekey.net
++.tiktokv.com.edgesuite.net
+# TikTok Shop
++.tiktokshop.com
++.tiktokglobalshopv.com
+# CapCut
++.capcut.com
++.capcutapi.com
++.capcutapi.us
++.capcutcdn-us.com
++.capcutstatic.com
+# 字节跳动海外服务
++.byteoversea.com
++.ibytedtos.com
++.ibyteimg.com
++.ipstatp.com
++.sgpstatp.com
++.isnssdk.com
++.byteintlapi.com
++.bytegecko-i18n.com
+lf16-effectcdn.byteeffecttos-g.com
+lf16-pkgcdn.pitaya-clientai.com
+# 统计与归因
+roovza-launches.appsflyersdk.com
+roovza.inapps.appsflyersdk.com
+roovza.launches.appsflyersdk.com
+roovza.skadsdk.appsflyersdk.com

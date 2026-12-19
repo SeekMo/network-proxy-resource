@@ -30,9 +30,13 @@
 | AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
+| Google | [722 条](./Shadowrocket/rules/Google/README.md) | [722 条](./QuantumultX/rules/Google/README.md) | [722 条](./Loon/rules/Google/README.md) | [717 条](./Stash/rules/Google/README.md) |
 | LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |
+| Meta | [566 条](./Shadowrocket/rules/Meta/README.md) | [566 条](./QuantumultX/rules/Meta/README.md) | [566 条](./Loon/rules/Meta/README.md) | [563 条](./Stash/rules/Meta/README.md) |
 | Telegram | [50 条](./Shadowrocket/rules/Telegram/README.md) | [50 条](./QuantumultX/rules/Telegram/README.md) | [50 条](./Loon/rules/Telegram/README.md) | [44 条](./Stash/rules/Telegram/README.md) |
+| TikTok | [56 条](./Shadowrocket/rules/TikTok/README.md) | [56 条](./QuantumultX/rules/TikTok/README.md) | [56 条](./Loon/rules/TikTok/README.md) | [54 条](./Stash/rules/TikTok/README.md) |
 | X | [35 条](./Shadowrocket/rules/X/README.md) | [35 条](./QuantumultX/rules/X/README.md) | [35 条](./Loon/rules/X/README.md) | [34 条](./Stash/rules/X/README.md) |
+| YouTube | [182 条](./Shadowrocket/rules/YouTube/README.md) | [182 条](./QuantumultX/rules/YouTube/README.md) | [182 条](./Loon/rules/YouTube/README.md) | [181 条](./Stash/rules/YouTube/README.md) |
 
 ## 模块 / 插件 / 重写 / 覆写
 

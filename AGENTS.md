@@ -144,7 +144,7 @@ python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
 
 ## 规则文件生成
 
-LAN、China、Global、X、AdBlock 与 AI 细分规则的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
+LAN、China、Global、X、Meta、TikTok、Google、YouTube、AdBlock 与 AI 细分规则的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
 
 | 规则 | 脚本 | 数据 |
 | --- | --- | --- |
@@ -152,6 +152,10 @@ LAN、China、Global、X、AdBlock 与 AI 细分规则的规则文件由脚本�
 | China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7，排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_global_rules.py` | 只同步 blackmatrix7 |
 | X | `build_x_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX` |
+| Meta | `build_meta_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`，补充名单 `EXTRA_SUFFIX`；IP 段只保留 `META_NETS`（RIPEstat 核对的 AS32934 公告段）内的条目 |
+| TikTok | `build_tiktok_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（与 China、AI 重叠的字节跳动域名） |
+| Google | `build_google_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、Loyalsoldier、blackmatrix7 全部合并，按 `GROUPS` 分组；不含 YouTube 的域名与 IP 段（`YOUTUBE_DOMAINS` / `YOUTUBE_IPS`），单标签后缀只保留 Google 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_DOMAINS` |
+| YouTube | `build_youtube_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组；与 Google 其它服务共用的 `SHARED_SUFFIX` 留在 Google 规则，补充名单 `EXTRA_SUFFIX` |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_ai_split_rules.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |
 

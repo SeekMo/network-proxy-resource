@@ -13,6 +13,10 @@
 | [build_china_rules.py](./build_china_rules.py) | 规则文件生成 | 生成 China 规则 |
 | [build_global_rules.py](./build_global_rules.py) | 规则文件生成 | 生成 Global 规则 |
 | [build_x_rules.py](./build_x_rules.py) | 规则文件生成 | 生成 X（X/Twitter）规则 |
+| [build_meta_rules.py](./build_meta_rules.py) | 规则文件生成 | 生成 Meta 规则 |
+| [build_tiktok_rules.py](./build_tiktok_rules.py) | 规则文件生成 | 生成 TikTok 规则 |
+| [build_google_rules.py](./build_google_rules.py) | 规则文件生成 | 生成 Google 规则（不含 YouTube） |
+| [build_youtube_rules.py](./build_youtube_rules.py) | 规则文件生成 | 生成 YouTube 规则 |
 | [build_adblock_rules_exclude.py](./build_adblock_rules_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
 | [build_ai_split_rules.py](./build_ai_split_rules.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
 | [gen_readme.py](./gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
@@ -32,6 +36,10 @@
 | China | `build_china_rules.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_global_rules.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | X | `build_x_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS` 分组，未归类的新域名进入「其它」 | `EXCLUDE_SUFFIX` |
+| Meta | `build_meta_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS` 分组，未归类的域名进入「品牌保护与拼写变体」，来源缺失的域名补在 `EXTRA_SUFFIX`；IP 段只保留 `META_NETS`（RIPEstat 核对的 AS32934 公告段）内的条目 | `EXCLUDE_SUFFIX` |
+| TikTok | `build_tiktok_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS` 分组，未归类的新域名进入「其它」 | `EXCLUDE_SUFFIX` |
+| Google | `build_google_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、Loyalsoldier、blackmatrix7 合并去重，按 `GROUPS` 分组；YouTube 域名留给 YouTube 规则，单标签后缀只保留 `BRAND_TLDS` | `YOUTUBE_DOMAINS` / `YOUTUBE_IPS` / `EXCLUDE_DOMAINS` |
+| YouTube | `build_youtube_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS` 分组；与 Google 共用的域名留在 Google 规则，来源缺失的域名补在 `EXTRA_SUFFIX` | `SHARED_SUFFIX` |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 

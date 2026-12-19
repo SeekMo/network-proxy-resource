@@ -1,0 +1,10 @@
+# NAME: Google
+# UPDATED: 2026-12-19
+# BEHAVIOR: ipcidr
+# FORMAT: text
+# IP-CIDR: 2
+# TOTAL: 2
+
+# IP段
+74.125.0.0/16
+173.194.0.0/16
