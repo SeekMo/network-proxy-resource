@@ -1,0 +1,127 @@
+# CryptoCurrency
+
+> 加密货币相关服务的分流规则，覆盖 Binance、OKX、Bybit、火币 / HTX、Gate、Coinbase、Kraken 等交易所，MetaMask、Trust Wallet、OneKey 等钱包，DeFi 与 NFT 平台，区块浏览器与行情数据，资讯社区、矿池，以及比特币、以太坊、Solana 等公链与基础设施。由 MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 的规则合并去重。
+
+## 规则信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 名称 | CryptoCurrency |
+| 最后更新时间 | `2026-12-19` |
+| 规则文件 | [CryptoCurrency.list](./CryptoCurrency.list) |
+
+## 规则统计
+
+| 类型 | 数量(条) |
+| --- | --- |
+| DOMAIN | 9 |
+| DOMAIN-SUFFIX | 383 |
+| DOMAIN-KEYWORD | 4 |
+| TOTAL | 396 |
+
+### 分类统计
+
+| 分类 | 数量(条) | 说明 |
+| --- | --- | --- |
+| 第三方托管子域名 | 16 | 加密货币服务托管在 AppsFlyer、Zendesk、CloudFront、GitHub Pages 等第三方平台上的专用子域名，只匹配这些子域名本身 |
+| Binance | 42 | Binance 主站、接口、静态资源与各地镜像域名 |
+| OKX | 9 | OKX（原 OKEx）、OKLink 浏览器与 X Layer |
+| Bybit | 17 | Bybit 主站、接口与 CDN 域名 |
+| 火币与 HTX | 17 | 火币 / HTX 与 HECO 链 |
+| Gate | 9 | Gate.io 主站、接口与静态资源 |
+| 其它交易所 | 87 | Coinbase、Kraken、KuCoin、Bitget、MEXC、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场 |
+| 钱包 | 21 | MetaMask、Trust Wallet、Trezor、OneKey、SafePal、imToken、Phantom、TronLink、WalletConnect 等 |
+| DeFi与NFT | 46 | Uniswap、PancakeSwap、Aave、Curve、1inch 等 DeFi 协议，OpenSea 等 NFT 平台与 DeFi 数据看板 |
+| 区块浏览器与数据 | 60 | Etherscan、BscScan 等区块浏览器，CoinGecko、CoinMarketCap、Glassnode、Dune、DefiLlama 等行情与链上数据 |
+| 资讯与社区 | 9 | CoinDesk、The Block、Bitcoin Magazine、Bitcointalk 等 |
+| 矿池 | 4 | F2Pool、Poolin 等矿池 |
+| 公链与项目 | 52 | Bitcoin、Ethereum、Solana、Arbitrum、Optimism、BNB Chain 等公链官网，以及 Infura、The Graph、IPFS 等基础设施 |
+| 其它 | 3 | 未归入以上分组的加密货币相关域名 |
+| 关键词 | 4 | 域名中包含 binance、huobi、okx、metamask 的请求 |
+
+## Loon
+
+### 使用说明
+
+在配置文件的 `[Remote Rule]` 段中引用，`policy` 为策略组名称，`tag` 为规则名称：
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/CryptoCurrency/CryptoCurrency.list, policy = CryptoCurrency, tag = CryptoCurrency, enabled = true
+```
+
+### 注意事项
+
+- 策略组 `CryptoCurrency` 为示例名称，按实际配置替换为你自己的策略组。
+- 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 CryptoCurrency 流量被提前直连。
+- 交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。
+- 来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。
+- 本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望加密货币走单独线路时，本规则需要放在 Global 规则之前。关键词 `okx` 较短，也可能匹配到名称中恰好含有 okx 的其它域名。
+
+## 规则链接
+
+> [!TIP]
+> 各线路内容相同，**GitHub Raw** 与 **jsDelivr CDN** 为主用地址，任选其一即可。无法访问时，展开「备用线路」切换。Fastly / GCore / Cloudflare 为 jsDelivr 的其它 CDN 节点，jsDelivr 整体不可用时可使用 GHProxy。CDN 有缓存，规则更新后可能需要一段时间才会同步。
+
+| 线路 | 用途 | 说明 |
+| --- | --- | --- |
+| GitHub Raw | 主用 | GitHub 源站，更新最及时 |
+| jsDelivr CDN | 主用 | jsDelivr 默认节点 |
+| Fastly | 备用 | jsDelivr 的 Fastly 节点 |
+| GCore | 备用 | jsDelivr 的 G-Core 节点 |
+| Cloudflare | 备用 | jsDelivr 的 Cloudflare 节点 |
+| GHProxy | 备用 | 第三方 GitHub 代理，稳定性无保证 |
+
+### 📄 CryptoCurrency.list
+
+**GitHub Raw**
+
+```
+https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+**jsDelivr CDN**
+
+```
+https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+<details>
+<summary>备用线路（Fastly / GCore / Cloudflare / GHProxy）</summary>
+
+**Fastly**
+
+```
+https://fastly.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+**GCore**
+
+```
+https://gcore.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+**Cloudflare**
+
+```
+https://testingcf.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+**GHProxy**
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/CryptoCurrency/CryptoCurrency.list
+```
+
+</details>
+
+## 数据来源
+
+更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。
+
+| 来源 | 地址 |
+| --- | --- |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list> |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Crypto.list> |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list> |
+| [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Crypto.txt> |

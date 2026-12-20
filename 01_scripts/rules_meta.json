@@ -417,6 +417,350 @@
       ]
     }
   },
+  "CryptoCurrency": {
+    "description": "加密货币相关服务的分流规则，覆盖 Binance、OKX、Bybit、火币 / HTX、Gate、Coinbase、Kraken 等交易所，MetaMask、Trust Wallet、OneKey 等钱包，DeFi 与 NFT 平台，区块浏览器与行情数据，资讯社区、矿池，以及比特币、以太坊、Solana 等公链与基础设施。由 MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 的规则合并去重。",
+    "groups": {
+      "第三方托管子域名": "加密货币服务托管在 AppsFlyer、Zendesk、CloudFront、GitHub Pages 等第三方平台上的专用子域名，只匹配这些子域名本身",
+      "Binance": "Binance 主站、接口、静态资源与各地镜像域名",
+      "OKX": "OKX（原 OKEx）、OKLink 浏览器与 X Layer",
+      "Bybit": "Bybit 主站、接口与 CDN 域名",
+      "火币与 HTX": "火币 / HTX 与 HECO 链",
+      "Gate": "Gate.io 主站、接口与静态资源",
+      "其它交易所": "Coinbase、Kraken、KuCoin、Bitget、MEXC、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场",
+      "钱包": "MetaMask、Trust Wallet、Trezor、OneKey、SafePal、imToken、Phantom、TronLink、WalletConnect 等",
+      "DeFi与NFT": "Uniswap、PancakeSwap、Aave、Curve、1inch 等 DeFi 协议，OpenSea 等 NFT 平台与 DeFi 数据看板",
+      "区块浏览器与数据": "Etherscan、BscScan 等区块浏览器，CoinGecko、CoinMarketCap、Glassnode、Dune、DefiLlama 等行情与链上数据",
+      "资讯与社区": "CoinDesk、The Block、Bitcoin Magazine、Bitcointalk 等",
+      "矿池": "F2Pool、Poolin 等矿池",
+      "公链与项目": "Bitcoin、Ethereum、Solana、Arbitrum、Optimism、BNB Chain 等公链官网，以及 Infura、The Graph、IPFS 等基础设施",
+      "其它": "未归入以上分组的加密货币相关域名",
+      "关键词": "域名中包含 binance、huobi、okx、metamask 的请求"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite category-cryptocurrency）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与关键词参考，PROCESS-NAME 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Crypto.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list"
+        ]
+      },
+      {
+        "name": "iab0x00/ProxyRules",
+        "usage": "域名与关键词参考",
+        "urls": [
+          "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Crypto.txt"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。",
+        "来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。",
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望加密货币走单独线路时，本规则需要放在 Global 规则之前。关键词 `okx` 较短，也可能匹配到名称中恰好含有 okx 的其它域名。"
+      ],
+      "Loon": [
+        "交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。",
+        "来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。",
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望加密货币走单独线路时，本规则需要放在 Global 规则之前。关键词 `okx` 较短，也可能匹配到名称中恰好含有 okx 的其它域名。"
+      ],
+      "QuantumultX": [
+        "交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。",
+        "来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。",
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望加密货币走单独线路时，本规则需要放在 Global 规则之前。关键词 `okx` 较短，也可能匹配到名称中恰好含有 okx 的其它域名。"
+      ],
+      "Stash": [
+        "交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。",
+        "来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。",
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望加密货币走单独线路时，本规则需要放在 Global 规则之前。关键词 `okx` 较短，也可能匹配到名称中恰好含有 okx 的其它域名。",
+        "来源中没有 IP 段，Stash 版本只有 `CryptoCurrency_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,binance` 等 4 条关键词规则。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,binance,CryptoCurrency`。"
+      ]
+    }
+  },
+  "Porn": {
+    "description": "成人网站的分流规则，覆盖成人视频与图片网站、成人直播平台、成人动漫与同人站点，以及 .adult、.porn、.xxx、.sex 成人顶级域。由 MetaCubeX、ACL4SSR、LM-Firefly 的规则合并去重。既可以指定代理策略访问，也可以指定 REJECT 用于家长控制或屏蔽。",
+    "groups": {
+      "成人顶级域": ".adult、.porn、.xxx、.sex 成人专用顶级域，匹配该顶级域下的全部网站（.xxx、.sex 为手动补充）",
+      "第三方托管子域名": "成人网站托管在 BunnyCDN、Amazon S3 上的专用子域名，只匹配这些子域名本身",
+      "直播": "Chaturbate、Stripchat、BongaCams、LiveJasmin 等成人直播平台",
+      "动漫与同人": "成人动漫、漫画、同人作品与相关商店",
+      "成人网站": "其它成人视频、图片与资讯网站",
+      "关键词": "域名中包含 porn 的请求"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite category-porn）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-porn.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与关键词参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Porn.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考，PROCESS-NAME 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Porn.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
+      ],
+      "Loon": [
+        "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
+      ],
+      "QuantumultX": [
+        "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
+      ],
+      "Stash": [
+        "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。",
+        "来源中没有 IP 段，Stash 版本只有 `Porn_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,porn`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,porn,Porn`。"
+      ]
+    }
+  },
+  "Apple": {
+    "description": "Apple 旗下服务的分流规则，覆盖 apple.com、iCloud、App Store 与 Apple Music / TV / Books 等媒体服务、系统更新与地图推送等网络服务、Swift 与 WebKit 等开发者项目、各类硬件产品与 Beats 域名，以及 Apple 注册的大量品牌保护与拼写变体域名，并收录 Apple 自有的 IPv4 段。由 MetaCubeX、LM-Firefly、Loyalsoldier 的规则合并去重，中文域名统一转成 Punycode，IP 段以 RIPEstat 公告数据核对，只保留 Apple 自有段。",
+    "groups": {
+      "核心与官网": "apple.com、apple.co、appleid.com、me.com、mac.com 及 Apple 自有 CDN aaplimg.com、apple-dns.net 等主域名",
+      "第三方CDN托管": "Apple 在 Akamai（akadns.net、edgekey.net、akamaized.net）、Adobe 统计（omtrdc.net）、AWS 上使用的专属子域名",
+      "中国大陆域名": "Apple 面向中国大陆注册的 .cn 与 .com.cn 域名（含中文域名），与其它条目一样走本规则的策略",
+      "iCloud": "iCloud、CloudKit 及其各国后缀与拼写变体",
+      "App Store与媒体": "App Store、iTunes、mzstatic 静态资源、Apple Music、Apple TV、Apple Books、Podcasts、Apple News 等",
+      "系统与网络服务": "cdn-apple.com、Apple 地图 MapKit、Live Photos 等系统服务域名",
+      "开发者": "Swift、WebKit、ResearchKit、CareKit、Darwin、WebObjects 等开发者与开源项目",
+      "硬件与产品": "iPhone、iPad、iPod、iMac、MacBook、Apple Watch、HomePod、Face ID 等产品域名",
+      "Beats": "Beats 耳机及 Apple 收回的仿冒 Beats 网站域名",
+      "品牌保护与其它": "Apple 防御性注册的品牌域名、拼写错误域名、收购业务（Shazam、Texture、FoundationDB 等）与经 UDRP 收回的仿冒网站",
+      "IP段": "Apple 自有 ASN（AS714）公告的 IPv4 段"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite，已包含 apple-cn 的全部域名）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Apple.list"
+        ]
+      },
+      {
+        "name": "Loyalsoldier/surge-rules",
+        "usage": "域名参考（在中国大陆可直连的 Apple 域名，与 MetaCubeX apple-cn 相同）",
+        "urls": [
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/apple.txt"
+        ]
+      },
+      {
+        "name": "RIPEstat",
+        "usage": "核对 AS714 实际公告的 IP 段，剔除来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段（见 build_apple_rules.py 的 APPLE_NETS）",
+        "urls": [
+          "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714"
+        ],
+        "thanks": false
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
+        "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
+      ],
+      "Loon": [
+        "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
+        "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
+      ],
+      "QuantumultX": [
+        "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
+        "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
+      ],
+      "Stash": [
+        "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
+        "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
+      ]
+    }
+  },
+  "Microsoft": {
+    "description": "Microsoft 旗下服务的分流规则，覆盖 microsoft.com 官网、账号与认证、Office 与 Microsoft 365（Outlook、OneDrive、Teams、Skype 等）、Azure 云服务（含世纪互联运营的 Azure 中国）、Bing 与 MSN、Windows 与系统服务、Xbox 与 Bethesda、Minecraft 等游戏、Visual Studio 等开发者服务、广告与统计，以及 Microsoft 的品牌顶级域。由 MetaCubeX、LM-Firefly、blackmatrix7 的规则合并去重，剔除 Akamai 共用域名与不属于 Microsoft 的第三方服务。GitHub 与 npm 拆分为单独的 GitHub 规则。",
+    "groups": {
+      "第三方CDN托管": "Microsoft 在 Akamai、Edgio 等第三方平台上使用的专属子域名",
+      "品牌顶级域": ".microsoft、.azure、.bing、.office、.windows、.xbox 等 Microsoft 注册的顶级域",
+      "广告与统计": "Microsoft Advertising（Bing Ads）、Clarity、Application Insights、遥测上报等",
+      "账号与认证": "Microsoft 账户（live.com）、Entra ID（microsoftonline.com、msauth）、证书与 OCSP 等",
+      "Xbox与游戏": "Xbox、Game Pass、PlayFab、Minecraft、Mojang、Bethesda 等游戏业务",
+      "Office与Microsoft 365": "Office、Outlook、Hotmail、OneDrive、SharePoint、Teams、Skype、Yammer、Dynamics、Power Platform 等",
+      "Azure云服务": "Azure 公有云、Azure 中国（世纪互联）与 Azure 上的网站、存储、CDN 域名",
+      "Bing与MSN": "Bing 搜索、MSN、Microsoft Start、Microsoft 翻译、微软小冰、Cortana 等",
+      "Windows与系统服务": "Windows、Windows 更新、Edge、网络连通性检测、Surface、Microsoft Store、aka.ms 短链等",
+      "开发者": "Visual Studio、VS Code、.NET、NuGet、PowerShell、Xamarin、MakeCode 等开发者服务",
+      "核心与官网": "microsoft.com 及各国后缀、Microsoft 官方活动与社区站点",
+      "收购、活动与其它": "Microsoft 收购业务、营销活动、研究项目与其它品牌域名",
+      "关键词": "域名中包含 microsoft、onedrive、1drv、skydrive 的请求"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Microsoft.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名与关键词参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
+        "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
+        "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
+      ],
+      "Loon": [
+        "本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
+        "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
+        "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
+      ],
+      "QuantumultX": [
+        "本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
+        "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
+        "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
+      ],
+      "Stash": [
+        "本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
+        "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
+        "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。",
+        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,microsoft`、`DOMAIN-KEYWORD,1drv`、`DOMAIN-KEYWORD,onedrive`、`DOMAIN-KEYWORD,skydrive`。来源中没有 IP 段，Stash 版本只有 `Microsoft_Domain` 一个规则集。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,onedrive,Microsoft`。"
+      ]
+    }
+  },
+  "GitHub": {
+    "description": "GitHub 的分流规则，覆盖 github.com 主站与 Codespaces、GitHub Pages、用户内容与静态资源、容器镜像 ghcr.io、npm，以及 GitHub 托管在 AWS、阿里云、Fastly、Azure 上的附件与 Actions 结果存储等域名。由 MetaCubeX、LM-Firefly、blackmatrix7 的规则合并去重，从 Microsoft 规则中拆出，两者不再重复。",
+    "groups": {
+      "第三方托管": "GitHub 在 AWS S3、阿里云 OSS、Fastly、Azure Blob 上的附件、头像、发布文件与 Actions 结果存储，以及第三方加速 rawgit",
+      "主站与服务": "github.com、github.dev（Codespaces）、ghe.com（企业版）、短链 git.io / gh.io、状态页与支持站等",
+      "静态资源与用户内容": "githubassets.com、githubusercontent.com（Raw 文件、头像）、GitHub Pages github.io、容器镜像 ghcr.io",
+      "npm": "npm 包仓库与社区",
+      "品牌、活动与其它": "GitHub 博客、招聘、Universe 大会、商店、Dependabot、Atom 等",
+      "关键词": "域名中包含 github 的请求"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Github.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名与关键词参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 属于 Microsoft，本规则从 [Microsoft](../Microsoft/README.md) 规则中拆出，两者不再重复。但 GitHub Actions 的结果存储 `productionresultssa*.blob.core.windows.net` 也会被 Microsoft 规则的 `windows.net` 匹配，同时使用两个规则时，本规则应放在 Microsoft 规则之前。",
+        "本规则包含 GitHub 存放在 AWS S3、阿里云 OSS、Fastly 上的附件、头像与发布文件域名，以及已停止服务的第三方加速 `rawgit.com`、`rawgithub.com`。",
+        "关键词 `github` 会匹配所有域名中包含 github 的请求，范围比域名列表更大，也可能带上个别名称恰好含 github 的其它网站。"
+      ],
+      "Loon": [
+        "本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 属于 Microsoft，本规则从 [Microsoft](../Microsoft/README.md) 规则中拆出，两者不再重复。但 GitHub Actions 的结果存储 `productionresultssa*.blob.core.windows.net` 也会被 Microsoft 规则的 `windows.net` 匹配，同时使用两个规则时，本规则应放在 Microsoft 规则之前。",
+        "本规则包含 GitHub 存放在 AWS S3、阿里云 OSS、Fastly 上的附件、头像与发布文件域名，以及已停止服务的第三方加速 `rawgit.com`、`rawgithub.com`。",
+        "关键词 `github` 会匹配所有域名中包含 github 的请求，范围比域名列表更大，也可能带上个别名称恰好含 github 的其它网站。"
+      ],
+      "QuantumultX": [
+        "本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 属于 Microsoft，本规则从 [Microsoft](../Microsoft/README.md) 规则中拆出，两者不再重复。但 GitHub Actions 的结果存储 `productionresultssa*.blob.core.windows.net` 也会被 Microsoft 规则的 `windows.net` 匹配，同时使用两个规则时，本规则应放在 Microsoft 规则之前。",
+        "本规则包含 GitHub 存放在 AWS S3、阿里云 OSS、Fastly 上的附件、头像与发布文件域名，以及已停止服务的第三方加速 `rawgit.com`、`rawgithub.com`。",
+        "关键词 `github` 会匹配所有域名中包含 github 的请求，范围比域名列表更大，也可能带上个别名称恰好含 github 的其它网站。"
+      ],
+      "Stash": [
+        "本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
+        "GitHub 属于 Microsoft，本规则从 [Microsoft](../Microsoft/README.md) 规则中拆出，两者不再重复。但 GitHub Actions 的结果存储 `productionresultssa*.blob.core.windows.net` 也会被 Microsoft 规则的 `windows.net` 匹配，同时使用两个规则时，本规则应放在 Microsoft 规则之前。",
+        "本规则包含 GitHub 存放在 AWS S3、阿里云 OSS、Fastly 上的附件、头像与发布文件域名，以及已停止服务的第三方加速 `rawgit.com`、`rawgithub.com`。",
+        "关键词 `github` 会匹配所有域名中包含 github 的请求，范围比域名列表更大，也可能带上个别名称恰好含 github 的其它网站。",
+        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,github`。来源中没有 IP 段，Stash 版本只有 `GitHub_Domain` 一个规则集。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,github,GitHub`。"
+      ]
+    }
+  },
   "AI": {
     "description": "整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重。只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。",
     "groups": {
