@@ -37,7 +37,9 @@
 | LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |
 | Meta | [566 条](./Shadowrocket/rules/Meta/README.md) | [566 条](./QuantumultX/rules/Meta/README.md) | [566 条](./Loon/rules/Meta/README.md) | [563 条](./Stash/rules/Meta/README.md) |
 | Microsoft | [710 条](./Shadowrocket/rules/Microsoft/README.md) | [710 条](./QuantumultX/rules/Microsoft/README.md) | [710 条](./Loon/rules/Microsoft/README.md) | [706 条](./Stash/rules/Microsoft/README.md) |
+| PayPal | [247 条](./Shadowrocket/rules/PayPal/README.md) | [247 条](./QuantumultX/rules/PayPal/README.md) | [247 条](./Loon/rules/PayPal/README.md) | [246 条](./Stash/rules/PayPal/README.md) |
 | Porn | [6787 条](./Shadowrocket/rules/Porn/README.md) | [6787 条](./QuantumultX/rules/Porn/README.md) | [6787 条](./Loon/rules/Porn/README.md) | [6786 条](./Stash/rules/Porn/README.md) |
+| Talkatone | [15 条](./Shadowrocket/rules/Talkatone/README.md) | [15 条](./QuantumultX/rules/Talkatone/README.md) | [15 条](./Loon/rules/Talkatone/README.md) | [15 条](./Stash/rules/Talkatone/README.md) |
 | Telegram | [50 条](./Shadowrocket/rules/Telegram/README.md) | [50 条](./QuantumultX/rules/Telegram/README.md) | [50 条](./Loon/rules/Telegram/README.md) | [44 条](./Stash/rules/Telegram/README.md) |
 | TikTok | [56 条](./Shadowrocket/rules/TikTok/README.md) | [56 条](./QuantumultX/rules/TikTok/README.md) | [56 条](./Loon/rules/TikTok/README.md) | [54 条](./Stash/rules/TikTok/README.md) |
 | X | [35 条](./Shadowrocket/rules/X/README.md) | [35 条](./QuantumultX/rules/X/README.md) | [35 条](./Loon/rules/X/README.md) | [34 条](./Stash/rules/X/README.md) |

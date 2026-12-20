@@ -22,6 +22,8 @@
 | [build_apple_rules.py](./build_apple_rules.py) | 规则文件生成 | 生成 Apple 规则 |
 | [build_microsoft_rules.py](./build_microsoft_rules.py) | 规则文件生成 | 生成 Microsoft 规则 |
 | [build_github_rules.py](./build_github_rules.py) | 规则文件生成 | 生成 GitHub 规则 |
+| [build_paypal_rules.py](./build_paypal_rules.py) | 规则文件生成 | 生成 PayPal 规则 |
+| [build_talkatone_rules.py](./build_talkatone_rules.py) | 规则文件生成 | 生成 Talkatone 规则 |
 | [build_adblock_rules_exclude.py](./build_adblock_rules_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
 | [build_ai_split_rules.py](./build_ai_split_rules.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
 | [gen_readme.py](./gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
@@ -50,6 +52,8 @@
 | Apple | `build_apple_rules.py` | MetaCubeX、LM-Firefly、Loyalsoldier 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与其它」，中文域名转成 Punycode，IP 段只保留 `APPLE_NETS`（RIPEstat 核对的 AS714 公告段）内的条目 | `EXCLUDE_SUFFIX` |
 | Microsoft | `build_microsoft_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「收购、活动与其它」，单标签后缀只保留品牌顶级域 `BRAND_TLDS`，GitHub 域名按 `build_github_rules.is_github()` 排除 | `EXCLUDE_SUFFIX` / `EXCLUDE_DOMAINS` |
 | GitHub | `build_github_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌、活动与其它」，`is_github()` 供 Microsoft 规则排除 GitHub 域名 | `EXCLUDE_SUFFIX` |
+| PayPal | `build_paypal_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与拼写变体」，中文域名转成 Punycode | — |
+| Talkatone | `build_talkatone_rules.py` | MetaCubeX、iab0x00 合并去重，按 `GROUPS`（域名集合）分组，未列出的归入「其它依赖」 | `EXCLUDE_SUFFIX` |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 

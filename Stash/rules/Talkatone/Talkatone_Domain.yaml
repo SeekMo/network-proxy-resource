@@ -1,0 +1,22 @@
+# NAME: Talkatone
+# UPDATED: 2026-12-20
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN-SUFFIX: 10
+# TOTAL: 10
+
+payload:
+  # 核心与官网
+  - '+.tktn.at'
+  - '+.tktn.be'
+  - '+.talkatone.com'
+  # 广告与统计
+  - '+.agkn.com'
+  - '+.inmobi.com'
+  - '+.kochava.com'
+  - '+.mobilefuse.com'
+  - '+.inner-active.mobi'
+  # IP定位
+  - '+.ip-api.com'
+  # 其它依赖
+  - '+.tenor.com'

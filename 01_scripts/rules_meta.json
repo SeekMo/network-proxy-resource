@@ -794,6 +794,130 @@
       ]
     }
   },
+  "PayPal": {
+    "description": "PayPal 旗下服务的分流规则，覆盖 paypal.com 主站与各地区站点、静态资源 paypalobjects.com、Braintree、Venmo、Xoom、PayPal Credit（原 Bill Me Later）、面向中国大陆的贝宝与安付通，以及 PayPal 注册的大量品牌保护与拼写变体域名。由 MetaCubeX、LM-Firefly、blackmatrix7 的规则合并去重，中文域名统一转成 Punycode。",
+    "groups": {
+      "第三方托管": "Venmo 在 AWS S3 上的专属存储域名",
+      "中国大陆业务": "PayPal 面向中国大陆的 .cn 域名、贝宝（beibao）与安付通（anfutong）",
+      "核心与官网": "paypal.com、paypal.me、paypalobjects.com 静态资源、pypl.com、状态页、社区与各地区站点",
+      "Braintree": "Braintree 支付网关与商户服务（含拼写变体）",
+      "Venmo": "Venmo 移动支付",
+      "Xoom": "Xoom 跨境汇款",
+      "PayPal Credit": "PayPal Credit（原 Bill Me Later）、LoanBuilder、Swift Financial 等信贷业务",
+      "收购与开发者": "Simility、Paydiant、card.io 等收购业务，Kraken.js 等开源项目与开发者工具，PayPal Giving Fund",
+      "品牌保护与拼写变体": "PayPal 防御性注册的品牌域名、拼写错误与仿冒形式域名",
+      "关键词": "域名中包含 paypal 的请求"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/PayPal.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名与关键词参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list"
+        ]
+      }
+    ],
+    "order": [
+      "本规则放在 [Global](../Global/README.md) 规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 PayPal 走单独线路时，本规则需要放在 Global 规则之前。",
+        "PayPal 对登录地与 IP 变化较敏感，建议固定使用同一地区、同一出口的节点，避免频繁切换造成账号风控。本规则也包含面向中国大陆的贝宝、安付通等域名，与其它条目一样走本规则的策略。",
+        "关键词 `paypal` 会匹配所有域名中包含 paypal 的请求，范围比域名列表更大，也包括仿冒 PayPal 的钓鱼域名，走代理时这部分请求同样会被带上。"
+      ],
+      "Loon": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 PayPal 走单独线路时，本规则需要放在 Global 规则之前。",
+        "PayPal 对登录地与 IP 变化较敏感，建议固定使用同一地区、同一出口的节点，避免频繁切换造成账号风控。本规则也包含面向中国大陆的贝宝、安付通等域名，与其它条目一样走本规则的策略。",
+        "关键词 `paypal` 会匹配所有域名中包含 paypal 的请求，范围比域名列表更大，也包括仿冒 PayPal 的钓鱼域名，走代理时这部分请求同样会被带上。"
+      ],
+      "QuantumultX": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 PayPal 走单独线路时，本规则需要放在 Global 规则之前。",
+        "PayPal 对登录地与 IP 变化较敏感，建议固定使用同一地区、同一出口的节点，避免频繁切换造成账号风控。本规则也包含面向中国大陆的贝宝、安付通等域名，与其它条目一样走本规则的策略。",
+        "关键词 `paypal` 会匹配所有域名中包含 paypal 的请求，范围比域名列表更大，也包括仿冒 PayPal 的钓鱼域名，走代理时这部分请求同样会被带上。"
+      ],
+      "Stash": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 PayPal 走单独线路时，本规则需要放在 Global 规则之前。",
+        "PayPal 对登录地与 IP 变化较敏感，建议固定使用同一地区、同一出口的节点，避免频繁切换造成账号风控。本规则也包含面向中国大陆的贝宝、安付通等域名，与其它条目一样走本规则的策略。",
+        "关键词 `paypal` 会匹配所有域名中包含 paypal 的请求，范围比域名列表更大，也包括仿冒 PayPal 的钓鱼域名，走代理时这部分请求同样会被带上。",
+        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,paypal`。来源中没有 IP 段，Stash 版本只有 `PayPal_Domain` 一个规则集。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,paypal,PayPal`。"
+      ]
+    }
+  },
+  "Talkatone": {
+    "description": "Talkatone 的分流规则，覆盖 Talkatone 主站与短链域名、App 依赖的广告与归因统计、IP 定位与 GIF 等第三方服务，以及 Talkatone 服务器所在的 IPv4 段。由 MetaCubeX、iab0x00 的规则合并去重。",
+    "groups": {
+      "核心与官网": "talkatone.com 与短链 tktn.at、tktn.be",
+      "广告与统计": "App 内广告与归因统计：AdAdvisor（agkn.com）、InMobi、Kochava、MobileFuse、Inneractive（inner-active.mobi）",
+      "IP定位": "ip-api.com IP 地理定位服务",
+      "其它依赖": "GIF 服务 tenor.com",
+      "IP段": "Talkatone 服务器所在托管商的 IPv4 段"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.list"
+        ]
+      },
+      {
+        "name": "iab0x00/ProxyRules",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Talkatone.txt"
+        ]
+      }
+    ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md)、[AI](../AI/README.md) 规则放在本规则之前。",
+      "本规则放在 [Global](../Global/README.md) 规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
+        "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
+      ],
+      "Loon": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
+        "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
+      ],
+      "QuantumultX": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
+        "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
+      ],
+      "Stash": [
+        "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
+        "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
+      ]
+    }
+  },
   "AI": {
     "description": "整合各 AI 平台的分流规则：OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple Intelligence、Perplexity、Mistral 等厂商的专用域名与自有 IP 段，以及它们共用的登录验证、支付、客服、监控服务。由原 OpenAI、Claude 两条规则与 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7、ddgksf2013、iab0x00、fmz200 的 AI 规则合并去重。只收录 AI 专用的子域名，不收录 googleapis.com、facebook.com、cloudflare.com 这类整站共用的域名。",
     "groups": {
