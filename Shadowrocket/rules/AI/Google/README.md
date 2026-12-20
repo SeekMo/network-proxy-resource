@@ -41,6 +41,11 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+
 - 策略组 `Google` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 Google 流量被提前直连。
 - 本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。

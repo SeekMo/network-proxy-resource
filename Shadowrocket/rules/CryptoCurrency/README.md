@@ -52,6 +52,11 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [Global](../Global/README.md) 规则之前。
+
 - 策略组 `CryptoCurrency` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 CryptoCurrency 流量被提前直连。
 - 交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。

@@ -47,13 +47,19 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md) 规则放在本规则之前。
+> - 本规则放在 [China](../China/README.md) 规则与 `GEOIP,CN` 之前。
+
 - 策略组 `Apple` 为示例名称，按实际配置替换为你自己的策略组。
 - `Apple.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 Apple 流量被提前直连。
 - 本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。
 - 部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。
 - [China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。
-- 本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。
+- 本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。
 - 来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。
 
 ## 规则链接

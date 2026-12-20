@@ -38,6 +38,11 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后。
+
 - 策略组 `Common` 为示例名称，按实际配置替换为你自己的策略组。
 - 本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。
 - 本规则应与最常用的 AI 厂商规则走同一线路。Arkose、hCaptcha、PerimeterX（`px-cloud.net`）、Sift 等风控服务与 Persona、Yoti 身份验证会采集 IP 等信息给账号打风险分，Stripe 也会比对 IP 所在国与卡片、账单国家。本规则与厂商规则的出口 IP 不在同一国家时（如本规则走亚洲节点、OpenAI 走美国节点），可能出现验证反复失败、登录被拦、实名审核不通过或支付被拒。

@@ -107,6 +107,11 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
+
 - 共 2 个规则集，可按需引用，`behavior` 必须与各文件类型一致，不能写成 `classical`。
 - 同时引用时 `global-domain` 建议放在 `global-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `PROXY` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。

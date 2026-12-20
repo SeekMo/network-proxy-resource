@@ -132,6 +132,9 @@
         ]
       }
     ],
+    "order": [
+      "[AI](../AI/README.md) 规则放在本规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "来源中的 `grok.com` 属于 xAI 的 Grok，已收录在 [AI/xAI](../AI/xAI/README.md) 中，本规则不再重复收录。`grok.x.com` 同时被本规则的 `x.com` 覆盖，希望 Grok 走 AI 线路时，把 AI 规则放在本规则之前。"
@@ -197,6 +200,9 @@
         "thanks": false
       }
     ],
+    "order": [
+      "[AI](../AI/README.md) 规则放在本规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则的 `facebook.com`、`meta.com` 与关键词 `facebook` 同时覆盖了 [AI/Meta](../AI/Meta/README.md) 中的 Meta AI 域名（如 `ai.meta.com`、`meta-ai-realtime.facebook.com`）。希望 Meta AI 走 AI 线路时，把 AI 规则放在本规则之前。",
@@ -256,6 +262,9 @@
           "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list"
         ]
       }
+    ],
+    "order": [
+      "本规则放在 [China](../China/README.md) 规则之前。"
     ],
     "notes": {
       "Shadowrocket": [
@@ -328,30 +337,33 @@
         ]
       }
     ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)、[YouTube](../YouTube/README.md) 规则放在本规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
       ],
       "Loon": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
       ],
       "QuantumultX": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
       ],
       "Stash": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
         "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,google` 等 5 条关键词规则。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,google,Google`。"
       ]
     }
@@ -396,6 +408,9 @@
           "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
         ]
       }
+    ],
+    "order": [
+      "本规则放在 [Google](../Google/README.md) 规则之前。"
     ],
     "notes": {
       "Shadowrocket": [
@@ -466,6 +481,9 @@
         ]
       }
     ],
+    "order": [
+      "本规则放在 [Global](../Global/README.md) 规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。",
@@ -523,25 +541,28 @@
         ]
       }
     ],
+    "order": [
+      "本规则放在 [Global](../Global/README.md) 规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
-        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在本规则之前时会被拦截。",
         "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
       ],
       "Loon": [
         "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
-        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在本规则之前时会被拦截。",
         "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
       ],
       "QuantumultX": [
         "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
-        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在本规则之前时会被拦截。",
         "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。"
       ],
       "Stash": [
         "来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。",
-        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。",
+        "本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在本规则之前时会被拦截。",
         "关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。",
         "来源中没有 IP 段，Stash 版本只有 `Porn_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,porn`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,porn,Porn`。"
       ]
@@ -593,33 +614,37 @@
         "thanks": false
       }
     ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md)、[AI](../AI/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则与 `GEOIP,CN` 之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
         "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
         "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
-        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
         "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
       ],
       "Loon": [
         "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
         "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
         "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
-        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
         "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
       ],
       "QuantumultX": [
         "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
         "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
         "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
-        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
         "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
       ],
       "Stash": [
         "本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。",
         "部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。",
         "[China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。",
-        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
+        "本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。",
         "来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。"
       ]
     }
@@ -664,13 +689,17 @@
         ]
       }
     ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)、[GitHub](../GitHub/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则与 `GEOIP,CN` 之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。",
         "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
         "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
         "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
-        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
         "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
       ],
       "Loon": [
@@ -678,7 +707,7 @@
         "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
         "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
         "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
-        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
         "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
       ],
       "QuantumultX": [
@@ -686,7 +715,7 @@
         "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
         "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
         "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
-        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
         "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。"
       ],
       "Stash": [
@@ -694,7 +723,7 @@
         "GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。",
         "[China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。",
         "本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。",
-        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。",
+        "本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
         "来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。",
         "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,microsoft`、`DOMAIN-KEYWORD,1drv`、`DOMAIN-KEYWORD,onedrive`、`DOMAIN-KEYWORD,skydrive`。来源中没有 IP 段，Stash 版本只有 `Microsoft_Domain` 一个规则集。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,onedrive,Microsoft`。"
       ]
@@ -732,6 +761,10 @@
           "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list"
         ]
       }
+    ],
+    "order": [
+      "[AI](../AI/README.md) 规则放在本规则之前。",
+      "本规则放在 [Microsoft](../Microsoft/README.md) 规则之前。"
     ],
     "notes": {
       "Shadowrocket": [
@@ -849,6 +882,9 @@
         "thanks": false
       }
     ],
+    "order": [
+      "本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，其它所有分流规则之前。X、Meta、Google、Apple、Microsoft、GitHub 等规则都会覆盖部分 AI 域名，放在后面时这部分请求会走其它策略。"
+    ],
     "notes": {
       "Shadowrocket": [
         "Apple 分组含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 AI 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。",
@@ -892,6 +928,9 @@
       "IPv4": "私有网络、回环、链路本地、运营商级 NAT、文档示例、基准测试、组播与保留地址",
       "IPv6": "回环与未指定地址、唯一本地地址、链路本地、组播、文档示例与丢弃前缀"
     },
+    "order": [
+      "本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)，再接其它分流规则。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
@@ -979,6 +1018,9 @@
       "中国大陆 IPv6": "中国大陆 IPv6 地址段，ACL4SSR、Loyalsoldier、blackmatrix7 合并后聚合",
       "直连服务 IPv6": "TeamViewer 等服务需要直连的 IPv6 段"
     },
+    "order": [
+      "本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
@@ -1045,6 +1087,9 @@
       "IPv4": "Telegram、Facebook、Google、LINE 等境外服务的 IPv4 段",
       "IPv6": "Telegram 等境外服务的 IPv6 段"
     },
+    "order": [
+      "本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示。如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。",
@@ -1114,21 +1159,24 @@
       "广告关键词": "`admaster`、`appsflyer`、`omniture` 等广告与统计服务的域名关键词",
       "广告 IP": "App 内广告直接以 IP 发起请求时使用的 IP 段"
     },
+    "order": [
+      "本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [AI](../AI/README.md)）之前。"
+    ],
     "notes": {
       "Shadowrocket": [
-        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "本规则用于拦截广告、追踪与统计请求，应放在 LAN 之后、其它所有分流规则之前，先于直连、代理规则匹配。",
         "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
       ],
       "QuantumultX": [
-        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "本规则用于拦截广告、追踪与统计请求，应放在 LAN 之后、其它所有分流规则之前，先于直连、代理规则匹配。",
         "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
       ],
       "Loon": [
-        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "本规则用于拦截广告、追踪与统计请求，应放在 LAN 之后、其它所有分流规则之前，先于直连、代理规则匹配。",
         "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
       ],
       "Stash": [
-        "本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。",
+        "本规则用于拦截广告、追踪与统计请求，应放在 LAN 之后、其它所有分流规则之前，先于直连、代理规则匹配。",
         "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，「广告关键词」分组只出现在其它三个客户端。",
         "规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。"
       ]
@@ -1162,6 +1210,9 @@
     "groups": {
       "OpenAI（ChatGPT/Sora/Codex）": "ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1186,6 +1237,9 @@
     "groups": {
       "Anthropic（Claude/Claude Code）": "Claude 网页 / App / API、Claude Code、MCP，及 Anthropic 自有 IP 段"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1210,6 +1264,9 @@
     "groups": {
       "Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs）": "Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1233,6 +1290,9 @@
     "groups": {
       "xAI（Grok/Cursor）": "Grok、x.ai、Grokipedia，以及 Cursor"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1256,6 +1316,9 @@
     "groups": {
       "Meta（Meta AI/Muse/Llama）": "Meta AI、Muse、Llama 及其实时语音、图片生成接口"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1279,6 +1342,9 @@
     "groups": {
       "Microsoft（Copilot/GitHub Copilot）": "Microsoft Copilot、Edge 侧边栏 Copilot、GitHub Copilot、Azure AI Foundry"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1302,6 +1368,9 @@
     "groups": {
       "Apple（Apple Intelligence）": "Apple Intelligence、Siri 与 ChatGPT 扩展所需的中继与验证域名"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。",
@@ -1336,6 +1405,9 @@
       "国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）": "字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版",
       "其它AI服务": "Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具"
     },
+    "order": [
+      "本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则不含 AI 规则中的「通用依赖」分组（Stripe 支付、Intercom 客服、Arkose / hCaptcha / Persona 验证、Datadog / Sentry 监控等多家共用的第三方服务），这部分单独拆为 [Common](../Common/README.md)。Common 与本规则走不同线路时，登录验证、支付等请求的出口 IP 不一致，可能触发风控，详见 Common 的注意事项。"
@@ -1360,6 +1432,9 @@
       "通用依赖（登录验证/支付/客服/监控）": "多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计"
     },
     "position_note": false,
+    "order": [
+      "本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后。"
+    ],
     "notes": {
       "Shadowrocket": [
         "本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。",

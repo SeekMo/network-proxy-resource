@@ -136,6 +136,11 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，其它所有分流规则之前。X、Meta、Google、Apple、Microsoft、GitHub 等规则都会覆盖部分 AI 域名，放在后面时这部分请求会走其它策略。
+
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `ai-domain` 建议放在 `ai-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `AI` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。

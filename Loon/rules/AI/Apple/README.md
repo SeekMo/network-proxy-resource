@@ -42,6 +42,11 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+
 - 策略组 `Apple` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 Apple 流量被提前直连。
 - 本规则含 `*mask*.icloud.com`、`*mask*.apple-dns.net`（iCloud 专用代理）与 `*siri*.apple.com` 等通配规则，命中后 iCloud 专用代理与 Siri 流量也会走 Apple 策略组。不使用 Apple Intelligence 的 ChatGPT 扩展时，可不在意这几条。

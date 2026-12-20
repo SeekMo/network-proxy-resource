@@ -44,6 +44,11 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
+
 - 策略组 `PROXY` 为示例名称，按实际配置替换为你自己的策略组。
 - `Global_IP.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - `Global_Domain.list` 为域名规则，`Global_IP.list` 为 IP 规则，可按需引用。同时引用时域名规则放在 IP 规则之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。

@@ -88,6 +88,11 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `OpenAI` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - `domain` 类型规则集不支持关键字与通配，因此 Stash 版本不含其它客户端中的 1 条 `DOMAIN-KEYWORD`（`openai`）与 1 条 `DOMAIN-WILDCARD`（`chatgpt-async-webps-prod-*.webpubsub.azure.com`）。如需要，可在配置的 `rules` 中单独添加，例如 `- DOMAIN-WILDCARD, chatgpt-async-webps-prod-*.webpubsub.azure.com, OpenAI`。

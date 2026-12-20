@@ -44,6 +44,11 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [China](../China/README.md) 规则之前。
+
 - 策略组 `TikTok` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 TikTok 流量被提前直连。
 - 来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。

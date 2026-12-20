@@ -54,6 +54,12 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - [AI](../AI/README.md) 规则放在本规则之前。
+> - 本规则放在 [Microsoft](../Microsoft/README.md) 规则之前。
+
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `GitHub`，引用时请务必通过 `force-policy` 指定实际策略组。
 - 本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。
 - GitHub 属于 Microsoft，本规则从 [Microsoft](../Microsoft/README.md) 规则中拆出，两者不再重复。但 GitHub Actions 的结果存储 `productionresultssa*.blob.core.windows.net` 也会被 Microsoft 规则的 `windows.net` 匹配，同时使用两个规则时，本规则应放在 Microsoft 规则之前。

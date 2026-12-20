@@ -111,13 +111,18 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)、[YouTube](../YouTube/README.md) 规则放在本规则之前。
+
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `google-domain` 建议放在 `google-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `Google` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。
 - 部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。
 - 本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。
-- 本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。
+- 本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。
 - `domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,google` 等 5 条关键词规则。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,google,Google`。
 
 ## 规则链接

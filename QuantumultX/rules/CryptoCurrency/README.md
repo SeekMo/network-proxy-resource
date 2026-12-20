@@ -63,6 +63,11 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [Global](../Global/README.md) 规则之前。
+
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `CryptoCurrency`，引用时请务必通过 `force-policy` 指定实际策略组。
 - 交易所与钱包服务会根据登录与交易时的 IP 做风控，本规则建议固定使用同一个节点，避免频繁切换出口 IP 触发异常登录验证、提现限制或账户冻结。
 - 来源中的 `crunchbase.com`（通用投融资数据库）、`tradingview.com`（股票、外汇等通用行情图表）、`wisekey.com` / `wisekey.com.hk` / `wiseid.com`（数字证书与身份认证服务，证书校验会被其它网站共用）并非加密货币专用服务，本规则不收录。

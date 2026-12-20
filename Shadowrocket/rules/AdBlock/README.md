@@ -41,9 +41,14 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [AI](../AI/README.md)）之前。
+
 - 策略组 `REJECT` 为示例名称，按实际配置替换为你自己的策略组。
 - `AdBlock.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
-- 本规则用于拦截广告、追踪与统计请求，应放在所有分流规则的最前面，先于直连、代理规则匹配。
+- 本规则用于拦截广告、追踪与统计请求，应放在 LAN 之后、其它所有分流规则之前，先于直连、代理规则匹配。
 - 规则合并自 ACL4SSR 与 LM-Firefly，条目较多，个别 App 或网页功能可能被误拦。遇到异常时可暂时停用本规则排查，或在其前面加一条放行规则。
 
 ## 规则链接

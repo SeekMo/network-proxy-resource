@@ -88,6 +88,12 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - [AI](../AI/README.md) 规则放在本规则之前。
+> - 本规则放在 [Microsoft](../Microsoft/README.md) 规则之前。
+
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `GitHub` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 本规则的 `githubusercontent.com`、`githubnext.com` 与关键词 `github` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 GitHub Copilot 域名（如 `copilot-proxy.githubusercontent.com`）。只在 AI/Microsoft 中出现的 `githubcopilot.com` 等 Copilot 域名本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。

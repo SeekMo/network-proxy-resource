@@ -95,13 +95,19 @@ rules:
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)、[GitHub](../GitHub/README.md) 规则放在本规则之前。
+> - 本规则放在 [China](../China/README.md) 规则与 `GEOIP,CN` 之前。
+
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `Microsoft` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 本规则的 `microsoft.com`、`bing.com`、`azure.com` 等后缀与关键词 `microsoft` 同时覆盖了 [AI/Microsoft](../AI/Microsoft/README.md) 中的 Copilot 域名（如 `copilot.microsoft.com`、`sydney.bing.com`）。只在 AI/Microsoft 中出现的 `copilot.com`、`copilot-stg.com` 本规则不再重复收录。希望 Copilot 走 AI 线路时，把 AI 规则放在本规则之前。
 - GitHub 与 npm 由 [GitHub](../GitHub/README.md) 规则提供，本规则不再收录。GitHub Actions 的结果存储位于 `blob.core.windows.net` 下，会被本规则的 `windows.net` 覆盖，使用 GitHub 规则时应放在本规则之前。
 - [China](../China/README.md) 规则中也有 `office.com`、`outlook.com`、`windowsupdate.com`、`xbox.com`、`windows.net` 等 Microsoft 域名。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Microsoft 的请求才会统一走本规则的策略，避免一部分直连、一部分走代理造成真实 IP 暴露与出口 IP 不一致。Windows 更新、Xbox 下载等大流量请求也会走本规则的策略，代理流量有限时请留意。
 - 本规则收录了 `azurewebsites.net`、`cloudapp.net`、`azureedge.net`、`blob.core.windows.net` 所在的 `windows.net` 等 Azure 云服务域名，其它公司托管在 Azure 上的网站也会匹配本规则。
-- 本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在最前面，这部分请求会被拦截。
+- 本规则包含 Microsoft Advertising、Clarity 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。
 - 来源中的 `akadns.net`、`edgesuite.net`、`b.akamaiedge.net`、`g.akamaiedge.net` 是 Akamai 全体客户共用的域名，`tenor.com`、`fabric.io`（属于 Google）、`here.com`（HERE 地图）、`helpshift.com`、`optimizely.com`、`localytics.com`、`uservoice.com` 等不属于 Microsoft，本规则均不收录。
 - `domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,microsoft`、`DOMAIN-KEYWORD,1drv`、`DOMAIN-KEYWORD,onedrive`、`DOMAIN-KEYWORD,skydrive`。来源中没有 IP 段，Stash 版本只有 `Microsoft_Domain` 一个规则集。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,onedrive,Microsoft`。
 

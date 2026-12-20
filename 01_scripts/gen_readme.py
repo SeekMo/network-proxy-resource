@@ -13,6 +13,7 @@ files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
+可选的 order（规则顺序要点，四个客户端共用）以 GitHub 红色警示块 [!CAUTION] 显示在「注意事项」最前面，
 可选的 sources（[{name, usage, urls, link}]）生成「数据来源」一节（表格只列来源与地址，
 usage 仅作维护备注，不写入 README）。
 最后更新时间取规则文件头部的 `# UPDATED:`。
@@ -460,6 +461,8 @@ def build(client, name, meta):
     if diff:
         parts += ["### 文件区别", ""] + [f"- {x}" for x in diff] + [""]
     parts += ["### 使用说明", "", usage + companion_tip(meta), "", "### 注意事项", ""]
+    if meta.get("order"):
+        parts += ["> [!CAUTION]", "> **规则顺序**", ">"] + [f"> - {x}" for x in meta["order"]] + [""]
     parts += [f"- {x}" for x in notes] + [""]
 
     parts += ["## 规则链接", "", MIRROR_TIP, ""]

@@ -46,6 +46,11 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [Google](../Google/README.md) 规则之前。
+
 - 策略组 `YouTube` 为示例名称，按实际配置替换为你自己的策略组。
 - `YouTube.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 YouTube 流量被提前直连。

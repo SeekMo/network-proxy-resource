@@ -43,10 +43,15 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 
 ### 注意事项
 
+> [!CAUTION]
+> **规则顺序**
+>
+> - 本规则放在 [Global](../Global/README.md) 规则之前。
+
 - 策略组 `Porn` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 Porn 流量被提前直连。
 - 来源中的 `10bet.com`、`1xbet.cm`、`1xbet.co.ke`、`df-bet.com` 是博彩网站，不属于成人网站，本规则不收录。
-- 本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在最前面时会被拦截。
+- 本规则绝大部分条目也包含在 [Global](../Global/README.md) 中，希望这部分流量走单独策略时，本规则需要放在 Global 规则之前。少量广告与跟踪域名同时在 [AdBlock](../AdBlock/README.md) 中，AdBlock 放在本规则之前时会被拦截。
 - 关键词 `porn` 会匹配所有域名中包含 porn 的请求，范围比域名列表更大。用于屏蔽时这能多拦截一些新站点，用于代理时也可能带上个别名称恰好含 porn 的其它网站。
 
 ## 规则链接
