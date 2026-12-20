@@ -1,0 +1,132 @@
+# NAME: TencentGlobal
+# UPDATED: 2026-12-20
+# HOST-SUFFIX: 109
+# IP-CIDR: 9
+# TOTAL: 118
+# POLICY: TencentGlobal（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 微信海外版
+HOST-SUFFIX,wechat.com,TencentGlobal
+HOST-SUFFIX,wechatapp.com,TencentGlobal
+HOST-SUFFIX,wechatlegal.com,TencentGlobal
+HOST-SUFFIX,wechatmessenger.com,TencentGlobal
+HOST-SUFFIX,wechat.me,TencentGlobal
+HOST-SUFFIX,wechatlegal.net,TencentGlobal
+HOST-SUFFIX,wechat.org,TencentGlobal
+HOST-SUFFIX,wechatapp.us,TencentGlobal
+HOST-SUFFIX,wechatmessenger.us,TencentGlobal
+# 跨境支付
+HOST-SUFFIX,globaltenpay.com,TencentGlobal
+HOST-SUFFIX,midasbuy.com,TencentGlobal
+HOST-SUFFIX,tenpayglobal.com,TencentGlobal
+HOST-SUFFIX,wechatpay.com,TencentGlobal
+HOST-SUFFIX,wechatpay.com.hk,TencentGlobal
+HOST-SUFFIX,wechatpay.com.my,TencentGlobal
+# 视频音乐与网文
+HOST-SUFFIX,joox.com,TencentGlobal
+HOST-SUFFIX,wetv.qq.com,TencentGlobal
+HOST-SUFFIX,webnovel.com,TencentGlobal
+HOST-SUFFIX,wetvinfo.com,TencentGlobal
+HOST-SUFFIX,wetv.vip,TencentGlobal
+# 游戏
+HOST-SUFFIX,tencentgames.co,TencentGlobal
+HOST-SUFFIX,levelinfinite.com,TencentGlobal
+HOST-SUFFIX,lightspeed-dc.com,TencentGlobal
+HOST-SUFFIX,lightspeed-lic.com,TencentGlobal
+HOST-SUFFIX,lightspeed-og.com,TencentGlobal
+HOST-SUFFIX,nikke-en.com,TencentGlobal
+HOST-SUFFIX,proximabeta.com,TencentGlobal
+HOST-SUFFIX,tencentgames.us,TencentGlobal
+# 腾讯云国际
+HOST-SUFFIX,intltencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-bangkok.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-hongkong.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-jakarta.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-mumbai.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-seoul.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-singapore.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ap-tokyo.myqcloud.com,TencentGlobal
+HOST-SUFFIX,cosca.myqcloud.com,TencentGlobal
+HOST-SUFFIX,cosger.myqcloud.com,TencentGlobal
+HOST-SUFFIX,coshk.myqcloud.com,TencentGlobal
+HOST-SUFFIX,cossgp.myqcloud.com,TencentGlobal
+HOST-SUFFIX,eu-frankfurt.myqcloud.com,TencentGlobal
+HOST-SUFFIX,eu-moscow.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ca.file.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ger.file.myqcloud.com,TencentGlobal
+HOST-SUFFIX,hk.file.myqcloud.com,TencentGlobal
+HOST-SUFFIX,sgp.file.myqcloud.com,TencentGlobal
+HOST-SUFFIX,na-ashburn.myqcloud.com,TencentGlobal
+HOST-SUFFIX,na-siliconvalley.myqcloud.com,TencentGlobal
+HOST-SUFFIX,na-toronto.myqcloud.com,TencentGlobal
+HOST-SUFFIX,sa-saopaulo.myqcloud.com,TencentGlobal
+HOST-SUFFIX,ovscdns.com,TencentGlobal
+HOST-SUFFIX,tdnsdlovs1.com,TencentGlobal
+HOST-SUFFIX,tdnsdlovs2.com,TencentGlobal
+HOST-SUFFIX,tdnsdlovs3.com,TencentGlobal
+HOST-SUFFIX,tdnsdlovs4.com,TencentGlobal
+HOST-SUFFIX,tdnsdlovs5.com,TencentGlobal
+HOST-SUFFIX,tdnsdpovs1.com,TencentGlobal
+HOST-SUFFIX,tdnsdpovs2.com,TencentGlobal
+HOST-SUFFIX,tdnsdpovs3.com,TencentGlobal
+HOST-SUFFIX,tdnsdpovs4.com,TencentGlobal
+HOST-SUFFIX,tdnsdpovs5.com,TencentGlobal
+HOST-SUFFIX,tdnsliveovs1.com,TencentGlobal
+HOST-SUFFIX,tdnsliveovs2.com,TencentGlobal
+HOST-SUFFIX,tdnsliveovs3.com,TencentGlobal
+HOST-SUFFIX,tdnsliveovs4.com,TencentGlobal
+HOST-SUFFIX,tdnsliveovs5.com,TencentGlobal
+HOST-SUFFIX,tdnsspovs1.com,TencentGlobal
+HOST-SUFFIX,tdnsspovs2.com,TencentGlobal
+HOST-SUFFIX,tdnsspovs3.com,TencentGlobal
+HOST-SUFFIX,tdnsspovs4.com,TencentGlobal
+HOST-SUFFIX,tdnsspovs5.com,TencentGlobal
+HOST-SUFFIX,tdnssticovs1.com,TencentGlobal
+HOST-SUFFIX,tdnssticovs2.com,TencentGlobal
+HOST-SUFFIX,tdnssticovs3.com,TencentGlobal
+HOST-SUFFIX,tdnssticovs4.com,TencentGlobal
+HOST-SUFFIX,tdnssticovs5.com,TencentGlobal
+HOST-SUFFIX,tdnsvodovs1.com,TencentGlobal
+HOST-SUFFIX,tdnsvodovs2.com,TencentGlobal
+HOST-SUFFIX,tdnsvodovs3.com,TencentGlobal
+HOST-SUFFIX,tdnsvodovs4.com,TencentGlobal
+HOST-SUFFIX,tdnsvodovs5.com,TencentGlobal
+HOST-SUFFIX,tencentcloud.com,TencentGlobal
+HOST-SUFFIX,ap-bangkok.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-hongkong.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-jakarta.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-mumbai.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-seoul.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-singapore.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ap-tokyo.tencentcos.com,TencentGlobal
+HOST-SUFFIX,eu-frankfurt.tencentcos.com,TencentGlobal
+HOST-SUFFIX,eu-moscow.tencentcos.com,TencentGlobal
+HOST-SUFFIX,na-ashburn.tencentcos.com,TencentGlobal
+HOST-SUFFIX,na-siliconvalley.tencentcos.com,TencentGlobal
+HOST-SUFFIX,na-toronto.tencentcos.com,TencentGlobal
+HOST-SUFFIX,sa-saopaulo.tencentcos.com,TencentGlobal
+HOST-SUFFIX,ovscdns.net,TencentGlobal
+# 海外安全、运营与地区官网
+HOST-SUFFIX,mobilemgr-global.com,TencentGlobal
+HOST-SUFFIX,overseasops.com,TencentGlobal
+HOST-SUFFIX,pcmgr-global.com,TencentGlobal
+HOST-SUFFIX,pgosglobal.com,TencentGlobal
+HOST-SUFFIX,qqjapan.com,TencentGlobal
+HOST-SUFFIX,rumt-sg.com,TencentGlobal
+HOST-SUFFIX,rumt-us.com,TencentGlobal
+HOST-SUFFIX,tav-global.com,TencentGlobal
+HOST-SUFFIX,tencent.com.hk,TencentGlobal
+HOST-SUFFIX,tencent.co.id,TencentGlobal
+HOST-SUFFIX,mobilemgr-global.net,TencentGlobal
+HOST-SUFFIX,pcmgr-global.net,TencentGlobal
+HOST-SUFFIX,tav-global.net,TencentGlobal
+# IP段
+IP-CIDR,101.32.104.4/32,TencentGlobal
+IP-CIDR,101.32.104.41/32,TencentGlobal
+IP-CIDR,101.32.104.56/32,TencentGlobal
+IP-CIDR,101.32.118.25/32,TencentGlobal
+IP-CIDR,101.32.133.16/32,TencentGlobal
+IP-CIDR,101.32.133.53/32,TencentGlobal
+IP-CIDR,101.32.133.209/32,TencentGlobal
+IP-CIDR,129.226.3.47/32,TencentGlobal
+IP-CIDR,129.226.107.244/32,TencentGlobal

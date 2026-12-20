@@ -25,8 +25,8 @@ def parse_args(desc, sources=True):
     return ap.parse_args()
 
 
-def read_source(fname, url, src_dir=None):
-    """逐行返回来源文件中的规则（去掉空行与注释）。"""
+def read_source(fname, url, src_dir=None, keep_comments=False):
+    """逐行返回来源文件中的规则（去掉空行与注释；keep_comments 为真时保留注释行，供按分段读取）。"""
     if src_dir:
         with open(os.path.join(src_dir, fname), encoding="utf-8") as fh:
             text = fh.read()
@@ -35,7 +35,7 @@ def read_source(fname, url, src_dir=None):
             text = resp.read().decode("utf-8")
     for s in text.splitlines():
         s = s.strip()
-        if s and not s.startswith("#"):
+        if s and (keep_comments or not s.startswith("#")):
             yield s
 
 

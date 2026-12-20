@@ -1,6 +1,6 @@
 # TikTok
 
-> TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务。
+> TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务，抖音中国大陆版见 DouYin 规则。
 
 ## 规则信息
 
@@ -62,6 +62,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `TikTok`，引用时请务必通过 `force-policy` 指定实际策略组。
 - 来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。
+- 抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。
 - China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。
 
 ## 规则链接

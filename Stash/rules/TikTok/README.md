@@ -1,6 +1,6 @@
 # TikTok
 
-> TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务。
+> TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务，抖音中国大陆版见 DouYin 规则。
 
 ## 规则信息
 
@@ -97,6 +97,7 @@ rules:
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `TikTok` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。
+- 抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。
 - China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。
 - 来源中没有 IP 段，Stash 版本只有 `TikTok_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,tiktok` 与 `DOMAIN-KEYWORD,musical.ly`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,tiktok,TikTok`。
 

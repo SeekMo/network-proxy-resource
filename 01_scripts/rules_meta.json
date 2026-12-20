@@ -223,7 +223,7 @@
     }
   },
   "TikTok": {
-    "description": "TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务。",
+    "description": "TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务，抖音中国大陆版见 DouYin 规则。",
     "groups": {
       "核心与生态": "tiktok.com、接口域名、TikTok Minis、TikTok Music，以及原 Musical.ly 域名",
       "CDN与静态资源": "TikTok 专用 CDN，以及在 Akamai 上的 CNAME 域名",
@@ -269,18 +269,22 @@
     "notes": {
       "Shadowrocket": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
+        "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
         "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
       ],
       "Loon": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
+        "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
         "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
       ],
       "QuantumultX": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
+        "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
         "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
       ],
       "Stash": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
+        "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
         "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。",
         "来源中没有 IP 段，Stash 版本只有 `TikTok_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,tiktok` 与 `DOMAIN-KEYWORD,musical.ly`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,tiktok,TikTok`。"
       ]
@@ -915,6 +919,345 @@
         "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
         "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
         "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
+      ]
+    }
+  },
+  "DouYin": {
+    "description": "抖音（中国大陆版）的分流规则，覆盖抖音主站与接口、抖音火山版、汽水音乐，以及抖音依赖的今日头条、西瓜视频共用域名，字节跳动国内基础服务、CDN 与调度域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含 TikTok 国际版。",
+    "groups": {
+      "汽水音乐": "抖音旗下音乐 App 汽水音乐",
+      "抖音火山版": "抖音火山版（原火山小视频）的域名",
+      "抖音": "抖音主站、接口、图片与视频、直播、电商与支付域名",
+      "西瓜视频": "抖音共用的西瓜视频内容与静态资源",
+      "今日头条": "抖音共用的今日头条接口、图片与静态资源，以及内涵段子、悟空问答等旧产品域名",
+      "CDN与调度": "字节跳动国内 CDN、缓存节点与 DNS 调度域名",
+      "字节跳动基础服务": "字节跳动国内的接口、图片、更新包、短链与活动域名",
+      "字节跳动其它": "字节跳动的开源项目站点（Semi Design、VisActor）与其它国内域名"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/douyin.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名参考，去掉混入的快手域名",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考，只取字节跳动基础服务、抖音、火山、今日头条、西瓜视频分段，IP-CIDR、PROCESS-NAME、USER-AGENT 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/ByteDance.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouYin/DouYin.list"
+        ]
+      }
+    ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
+      ],
+      "Loon": [
+        "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
+      ],
+      "QuantumultX": [
+        "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
+      ],
+      "Stash": [
+        "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。",
+        "来源中没有 IP 段与关键词，Stash 版本只有 `DouYin_Domain` 一个规则集，条目与其它客户端一致。"
+      ]
+    }
+  },
+  "Tencent": {
+    "description": "腾讯中国大陆服务的分流规则，覆盖微信、QQ、腾讯云、腾讯会议、腾讯视频、腾讯游戏、腾讯音乐（QQ 音乐、酷狗、酷我）、阅文、搜狗、斗鱼与虎牙，以及支付、广告与腾讯 AS132203 在大陆的 IP 段。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，微信海外版、WeTV、腾讯云国际等海外服务拆到 TencentGlobal 规则。",
+    "groups": {
+      "广告与统计": "广点通、腾讯广告与统计域名",
+      "支付": "财付通、微信支付、米大师（Midas）等国内支付服务",
+      "微信": "微信、企业微信、小程序与公众号图文域名（微信海外版见 TencentGlobal）",
+      "腾讯会议": "腾讯会议（VooV Meeting）",
+      "腾讯音乐": "QQ 音乐、酷狗、酷我、全民 K 歌、懒人听书等",
+      "阅文与网文": "阅文集团旗下起点、红袖添香、潇湘书院、QQ 阅读等",
+      "腾讯视频": "腾讯视频（海外版 WeTV 见 TencentGlobal）",
+      "游戏": "腾讯游戏、WeGame、天美、光子、Supercell 中国等",
+      "斗鱼与虎牙": "腾讯控股的直播平台斗鱼、虎牙",
+      "搜狗": "搜狗搜索、输入法与地图",
+      "腾讯云": "腾讯云、COS、DNSPod、EdgeOne、云直播与 CDN 调度域名",
+      "企业服务": "腾讯企业邮、Foxmail、RTX、TAPD、iWiki 等办公与研发服务",
+      "短链与下载": "腾讯短链与下载分发域名",
+      "QQ": "QQ、QQ 空间、QQ 邮箱与图片资源",
+      "核心与官网": "tencent.com 与腾讯品牌、腾讯云产品命名的域名",
+      "腾讯其它": "Discuz!、信息无障碍联盟、各类腾讯产品与品牌保护域名",
+      "IP段": "腾讯 AS132203 在中国大陆的 IPv4 段"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite），去掉混入的 ximalaya.com",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tencent.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Tencent.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名与 IP 段参考，去掉误写的 in.th，USER-AGENT 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/Tencent.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "Tencent.list 取 IP 段（USER-AGENT 不收录），Tencent_Domain.list 为域名集（.x 为后缀）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent_Domain.list"
+        ]
+      }
+    ],
+    "order": [
+      "[LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 规则放在本规则之前。",
+      "[TencentGlobal](../TencentGlobal/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则只收录腾讯的中国大陆服务，可走直连。微信海外版、跨境支付、WeTV、JOOX、WebNovel、海外游戏发行、腾讯云国际与海外区域 COS 等海外服务，以及新加坡、香港的 IP 拆到 [TencentGlobal](../TencentGlobal/README.md)。",
+        "TencentGlobal 中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于本规则的 `qq.com`、`myqcloud.com` 之下，TencentGlobal 需要放在本规则之前，否则这些海外请求会先匹配本规则。",
+        "本规则与 [China](../China/README.md) 有大量重叠（约 1000 条，如 `qq.com`、`weixin.qq.com`、`myqcloud.com`），IP 段也在 China 的 IPv4 段内。希望腾讯服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中还有 `roco.qq.com`、`roblox.qq.com`、`gouhuo.qq.com`、`shortconn.im.qcloud.com` 四条腾讯子域名，它们是国内游戏或无法确认面向海外的服务，未拆到 TencentGlobal。本规则放在 Global 之前时，这几条会按本规则的策略处理。",
+        "[AdBlock](../AdBlock/README.md) 中有 300 多条本规则域名下的广告与统计子域名（如 `ad.qq.com`、`adsmind.tc.qq.com`、`ads.service.kugou.com`），另有 `gdtimg.com`、`tencentads.com` 等广告主域，AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "[LAN](../LAN/README.md) 中的 `localhost.ptlogin2.qq.com` 等本地回环域名需要先由 LAN 规则匹配，LAN 应放在最前面。",
+        "来源中的 `ximalaya.com`（喜马拉雅为独立公司）、`nba.com`（NBA 全球官网，腾讯只运营中国区业务）与 `in.th`（泰国二级域，会匹配所有 `.in.th` 网站）不收录。",
+        "IP 段只收录落在腾讯 AS132203 公告段内的条目（RIPEstat 核对）。来源中的中国电信地址无法核实归属，`103.7.28.0/22` 虽注册给腾讯，但 2017 年后已不再公告，均不收录。"
+      ],
+      "Loon": [
+        "本规则只收录腾讯的中国大陆服务，可走直连。微信海外版、跨境支付、WeTV、JOOX、WebNovel、海外游戏发行、腾讯云国际与海外区域 COS 等海外服务，以及新加坡、香港的 IP 拆到 [TencentGlobal](../TencentGlobal/README.md)。",
+        "TencentGlobal 中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于本规则的 `qq.com`、`myqcloud.com` 之下，TencentGlobal 需要放在本规则之前，否则这些海外请求会先匹配本规则。",
+        "本规则与 [China](../China/README.md) 有大量重叠（约 1000 条，如 `qq.com`、`weixin.qq.com`、`myqcloud.com`），IP 段也在 China 的 IPv4 段内。希望腾讯服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中还有 `roco.qq.com`、`roblox.qq.com`、`gouhuo.qq.com`、`shortconn.im.qcloud.com` 四条腾讯子域名，它们是国内游戏或无法确认面向海外的服务，未拆到 TencentGlobal。本规则放在 Global 之前时，这几条会按本规则的策略处理。",
+        "[AdBlock](../AdBlock/README.md) 中有 300 多条本规则域名下的广告与统计子域名（如 `ad.qq.com`、`adsmind.tc.qq.com`、`ads.service.kugou.com`），另有 `gdtimg.com`、`tencentads.com` 等广告主域，AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "[LAN](../LAN/README.md) 中的 `localhost.ptlogin2.qq.com` 等本地回环域名需要先由 LAN 规则匹配，LAN 应放在最前面。",
+        "来源中的 `ximalaya.com`（喜马拉雅为独立公司）、`nba.com`（NBA 全球官网，腾讯只运营中国区业务）与 `in.th`（泰国二级域，会匹配所有 `.in.th` 网站）不收录。",
+        "IP 段只收录落在腾讯 AS132203 公告段内的条目（RIPEstat 核对）。来源中的中国电信地址无法核实归属，`103.7.28.0/22` 虽注册给腾讯，但 2017 年后已不再公告，均不收录。"
+      ],
+      "QuantumultX": [
+        "本规则只收录腾讯的中国大陆服务，可走直连。微信海外版、跨境支付、WeTV、JOOX、WebNovel、海外游戏发行、腾讯云国际与海外区域 COS 等海外服务，以及新加坡、香港的 IP 拆到 [TencentGlobal](../TencentGlobal/README.md)。",
+        "TencentGlobal 中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于本规则的 `qq.com`、`myqcloud.com` 之下，TencentGlobal 需要放在本规则之前，否则这些海外请求会先匹配本规则。",
+        "本规则与 [China](../China/README.md) 有大量重叠（约 1000 条，如 `qq.com`、`weixin.qq.com`、`myqcloud.com`），IP 段也在 China 的 IPv4 段内。希望腾讯服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中还有 `roco.qq.com`、`roblox.qq.com`、`gouhuo.qq.com`、`shortconn.im.qcloud.com` 四条腾讯子域名，它们是国内游戏或无法确认面向海外的服务，未拆到 TencentGlobal。本规则放在 Global 之前时，这几条会按本规则的策略处理。",
+        "[AdBlock](../AdBlock/README.md) 中有 300 多条本规则域名下的广告与统计子域名（如 `ad.qq.com`、`adsmind.tc.qq.com`、`ads.service.kugou.com`），另有 `gdtimg.com`、`tencentads.com` 等广告主域，AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "[LAN](../LAN/README.md) 中的 `localhost.ptlogin2.qq.com` 等本地回环域名需要先由 LAN 规则匹配，LAN 应放在最前面。",
+        "来源中的 `ximalaya.com`（喜马拉雅为独立公司）、`nba.com`（NBA 全球官网，腾讯只运营中国区业务）与 `in.th`（泰国二级域，会匹配所有 `.in.th` 网站）不收录。",
+        "IP 段只收录落在腾讯 AS132203 公告段内的条目（RIPEstat 核对）。来源中的中国电信地址无法核实归属，`103.7.28.0/22` 虽注册给腾讯，但 2017 年后已不再公告，均不收录。"
+      ],
+      "Stash": [
+        "本规则只收录腾讯的中国大陆服务，可走直连。微信海外版、跨境支付、WeTV、JOOX、WebNovel、海外游戏发行、腾讯云国际与海外区域 COS 等海外服务，以及新加坡、香港的 IP 拆到 [TencentGlobal](../TencentGlobal/README.md)。",
+        "TencentGlobal 中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于本规则的 `qq.com`、`myqcloud.com` 之下，TencentGlobal 需要放在本规则之前，否则这些海外请求会先匹配本规则。",
+        "本规则与 [China](../China/README.md) 有大量重叠（约 1000 条，如 `qq.com`、`weixin.qq.com`、`myqcloud.com`），IP 段也在 China 的 IPv4 段内。希望腾讯服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中还有 `roco.qq.com`、`roblox.qq.com`、`gouhuo.qq.com`、`shortconn.im.qcloud.com` 四条腾讯子域名，它们是国内游戏或无法确认面向海外的服务，未拆到 TencentGlobal。本规则放在 Global 之前时，这几条会按本规则的策略处理。",
+        "[AdBlock](../AdBlock/README.md) 中有 300 多条本规则域名下的广告与统计子域名（如 `ad.qq.com`、`adsmind.tc.qq.com`、`ads.service.kugou.com`），另有 `gdtimg.com`、`tencentads.com` 等广告主域，AdBlock 放在本规则之前时这部分请求会被拦截。",
+        "[LAN](../LAN/README.md) 中的 `localhost.ptlogin2.qq.com` 等本地回环域名需要先由 LAN 规则匹配，LAN 应放在最前面。",
+        "来源中的 `ximalaya.com`（喜马拉雅为独立公司）、`nba.com`（NBA 全球官网，腾讯只运营中国区业务）与 `in.th`（泰国二级域，会匹配所有 `.in.th` 网站）不收录。",
+        "IP 段只收录落在腾讯 AS132203 公告段内的条目（RIPEstat 核对）。来源中的中国电信地址无法核实归属，`103.7.28.0/22` 虽注册给腾讯，但 2017 年后已不再公告，均不收录。",
+        "来源中没有关键词，Stash 版本拆成 `Tencent_Domain` 与 `Tencent_IP` 两个规则集，条目与其它客户端一致。"
+      ]
+    }
+  },
+  "TencentGlobal": {
+    "description": "腾讯海外服务的分流规则，覆盖微信海外版（WeChat）、跨境支付与 Midasbuy、WeTV、JOOX、WebNovel、海外游戏发行与工作室、腾讯云国际与海外区域 COS，以及腾讯位于新加坡、香港的 IP。由 Tencent 规则的来源拆分而来，可与 Tencent 规则配合，海外服务走代理、大陆服务走直连。",
+    "groups": {
+      "微信海外版": "WeChat 官网、海外客户端与法律文档域名",
+      "跨境支付": "WeChat Pay 海外与香港、马来西亚站点，跨境支付与 Midasbuy 游戏充值",
+      "视频音乐与网文": "WeTV、JOOX、WebNovel",
+      "游戏": "Level Infinite、Proxima Beta、Lightspeed、NIKKE 国际服等海外发行与工作室",
+      "腾讯云国际": "腾讯云国际站、海外区域 COS 与海外节点 DNS 调度",
+      "海外安全、运营与地区官网": "腾讯手机管家、电脑管家海外版、海外运营监控与香港、印尼、日本站点",
+      "IP段": "腾讯 AS132203 位于新加坡、香港的 IPv4 地址"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite），去掉混入的 ximalaya.com",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tencent.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Tencent.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名与 IP 段参考，去掉误写的 in.th，USER-AGENT 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/Tencent.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "Tencent.list 取 IP 段（USER-AGENT 不收录），Tencent_Domain.list 为域名集（.x 为后缀）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent.list",
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent_Domain.list"
+        ]
+      }
+    ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md) 规则放在本规则之前。",
+      "本规则放在 [Tencent](../Tencent/README.md)、[China](../China/README.md) 规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则由 [Tencent](../Tencent/README.md) 规则拆分而来，只收录腾讯的海外服务与海外 IP，可单独走代理。其余中国大陆服务留在 Tencent，可走直连。",
+        "本规则中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于 Tencent 规则的 `qq.com`、`myqcloud.com` 之下，本规则需要放在 Tencent 规则之前，否则这些请求会先匹配 Tencent。",
+        "本规则与 [China](../China/README.md) 重叠 43 条域名（如 `myqcloud.com` 下的海外区域），9 个 IP 也都在 China 的 IPv4 段内，本规则需要放在 China 规则与 `GEOIP,CN` 之前。",
+        "本规则与 [Global](../Global/README.md) 重叠 37 条（海外区域 COS、`wetv.qq.com`、`nikke-en.com`、`webnovel.com`）与 6 个 IP，两者都走代理时顺序不影响结果。",
+        "[AdBlock](../AdBlock/README.md) 中有 `htrace.wetvinfo.com`、`cndjs-1251973891.coshk.myqcloud.com` 两条本规则域名下的统计与广告子域名，AdBlock 放在本规则之前时会被拦截。",
+        "海外服务按域名名称与用途判断：微信海外版（WeChat）、跨境支付与 Midasbuy、WeTV、JOOX、WebNovel、Level Infinite 等海外游戏发行、腾讯云国际站与海外节点调度域名、海外地区官网等。国内微信客户端如访问 `wechat.com` 等域名，这部分请求也会走本规则的策略。",
+        "海外区域 COS 子域名参考 Global 规则中的腾讯海外服务补充。IP 为腾讯 AS132203 位于新加坡、香港的地址（RIPEstat 核对）。"
+      ],
+      "Loon": [
+        "本规则由 [Tencent](../Tencent/README.md) 规则拆分而来，只收录腾讯的海外服务与海外 IP，可单独走代理。其余中国大陆服务留在 Tencent，可走直连。",
+        "本规则中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于 Tencent 规则的 `qq.com`、`myqcloud.com` 之下，本规则需要放在 Tencent 规则之前，否则这些请求会先匹配 Tencent。",
+        "本规则与 [China](../China/README.md) 重叠 43 条域名（如 `myqcloud.com` 下的海外区域），9 个 IP 也都在 China 的 IPv4 段内，本规则需要放在 China 规则与 `GEOIP,CN` 之前。",
+        "本规则与 [Global](../Global/README.md) 重叠 37 条（海外区域 COS、`wetv.qq.com`、`nikke-en.com`、`webnovel.com`）与 6 个 IP，两者都走代理时顺序不影响结果。",
+        "[AdBlock](../AdBlock/README.md) 中有 `htrace.wetvinfo.com`、`cndjs-1251973891.coshk.myqcloud.com` 两条本规则域名下的统计与广告子域名，AdBlock 放在本规则之前时会被拦截。",
+        "海外服务按域名名称与用途判断：微信海外版（WeChat）、跨境支付与 Midasbuy、WeTV、JOOX、WebNovel、Level Infinite 等海外游戏发行、腾讯云国际站与海外节点调度域名、海外地区官网等。国内微信客户端如访问 `wechat.com` 等域名，这部分请求也会走本规则的策略。",
+        "海外区域 COS 子域名参考 Global 规则中的腾讯海外服务补充。IP 为腾讯 AS132203 位于新加坡、香港的地址（RIPEstat 核对）。"
+      ],
+      "QuantumultX": [
+        "本规则由 [Tencent](../Tencent/README.md) 规则拆分而来，只收录腾讯的海外服务与海外 IP，可单独走代理。其余中国大陆服务留在 Tencent，可走直连。",
+        "本规则中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于 Tencent 规则的 `qq.com`、`myqcloud.com` 之下，本规则需要放在 Tencent 规则之前，否则这些请求会先匹配 Tencent。",
+        "本规则与 [China](../China/README.md) 重叠 43 条域名（如 `myqcloud.com` 下的海外区域），9 个 IP 也都在 China 的 IPv4 段内，本规则需要放在 China 规则与 `GEOIP,CN` 之前。",
+        "本规则与 [Global](../Global/README.md) 重叠 37 条（海外区域 COS、`wetv.qq.com`、`nikke-en.com`、`webnovel.com`）与 6 个 IP，两者都走代理时顺序不影响结果。",
+        "[AdBlock](../AdBlock/README.md) 中有 `htrace.wetvinfo.com`、`cndjs-1251973891.coshk.myqcloud.com` 两条本规则域名下的统计与广告子域名，AdBlock 放在本规则之前时会被拦截。",
+        "海外服务按域名名称与用途判断：微信海外版（WeChat）、跨境支付与 Midasbuy、WeTV、JOOX、WebNovel、Level Infinite 等海外游戏发行、腾讯云国际站与海外节点调度域名、海外地区官网等。国内微信客户端如访问 `wechat.com` 等域名，这部分请求也会走本规则的策略。",
+        "海外区域 COS 子域名参考 Global 规则中的腾讯海外服务补充。IP 为腾讯 AS132203 位于新加坡、香港的地址（RIPEstat 核对）。"
+      ],
+      "Stash": [
+        "本规则由 [Tencent](../Tencent/README.md) 规则拆分而来，只收录腾讯的海外服务与海外 IP，可单独走代理。其余中国大陆服务留在 Tencent，可走直连。",
+        "本规则中的 `wetv.qq.com`、`ap-hongkong.myqcloud.com` 等子域名位于 Tencent 规则的 `qq.com`、`myqcloud.com` 之下，本规则需要放在 Tencent 规则之前，否则这些请求会先匹配 Tencent。",
+        "本规则与 [China](../China/README.md) 重叠 43 条域名（如 `myqcloud.com` 下的海外区域），9 个 IP 也都在 China 的 IPv4 段内，本规则需要放在 China 规则与 `GEOIP,CN` 之前。",
+        "本规则与 [Global](../Global/README.md) 重叠 37 条（海外区域 COS、`wetv.qq.com`、`nikke-en.com`、`webnovel.com`）与 6 个 IP，两者都走代理时顺序不影响结果。",
+        "[AdBlock](../AdBlock/README.md) 中有 `htrace.wetvinfo.com`、`cndjs-1251973891.coshk.myqcloud.com` 两条本规则域名下的统计与广告子域名，AdBlock 放在本规则之前时会被拦截。",
+        "海外服务按域名名称与用途判断：微信海外版（WeChat）、跨境支付与 Midasbuy、WeTV、JOOX、WebNovel、Level Infinite 等海外游戏发行、腾讯云国际站与海外节点调度域名、海外地区官网等。国内微信客户端如访问 `wechat.com` 等域名，这部分请求也会走本规则的策略。",
+        "海外区域 COS 子域名参考 Global 规则中的腾讯海外服务补充。IP 为腾讯 AS132203 位于新加坡、香港的地址（RIPEstat 核对）。",
+        "Stash 版本拆成 `TencentGlobal_Domain` 与 `TencentGlobal_IP` 两个规则集，条目与其它客户端一致。"
+      ]
+    }
+  },
+  "Baidu": {
+    "description": "百度相关服务的分流规则，覆盖百度搜索与官网、百度智能云（含 CDN、云加速、DNS）、网盘与文库、贴吧、hao123、好看视频与小度、Apollo 与智能驾驶，以及度小满金融等。由 MetaCubeX、LM-Firefly、blackmatrix7 的规则合并去重。",
+    "groups": {
+      "品牌顶级域": "百度的品牌顶级域 .baidu",
+      "金融与支付": "度小满、百付宝、百度钱包与百行等金融服务",
+      "百度智能云": "百度智能云、BOS 存储、云加速、CDN 与 DNS 服务",
+      "网盘与文库": "百度网盘存储（PCS）与文库",
+      "贴吧": "百度贴吧",
+      "hao123": "hao123 网址导航",
+      "好看视频与小度": "好看视频与小度在家、小度 TV",
+      "Apollo 与智能驾驶": "Apollo 自动驾驶平台与百度有驾（yoojia.com）",
+      "核心与官网": "baidu.com 等主站、静态资源、短网址与地区站点",
+      "百度其它": "爱企查、飞桨、OpenRASP、移动应用分发等其它百度业务与品牌域名"
+    },
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "域名参考（geosite）",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/baidu.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "域名参考，去掉作业帮、太和音乐、悠洋游戏",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/BaiDu.list"
+        ]
+      },
+      {
+        "name": "blackmatrix7/ios_rule_script",
+        "usage": "域名参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
+        "urls": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Baidu/Baidu.list"
+        ]
+      }
+    ],
+    "order": [
+      "[AdBlock](../AdBlock/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则之前。",
+      "希望 hao123 海外站走代理时，[Global](../Global/README.md) 规则放在本规则之前。"
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则与 [China](../China/README.md) 有较多重叠（110 条，如 `baidu.com`、`bdstatic.com`、`hao123.com`），China 中还有 `DOMAIN-KEYWORD,baidu`，会匹配所有含 baidu 的域名。希望百度服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中有 14 条 hao123 海外站的子域名（如 `jp.hao123.com`、`br.hao123.com`），本规则以 `hao123.com` 收录，放在 Global 之前时这些请求会先匹配本规则。希望 hao123 海外站走代理时，把 Global 放在本规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有 280 多条本规则域名下的广告与统计子域名（如 `pos.baidu.com`、`hm.baidu.com`），AdBlock 放在本规则之前时这部分请求会被拦截。AdBlock 还收录了整个 `yunjiasu.com`（百度云加速），使用百度云加速的网站可能受影响。",
+        "来源中已从百度分拆独立运营或已出售的公司不收录：作业帮（`zuoyebang.com`、`zybang.com`）、太和音乐（千千音乐、千千静听，原百度音乐）、悠洋游戏（原百度游戏）。度小满由百度分拆，仍与百度共用账号体系，予以保留。",
+        "LM-Firefly 中标为「作业帮」的分段实际主要是度小满的域名，按域名本身归入「金融与支付」。`baidu` 为百度的品牌顶级域，以 `DOMAIN-SUFFIX,baidu` 收录。"
+      ],
+      "Loon": [
+        "本规则与 [China](../China/README.md) 有较多重叠（110 条，如 `baidu.com`、`bdstatic.com`、`hao123.com`），China 中还有 `DOMAIN-KEYWORD,baidu`，会匹配所有含 baidu 的域名。希望百度服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中有 14 条 hao123 海外站的子域名（如 `jp.hao123.com`、`br.hao123.com`），本规则以 `hao123.com` 收录，放在 Global 之前时这些请求会先匹配本规则。希望 hao123 海外站走代理时，把 Global 放在本规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有 280 多条本规则域名下的广告与统计子域名（如 `pos.baidu.com`、`hm.baidu.com`），AdBlock 放在本规则之前时这部分请求会被拦截。AdBlock 还收录了整个 `yunjiasu.com`（百度云加速），使用百度云加速的网站可能受影响。",
+        "来源中已从百度分拆独立运营或已出售的公司不收录：作业帮（`zuoyebang.com`、`zybang.com`）、太和音乐（千千音乐、千千静听，原百度音乐）、悠洋游戏（原百度游戏）。度小满由百度分拆，仍与百度共用账号体系，予以保留。",
+        "LM-Firefly 中标为「作业帮」的分段实际主要是度小满的域名，按域名本身归入「金融与支付」。`baidu` 为百度的品牌顶级域，以 `DOMAIN-SUFFIX,baidu` 收录。"
+      ],
+      "QuantumultX": [
+        "本规则与 [China](../China/README.md) 有较多重叠（110 条，如 `baidu.com`、`bdstatic.com`、`hao123.com`），China 中还有 `DOMAIN-KEYWORD,baidu`，会匹配所有含 baidu 的域名。希望百度服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中有 14 条 hao123 海外站的子域名（如 `jp.hao123.com`、`br.hao123.com`），本规则以 `hao123.com` 收录，放在 Global 之前时这些请求会先匹配本规则。希望 hao123 海外站走代理时，把 Global 放在本规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有 280 多条本规则域名下的广告与统计子域名（如 `pos.baidu.com`、`hm.baidu.com`），AdBlock 放在本规则之前时这部分请求会被拦截。AdBlock 还收录了整个 `yunjiasu.com`（百度云加速），使用百度云加速的网站可能受影响。",
+        "来源中已从百度分拆独立运营或已出售的公司不收录：作业帮（`zuoyebang.com`、`zybang.com`）、太和音乐（千千音乐、千千静听，原百度音乐）、悠洋游戏（原百度游戏）。度小满由百度分拆，仍与百度共用账号体系，予以保留。",
+        "LM-Firefly 中标为「作业帮」的分段实际主要是度小满的域名，按域名本身归入「金融与支付」。`baidu` 为百度的品牌顶级域，以 `DOMAIN-SUFFIX,baidu` 收录。"
+      ],
+      "Stash": [
+        "本规则与 [China](../China/README.md) 有较多重叠（110 条，如 `baidu.com`、`bdstatic.com`、`hao123.com`），China 中还有 `DOMAIN-KEYWORD,baidu`，会匹配所有含 baidu 的域名。希望百度服务走单独策略时，本规则需要放在 China 规则之前。",
+        "[Global](../Global/README.md) 中有 14 条 hao123 海外站的子域名（如 `jp.hao123.com`、`br.hao123.com`），本规则以 `hao123.com` 收录，放在 Global 之前时这些请求会先匹配本规则。希望 hao123 海外站走代理时，把 Global 放在本规则之前。",
+        "[AdBlock](../AdBlock/README.md) 中有 280 多条本规则域名下的广告与统计子域名（如 `pos.baidu.com`、`hm.baidu.com`），AdBlock 放在本规则之前时这部分请求会被拦截。AdBlock 还收录了整个 `yunjiasu.com`（百度云加速），使用百度云加速的网站可能受影响。",
+        "来源中已从百度分拆独立运营或已出售的公司不收录：作业帮（`zuoyebang.com`、`zybang.com`）、太和音乐（千千音乐、千千静听，原百度音乐）、悠洋游戏（原百度游戏）。度小满由百度分拆，仍与百度共用账号体系，予以保留。",
+        "LM-Firefly 中标为「作业帮」的分段实际主要是度小满的域名，按域名本身归入「金融与支付」。`baidu` 为百度的品牌顶级域，以 `DOMAIN-SUFFIX,baidu` 收录。",
+        "来源中没有 IP 段与关键词，Stash 版本只有 `Baidu_Domain` 一个规则集，条目与其它客户端一致。"
       ]
     }
   },

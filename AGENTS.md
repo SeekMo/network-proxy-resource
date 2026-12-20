@@ -145,7 +145,7 @@ python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
 
 ## 规则文件生成
 
-LAN、China、Global、X、Meta、TikTok、Google、YouTube、CryptoCurrency、Porn、Apple、Microsoft、GitHub、PayPal、Talkatone、AdBlock 与 AI 细分规则的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
+LAN、China、Global、X、Meta、TikTok、Google、YouTube、CryptoCurrency、Porn、Apple、Microsoft、GitHub、PayPal、Talkatone、DouYin、Tencent、TencentGlobal、Baidu、AdBlock 与 AI 细分规则的规则文件由脚本生成，不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
 
 | 规则 | 脚本 | 数据 |
 | --- | --- | --- |
@@ -164,6 +164,9 @@ LAN、China、Global、X、Meta、TikTok、Google、YouTube、CryptoCurrency、P
 | GitHub | `build_github_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI/Microsoft 中的 Copilot 域名）；`is_github()` 同时供 Microsoft 规则排除 GitHub 域名，修改时两个规则一起重新生成 |
 | PayPal | `build_paypal_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，中文域名转成 Punycode |
 | Talkatone | `build_talkatone_rules.py` | MetaCubeX、iab0x00 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI 规则中的 Cohere）；IP 段为托管商的 /24 段，不收录整个 ASN |
+| DouYin | `build_douyin_rules.py` | MetaCubeX、ACL4SSR、blackmatrix7 全部合并，LM-Firefly 只收录 `LM_SECTIONS` 中与抖音相关的分段（整份是字节跳动全部产品），按 `GROUPS`（正则）分组；排除名单 `EXCLUDE_SUFFIX`（混入的快手域名），并自动排除已在 TikTok、AI 规则中的域名，TikTok 或 AI 规则变动后重新生成 |
+| Tencent、TencentGlobal | `build_tencent_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，海外服务（`GLOBAL_SUFFIX` / `GLOBAL_PATTERN`、海外子域名 `GLOBAL_EXTRA`、海外 IP `GLOBAL_NETS`）拆到 TencentGlobal，其余按 `GROUPS`（正则）分组留在 Tencent；排除名单 `EXCLUDE_SUFFIX`（不属于腾讯的喜马拉雅、NBA 官网，误写的泰国二级域 in.th）；中文域名转成 Punycode，IP 段只保留 `TENCENT_NETS`（RIPEstat 核对的 AS132203 公告段）内的条目 |
+| Baidu | `build_baidu_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已独立运营或出售的作业帮、太和音乐、悠洋游戏）；中文域名转成 Punycode |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_ai_split_rules.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |
 

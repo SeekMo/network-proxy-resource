@@ -1,0 +1,10 @@
+# NAME: Tencent
+# UPDATED: 2026-12-20
+# BEHAVIOR: ipcidr
+# FORMAT: yaml
+# IP-CIDR: 1
+# TOTAL: 1
+
+payload:
+  # IP段
+  - '103.238.16.0/23'

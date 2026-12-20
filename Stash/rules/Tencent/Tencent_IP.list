@@ -1,0 +1,9 @@
+# NAME: Tencent
+# UPDATED: 2026-12-20
+# BEHAVIOR: ipcidr
+# FORMAT: text
+# IP-CIDR: 1
+# TOTAL: 1
+
+# IP段
+103.238.16.0/23
