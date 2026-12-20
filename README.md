@@ -30,6 +30,7 @@
 | AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | Apple | [1559 条](./Shadowrocket/rules/Apple/README.md) | [1559 条](./QuantumultX/rules/Apple/README.md) | [1559 条](./Loon/rules/Apple/README.md) | [1559 条](./Stash/rules/Apple/README.md) |
 | Baidu | [274 条](./Shadowrocket/rules/Baidu/README.md) | [274 条](./QuantumultX/rules/Baidu/README.md) | [274 条](./Loon/rules/Baidu/README.md) | [274 条](./Stash/rules/Baidu/README.md) |
+| BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | CryptoCurrency | [396 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [396 条](./QuantumultX/rules/CryptoCurrency/README.md) | [396 条](./Loon/rules/CryptoCurrency/README.md) | [392 条](./Stash/rules/CryptoCurrency/README.md) |
 | DouYin | [266 条](./Shadowrocket/rules/DouYin/README.md) | [266 条](./QuantumultX/rules/DouYin/README.md) | [266 条](./Loon/rules/DouYin/README.md) | [266 条](./Stash/rules/DouYin/README.md) |
@@ -47,6 +48,7 @@
 | TencentGlobal | [118 条](./Shadowrocket/rules/TencentGlobal/README.md) | [118 条](./QuantumultX/rules/TencentGlobal/README.md) | [118 条](./Loon/rules/TencentGlobal/README.md) | [118 条](./Stash/rules/TencentGlobal/README.md) |
 | TikTok | [56 条](./Shadowrocket/rules/TikTok/README.md) | [56 条](./QuantumultX/rules/TikTok/README.md) | [56 条](./Loon/rules/TikTok/README.md) | [54 条](./Stash/rules/TikTok/README.md) |
 | X | [35 条](./Shadowrocket/rules/X/README.md) | [35 条](./QuantumultX/rules/X/README.md) | [35 条](./Loon/rules/X/README.md) | [34 条](./Stash/rules/X/README.md) |
+| XiaoHongShu | [13 条](./Shadowrocket/rules/XiaoHongShu/README.md) | [13 条](./QuantumultX/rules/XiaoHongShu/README.md) | [13 条](./Loon/rules/XiaoHongShu/README.md) | [13 条](./Stash/rules/XiaoHongShu/README.md) |
 | YouTube | [182 条](./Shadowrocket/rules/YouTube/README.md) | [182 条](./QuantumultX/rules/YouTube/README.md) | [182 条](./Loon/rules/YouTube/README.md) | [181 条](./Stash/rules/YouTube/README.md) |
 
 ## 模块 / 插件 / 重写 / 覆写

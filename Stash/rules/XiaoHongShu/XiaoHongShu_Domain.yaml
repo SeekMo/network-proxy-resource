@@ -1,0 +1,26 @@
+# NAME: XiaoHongShu
+# UPDATED: 2026-12-20
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN-SUFFIX: 13
+# TOTAL: 13
+
+payload:
+  # 核心与官网
+  - '+.redelight.cn'
+  - '+.xhslink.com'
+  - '+.xiaohongshu.com'
+  # CDN与静态资源
+  - '+.xhscdn.com'
+  - '+.xhsrcdn.com'
+  - '+.xhscdn.net'
+  # RedNote 国际版
+  - '+.rednote.com'
+  - '+.rednotecdn.com'
+  - '+.rnote.com'
+  - '+.rednote.com.my'
+  # 点点
+  - '+.askdiandian.com'
+  - '+.diandianlife.top'
+  # 第三方风控
+  - '+.fengkongcloud.com'

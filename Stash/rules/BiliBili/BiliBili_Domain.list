@@ -1,0 +1,134 @@
+# NAME: BiliBili
+# UPDATED: 2026-12-20
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN: 52
+# DOMAIN-SUFFIX: 65
+# TOTAL: 117
+
+# 海外版
++.biliintl.co
++.biliintl.com
++.p.bstarstatic.com
++.dreamcast.hk
+p-bstarstatic.akamaized.net
+upos-bstar-mirrorakam.akamaized.net
+upos-bstar1-mirrorakam.akamaized.net
++.bilibili.tv
+# 支付
++.bilibilipay.cn
++.bilibilipay.com
+# 游戏
++.bigfun.cn
++.bigfunapp.cn
++.bilibiligame.cn
++.biligame.cn
++.bilibiligame.co
++.biligame.co
++.biligame.com
++.dyhgames.com
++.sharejoytech.com
++.bilibiligame.net
++.biligame.net
+# 漫画
++.bilicomic.com
++.bilicomics.com
+# 猫耳FM
++.maoer.com
++.maoercdn.com
++.missevan.com
+# 接口
++.biliapi.com
++.biliapi.net
+# CDN与视频
++.bilivideo.cn
+112-81-125-43.dhost.00cdn.com
++.acgvideo.com
++.bilicdn1.com
++.bilicdn2.com
++.bilicdn3.com
++.bilicdn4.com
++.bilicdn5.com
++.biliimg.com
++.bilivideo.com
++.hdslb.com
+113-219-145-1.ksyungslb.com
+114-236-92-129.ksyungslb.com
+180-101-74-1.ksyungslb.com
+218-91-225-1.ksyungslb.com
+219-155-150-1.ksyungslb.com
+222-188-6-1.ksyungslb.com
+36-104-134-1.ksyungslb.com
+36-25-252-1.ksyungslb.com
++.hdslb.com.w.kunlunhuf.com
++.hdslb.com.w.kunlunpi.com
+0gr4uqmtt8y41hcjsgrzdrc31.ourdvsss.com
+0gr4uqmtt8y41hcjsgrzdrc3s.ourdvsss.com
+0gr4uqmtt8y41hcjsgrzdrc3z.ourdvsss.com
+0gr4uqmtt8y41hcjsgrzdrctt.ourdvsss.com
+0gr4uqmtt8y41hcjsgrzdrctu.ourdvsss.com
+0gr4uqmtt8y41hcjz8yzdnc31.ourdvsss.com
+0gr4uqmtt8y41hcjz8yzdnc3t.ourdvsss.com
+0gr4uqmtt8y41hcjzgazdrpba.ourdvsss.com
+0gr4uqmtt8y41hcjzgazdrpbz.ourdvsss.com
+0gr4uqmtt8y41hcjzgazdrpjt.ourdvsss.com
+0gr5dgmttgha1hcj38yzdncb3.ourdvsss.com
+1geadrmttge3nhcjwgazdope.ourdvsss.com
+1geadrmttge3nhcjwgwzdqqe.ourdvsss.com
+1gr3uomttgr31hcjo8yzdnco.ourdvsss.com
+1gr3uomttgr31hcjo8yzdnpy.ourdvsss.com
+1gr3uomttgr31hcjtgezdkcy.ourdvsss.com
+1gr4uqmtt8y41hcjigazdqca.ourdvsss.com
+1gr4uqmtt8y41hcjigazdqce.ourdvsss.com
+1gr4uqmtt8y41hcjigazdqco.ourdvsss.com
+1gr4uqmtt8y41hcjigazdqpo.ourdvsss.com
+1gr4uqmtt8y41hcjzgwzdkqe.ourdvsss.com
+1gr5dgmttgha1hcj38yzdcca.ourdvsss.com
+1gr5dgmttgha1hcj38yzdcco.ourdvsss.com
+1gr5dgmttgha1hcj38yzdkca.ourdvsss.com
+1gr5dgmttgha1hcj38yzdkco.ourdvsss.com
+1gr5dgmttgha1hcj38yzdkpe.ourdvsss.com
+1gr5dgmttgha1hcj38yzdkpy.ourdvsss.com
+1gr5dgmttgha1hcj38yzdkqy.ourdvsss.com
+1gr5dgmttgha1hcj3gczdcpa.ourdvsss.com
+1gr5dgmttgha1hcj3gczdcpe.ourdvsss.com
+1gr5dgmttgha1hcj3gczdcpo.ourdvsss.com
+1gr5dgmttgha1hcj3gczdcqy.ourdvsss.com
+1gr5dgmttgha1hcttgrzdnpo.ourdvsss.com
+1graukmttga4nhcjtgozdgce.ourdvsss.com
+3ge3drmttga5nhcbqge3ur.ourdvsss.com
+3geauymtsgrzdnqbofa5do.ourdvsss.com
+3geauymtsgrzdnqbofa5dy.ourdvsss.com
+3geauymtsgrzdrcbzfahue.ourdvsss.com
+3geauymtsgrzdrcbzfahuk.ourdvsss.com
+4go41hcjtgazdoctqge4o.ourdvsss.com
++.upos-hz-mirrorakam.akamaized.net
++.bilivideo.net
++.hdslb.net
++.uposdash-302-bilivideo.yfcdn.net
++.hdslb.org
+# 核心与官网
++.bilibili.cc
++.bili22.cn
++.bili2233.cn
++.bili23.cn
++.bili33.cn
++.bilibili.cn
++.huasheng.cn
++.updream.cn
++.bilibili.co
++.bilibili.com
++.biligo.com
++.im9.com
++.yo9.com
++.bilibili.net
++.acg.tv
++.b23.tv
+# 其它
++.animetamashi.cn
++.anitama.cn
++.animetamashi.com
++.corari.com
++.baka.im
++.anitama.net
++.mcbbs.net

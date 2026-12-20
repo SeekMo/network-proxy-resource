@@ -27,6 +27,8 @@
 | [build_douyin_rules.py](./build_douyin_rules.py) | 规则文件生成 | 生成 DouYin 规则 |
 | [build_tencent_rules.py](./build_tencent_rules.py) | 规则文件生成 | 生成 Tencent 与 TencentGlobal 规则 |
 | [build_baidu_rules.py](./build_baidu_rules.py) | 规则文件生成 | 生成 Baidu 规则 |
+| [build_xiaohongshu_rules.py](./build_xiaohongshu_rules.py) | 规则文件生成 | 生成 XiaoHongShu 规则 |
+| [build_bilibili_rules.py](./build_bilibili_rules.py) | 规则文件生成 | 生成 BiliBili 规则 |
 | [build_adblock_rules_exclude.py](./build_adblock_rules_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
 | [build_ai_split_rules.py](./build_ai_split_rules.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
 | [gen_readme.py](./gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
@@ -60,6 +62,8 @@
 | DouYin | `build_douyin_rules.py` | MetaCubeX、ACL4SSR、blackmatrix7 合并去重，LM-Firefly 只取 `LM_SECTIONS` 中与抖音相关的分段，按 `GROUPS`（正则）分组，未命中的归入「字节跳动其它」，已在 TikTok、AI 规则中的域名自动排除 | `EXCLUDE_SUFFIX` |
 | Tencent、TencentGlobal | `build_tencent_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 合并去重，`GLOBAL_SUFFIX`、`GLOBAL_PATTERN` 命中的海外服务、`GLOBAL_EXTRA` 中的海外子域名与 `GLOBAL_NETS` 内的海外 IP 拆到 TencentGlobal，其余按 `GROUPS`（正则）分组留在 Tencent，中文域名转成 Punycode，IP 段只保留 `TENCENT_NETS` 内的条目 | `EXCLUDE_SUFFIX` |
 | Baidu | `build_baidu_rules.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「百度其它」，中文域名转成 Punycode | `EXCLUDE_SUFFIX` |
+| XiaoHongShu | `build_xiaohongshu_rules.py` | MetaCubeX、blackmatrix7 合并去重，按 `GROUPS`（域名集合）分组，未列出的归入「其它」 | `EXCLUDE_SUFFIX` |
+| BiliBili | `build_bilibili_rules.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的大陆版、港澳台番剧与海外版规则合并去重，按 `GROUPS`（正则）分组，海外版域名归入「海外版」，`INTL_NETS` 内的 IP 归入「海外IP段」 | `EXCLUDE_SUFFIX` / `EXCLUDE_NETS` |
 | AdBlock | `build_adblock_rules_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_ai_split_rules.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 
