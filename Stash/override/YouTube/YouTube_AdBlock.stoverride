@@ -14,12 +14,6 @@ rules:
   - AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,udp)),REJECT
 
 http:
-  mitm:
-    - "*.googlevideo.com"
-    - youtubei.googleapis.com
-    - www.youtube.com
-    - s.youtube.com
-
   url-rewrite:
     # 播放初始化：拒绝 Onesie 预加载请求，让 App 改走可过滤广告的 v1/player 接口
     - ^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack - reject-200
@@ -38,6 +32,12 @@ http:
       binary-mode: true
       max-size: 10485760
       timeout: 10
+
+  mitm:
+    - "*.googlevideo.com"
+    - youtubei.googleapis.com
+    - www.youtube.com
+    - s.youtube.com
 
 script-providers:
   youtube-adblock:

@@ -214,6 +214,7 @@ def group_notes():
 def rule_lines(groups, prefix=""):
     notes, out = group_notes(), []
     for g, es in groups:
+        out += [""] if out else []  # 分组之间空一行
         out.append(f"{prefix}# {g}：{notes[g]}" if notes.get(g) else f"{prefix}# {g}")
         out += [f"{prefix}{SR[t]},{v},REJECT" + (",no-resolve" if t in "46A" else "") for t, v in es]
     return out
@@ -228,6 +229,7 @@ def rewrite_lines(fmt, prefix=""):
 
 
 def write_modules(groups, updated):
+    """模块文件依次为：文件头声明、使用说明注释、规则 -> 重写 -> MITM。"""
     def ini_header(client):  # Shadowrocket / QuantumultX
         return [f"#!name={MODULE_TITLE}", f"#!desc={MODULE_DESC}", f"#!date={updated}", f"#!icon={ICON}",
                 f"#!homepage={HOMEPAGE}", f"#!reference={REFERENCES[client]}"]
@@ -248,8 +250,9 @@ def write_modules(groups, updated):
 
     lines = ini_header("QuantumultX")
     lines += ["", "# QuantumultX 的重写资源不能包含分流规则：拦截 HTTPDNS 域名与 IP 需另在 [filter_remote] 中引用 BlockHttpDNS 规则",
-              "", f"hostname = {', '.join(MITM)}", ""]
+              "", "#[rewrite_local]"]
     lines += rewrite_lines(lambda u: f"{u} url reject-200")
+    lines += ["", "#[MITM]", f"hostname = {', '.join(MITM)}"]
     write("QuantumultX/rewrite/BlockHttpDNS/BlockHttpDNS.snippet", lines)
 
     lines = [f"name: {MODULE_TITLE}", f"desc: {MODULE_DESC}", f"icon: {ICON}", f"category: {CATEGORY}",
@@ -257,8 +260,8 @@ def write_modules(groups, updated):
              "# rules 是数组，覆写时默认插入到原配置规则的前面，优先于主配置匹配", "", "rules:"]
     lines += rule_lines(groups, "  - ")
     lines = [x.replace("  - # ", "  # ") for x in lines]
-    lines += ["", "http:", "  mitm:"] + [f'    - "{h}"' if ":" in h else f"    - {h}" for h in MITM]
-    lines += ["", "  url-rewrite:"] + rewrite_lines(lambda u: f"{u} - reject-200", "    - ")
+    lines += ["", "http:", "  url-rewrite:"] + rewrite_lines(lambda u: f"{u} - reject-200", "    - ")
+    lines += ["", "  mitm:"] + [f'    - "{h}"' if ":" in h else f"    - {h}" for h in MITM]
     lines = [x.replace("    - # ", "    # ") for x in lines]
     write("Stash/override/BlockHttpDNS/BlockHttpDNS.stoverride", lines)
 

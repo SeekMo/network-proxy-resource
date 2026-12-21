@@ -7,8 +7,7 @@
 
 # QuantumultX 重写资源不能包含分流规则，需在配置文件 [general] 中加入 udp_drop_list = 443 屏蔽 QUIC
 
-hostname = *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com
-
+#[rewrite_local]
 # 播放初始化：拒绝 Onesie 预加载请求，让 App 改走可过滤广告的 v1/player 接口
 ^https:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack url reject-200
 
@@ -19,3 +18,6 @@ hostname = *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtub
 
 # 响应去广告：删除贴片广告位、信息流与搜索广告、Shorts 广告、Premium 推广入口
 ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/YouTube/YouTube_AdBlock.js
+
+#[MITM]
+hostname = *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com

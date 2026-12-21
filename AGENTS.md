@@ -51,6 +51,11 @@ BlockHttpDNS 模块由 `build_rules_blockhttpdns.py` 与 BlockHttpDNS 规则一�
 - 拦截优先用域名规则（无需 MITM）；只有必须按路径区分时才用 URL 重写，且不要 MITM 被其它 App 共用的域名。
 - 不要拦截 App 主域（如 `meitu.com`），以免账号、配置等正常功能失效。
 - 条目上方用 `# 分组名：说明` 注释分组，README 的分类统计依赖这些注释。
+- 文件按三部分依次编写，各部分之间空一行：
+  1. 文件头声明：`name`、`desc`、`icon` 等（写法见上表）。
+  2. 使用说明与注意事项的注释，如 QuantumultX 不能包含分流规则的说明、「不要加入 meitu.com 主域」、与同名规则同时引用是否冲突等。
+  3. 功能部分，按「规则 → 重写（含脚本）→ MITM」的顺序：Shadowrocket 为 `[Rule]` `[URL Rewrite]` `[Script]` `[MITM]`；Loon 为 `[Rule]` `[Rewrite]` `[Script]` `[Mitm]`；QuantumultX 先写重写与脚本，`hostname =` 放在文件末尾，并参照社区写法在两部分上方分别加 `#[rewrite_local]`、`#[MITM]` 注释标记；Stash 为 `rules:`，再 `http:` 下依次写 `url-rewrite`、`script`、`mitm`，`script-providers` 放在最后。
+- 规则、重写的每个分组之间空一行，分组注释写在该组第一行之上。
 
 ## 分流规则格式
 

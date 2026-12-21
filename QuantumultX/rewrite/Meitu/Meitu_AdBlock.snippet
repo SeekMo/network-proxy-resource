@@ -8,6 +8,7 @@
 # QuantumultX 的重写资源不能包含分流规则，这里用 url reject 实现，需要开启 MITM 并信任证书
 # 注意：不要加入 meitu.com 主域，美图的账号、配置、编辑等正常功能都在该主域下
 
+#[rewrite_local]
 # 美图自建广告平台 AdUI：广告下发、曝光与点击上报
 ^https?:\/\/([\w-]+\.)*meiba\.com\/ url reject
 ^https?:\/\/([\w-]+\.)*meitubase\.com\/ url reject
@@ -24,4 +25,5 @@
 ^https?:\/\/([\w-]+\.)*meitustat\.com\/ url reject
 ^https?:\/\/([\w-]+\.)*stat\.meitudata\.com\/ url reject
 
+#[MITM]
 hostname = meiba.com, *.meiba.com, meitubase.com, *.meitubase.com, tatstm.com, *.tatstm.com, bdurl.net, *.bdurl.net, uczzd.cn, *.uczzd.cn, content-understand-strategy.sm.cn, meitustat.com, *.meitustat.com, stat.meitudata.com, *.stat.meitudata.com

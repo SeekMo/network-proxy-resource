@@ -7,8 +7,7 @@
 
 # QuantumultX 的重写资源不能包含分流规则：拦截 HTTPDNS 域名与 IP 需另在 [filter_remote] 中引用 BlockHttpDNS 规则
 
-hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
-
+#[rewrite_local]
 # 支付宝调度接口：AMDC 下发的域名调度信息，需要 MITM
 ^https?:\/\/amdc\.alipay\.com\/s?query url reject-200
 ^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query url reject-200
@@ -65,3 +64,6 @@ hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 11
 ^http:\/\/101\.42\.130\.147:8053\/httpdns\/ url reject-200
 ^http:\/\/106\.55\.220\.18:8053\/httpdns\/ url reject-200
 ^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url reject-200
+
+#[MITM]
+hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
