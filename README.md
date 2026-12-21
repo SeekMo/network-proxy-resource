@@ -32,7 +32,7 @@
 | AI/Apple | [10 条](./Shadowrocket/rules/AI/Apple/README.md) | [10 条](./QuantumultX/rules/AI/Apple/README.md) | [10 条](./Loon/rules/AI/Apple/README.md) | [7 条](./Stash/rules/AI/Apple/README.md) |
 | AI/Others | [110 条](./Shadowrocket/rules/AI/Others/README.md) | [110 条](./QuantumultX/rules/AI/Others/README.md) | [110 条](./Loon/rules/AI/Others/README.md) | [110 条](./Stash/rules/AI/Others/README.md) |
 | AI/Common | [32 条](./Shadowrocket/rules/AI/Common/README.md) | [32 条](./QuantumultX/rules/AI/Common/README.md) | [32 条](./Loon/rules/AI/Common/README.md) | [32 条](./Stash/rules/AI/Common/README.md) |
-| Apple | [1559 条](./Shadowrocket/rules/Apple/README.md) | [1559 条](./QuantumultX/rules/Apple/README.md) | [1559 条](./Loon/rules/Apple/README.md) | [1559 条](./Stash/rules/Apple/README.md) |
+| Apple | [1565 条](./Shadowrocket/rules/Apple/README.md) | [1565 条](./QuantumultX/rules/Apple/README.md) | [1565 条](./Loon/rules/Apple/README.md) | [1565 条](./Stash/rules/Apple/README.md) |
 | Baidu | [274 条](./Shadowrocket/rules/Baidu/README.md) | [274 条](./QuantumultX/rules/Baidu/README.md) | [274 条](./Loon/rules/Baidu/README.md) | [274 条](./Stash/rules/Baidu/README.md) |
 | BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
 | CryptoCurrency | [396 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [396 条](./QuantumultX/rules/CryptoCurrency/README.md) | [396 条](./Loon/rules/CryptoCurrency/README.md) | [392 条](./Stash/rules/CryptoCurrency/README.md) |

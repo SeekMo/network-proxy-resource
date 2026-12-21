@@ -7,16 +7,18 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Apple |
-| 最后更新时间 | `2026-12-19` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Apple.list](./Apple.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
+| DOMAIN | 2 |
 | DOMAIN-SUFFIX | 1553 |
 | IP-CIDR | 6 |
-| TOTAL | 1559 |
+| IP-CIDR6 | 4 |
+| TOTAL | 1565 |
 
 ### 分类统计
 
@@ -27,12 +29,12 @@
 | 中国大陆域名 | 60 | Apple 面向中国大陆注册的 .cn 与 .com.cn 域名（含中文域名），与其它条目一样走本规则的策略 |
 | iCloud | 43 | iCloud、CloudKit 及其各国后缀与拼写变体 |
 | App Store与媒体 | 72 | App Store、iTunes、mzstatic 静态资源、Apple Music、Apple TV、Apple Books、Podcasts、Apple News 等 |
-| 系统与网络服务 | 4 | cdn-apple.com、Apple 地图 MapKit、Live Photos 等系统服务域名 |
+| 系统与网络服务 | 6 | cdn-apple.com、Apple 地图 MapKit、Live Photos 等系统服务域名 |
 | 开发者 | 29 | Swift、WebKit、ResearchKit、CareKit、Darwin、WebObjects 等开发者与开源项目 |
 | 硬件与产品 | 182 | iPhone、iPad、iPod、iMac、MacBook、Apple Watch、HomePod、Face ID 等产品域名 |
 | Beats | 555 | Beats 耳机及 Apple 收回的仿冒 Beats 网站域名 |
 | 品牌保护与其它 | 582 | Apple 防御性注册的品牌域名、拼写错误域名、收购业务（Shazam、Texture、FoundationDB 等）与经 UDRP 收回的仿冒网站 |
-| IP段 | 6 | Apple 自有 ASN（AS714）公告的 IPv4 段 |
+| IP段 | 10 | Apple 自有 ASN（AS714）公告的 IPv4 段 |
 
 ## Loon
 
@@ -58,9 +60,10 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 - 建议放在 `GEOIP,CN` 等国内直连规则之前，避免 Apple 流量被提前直连。
 - 本规则的 `apple.com`、`icloud.com` 等后缀同时覆盖了 [AI/Apple](../AI/Apple/README.md) 中的 Apple Intelligence 与 Siri 域名（如 `smoot.apple.com`、`guzzoni.apple.com`）。希望 Apple AI 走 AI 线路时，把 AI 规则放在本规则之前。
 - 部分规则仓库另有 Apple CN 规则（如 MetaCubeX 的 apple-cn），把 App Store、软件更新、iCloud 等「在中国大陆可直连」的 Apple 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Apple 请求直连、一部分走代理，会让 Apple 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加 Apple ID 风控风险。
-- [China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8`）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。
+- [China](../China/README.md) 规则中也有 `aaplimg.com`、`mzstatic.com`、`me.com`、`beatsbydre.com` 以及 Apple 在中国大陆的 IP 段（属于本规则的 `17.0.0.0/8` 与 `2403:300::/32` 等 IPv6 段）。本规则需要放在 China 规则与 `GEOIP,CN` 之前，Apple 的请求才会统一走本规则的策略。
 - 本规则包含 Apple 广告与统计所在的 `apple.com` 等后缀，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，`iadsdk.apple.com`、`metrics.icloud.com` 等广告与统计请求会被拦截。
 - 来源中的 `crashlytics.com` 已归 Google（Firebase），由 [Google](../Google/README.md) 规则提供，本规则不收录。IP 段只保留 Apple 自有 ASN（AS714）公告的地址，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。
+- QuixoticHeart 中的 `digicert.cn`（证书厂商 DigiCert 的中国站）与 `cp4.cloudflare.com`（Cloudflare 的通用子域名）不属于 Apple，不收录。
 
 ## 规则链接
 
@@ -126,6 +129,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 |
 | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list> |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/apple.list> |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Apple.list> |
 | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/apple.txt> |
 | RIPEstat | <https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714> |

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、LM-Firefly、Loyalsoldier 的 Apple 规则，生成四个客户端的 Apple 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 的 Apple 规则，生成四个客户端的 Apple 规则。
 
-三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌保护与其它」分组，EXCLUDE_SUFFIX 中的域名不收录（写明原因）。
+四个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌保护与其它」分组，EXCLUDE_SUFFIX 中的域名不收录（写明原因）。
 中文域名统一转成 Punycode（来源中同时写了中文与 Punycode 两种形式，转换后去重）；PROCESS-NAME 不收录。
-IP 段只保留落在 Apple 自有 ASN（AS714）公告段内的条目，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。
+IP 段只保留落在 Apple 自有 ASN（AS714）公告段（APPLE_NETS / APPLE_NETS6）内的条目，来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段不收录。
 
 输出：
   Shadowrocket / Loon / QuantumultX：<客户端>/rules/Apple/Apple.list
@@ -25,6 +25,7 @@ NAME = "Apple"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 Apple 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_apple.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
+    "QuixoticHeart_apple.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/apple.list",
     "LM-Firefly_Apple.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Apple.list",
     "Loyalsoldier_apple.txt": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/apple.txt",
 }
@@ -32,11 +33,17 @@ SOURCES = {
 # 不收录的域名（含其子域名）
 EXCLUDE_SUFFIX = {
     "crashlytics.com",  # Crashlytics 已归 Google（Firebase），已收录在 Google 规则
+    "digicert.cn",  # 证书厂商 DigiCert 的中国站，不属于 Apple（QuixoticHeart 收录）
+    "cp4.cloudflare.com",  # Cloudflare 的通用子域名，不是 Apple 专用（QuixoticHeart 收录）
 }
 
 # Apple 自有 ASN（AS714）公告的 IPv4 段（RIPEstat announced-prefixes 合并后的结果）
 APPLE_NETS = [ip.ip_network(n) for n in (
     "17.0.0.0/8", "57.102.0.0/15", "65.199.22.0/23", "139.178.128.0/18", "144.178.0.0/18",
+)]
+# AS714 公告的 IPv6 段（RIPEstat 核对，各段下公告的是 /48 等更细的前缀）
+APPLE_NETS6 = [ip.ip_network(n) for n in (
+    "2403:300::/32", "2620:149::/32", "2a01:b740::/32", "2a01:b747::/32",
 )]
 
 # 分组 → 正则，按顺序匹配，先命中先归类；未命中的归入「品牌保护与其它」
@@ -91,7 +98,7 @@ def build_groups(src_dir):
                 n = ip.ip_network(v, strict=False)
                 if n.version == 4 and any(n.subnet_of(a) for a in APPLE_NETS):
                     v4.append(n)
-                elif n.version == 6:
+                elif n.version == 6 and any(n.subnet_of(a) for a in APPLE_NETS6):
                     v6.append(n)
             # PROCESS-NAME 不收录
 

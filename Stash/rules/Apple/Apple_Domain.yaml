@@ -1,9 +1,10 @@
 # NAME: Apple
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: yaml
+# DOMAIN: 2
 # DOMAIN-SUFFIX: 1553
-# TOTAL: 1553
+# TOTAL: 1555
 
 payload:
   # 核心与官网
@@ -216,6 +217,8 @@ payload:
   - '+.apple-livephotoskit.com'
   - '+.apple-mapkit.com'
   - '+.cdn-apple.com'
+  - 'apple-relay.cloudflare.com'
+  - 'apple-relay.fastly-edge.com'
   - '+.livephotos.tv'
   # 开发者
   - '+.macos.com.au'

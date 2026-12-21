@@ -160,7 +160,7 @@ LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu�
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7，排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7 |
 | AI 细分规则 | `build_rules_ai_split.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |
-| Apple | `build_rules_apple.py` | MetaCubeX、LM-Firefly、Loyalsoldier 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已归 Google 的 Crashlytics）；中文域名转成 Punycode，IP 段只保留 `APPLE_NETS`（RIPEstat 核对的 AS714 公告段）内的条目 |
+| Apple | `build_rules_apple.py` | MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已归 Google 的 Crashlytics、不属于 Apple 的 DigiCert 与 Cloudflare 域名）；中文域名转成 Punycode，IP 段只保留 `APPLE_NETS` / `APPLE_NETS6`（RIPEstat 核对的 AS714 公告段）内的条目 |
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已独立运营或出售的作业帮、太和音乐、悠洋游戏）；中文域名转成 Punycode |
 | BiliBili | `build_rules_bilibili.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的大陆版、港澳台番剧与海外版规则全部合并，按 `GROUPS`（正则）分组，海外版域名（`INTL_SUFFIX` / `INTL_DOMAINS`）与海外 IP（`INTL_NETS`）单独分组；排除名单 `EXCLUDE_SUFFIX`（腾讯云共用 CDN、第三方站点）、`EXCLUDE_NETS`（公共 DNS 与阿里云 HTTPDNS） |
 | CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（非加密货币专用的通用服务） |

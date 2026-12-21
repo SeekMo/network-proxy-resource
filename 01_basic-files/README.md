@@ -59,7 +59,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AI 细分规则 | `build_rules_ai_split.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
-| Apple | `build_rules_apple.py` | MetaCubeX、LM-Firefly、Loyalsoldier 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与其它」，中文域名转成 Punycode，IP 段只保留 `APPLE_NETS`（RIPEstat 核对的 AS714 公告段）内的条目 | `EXCLUDE_SUFFIX` |
+| Apple | `build_rules_apple.py` | MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与其它」，中文域名转成 Punycode，IP 段只保留 `APPLE_NETS` / `APPLE_NETS6`（RIPEstat 核对的 AS714 公告段）内的条目 | `EXCLUDE_SUFFIX` |
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「百度其它」，中文域名转成 Punycode | `EXCLUDE_SUFFIX` |
 | BiliBili | `build_rules_bilibili.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的大陆版、港澳台番剧与海外版规则合并去重，按 `GROUPS`（正则）分组，海外版域名归入「海外版」，`INTL_NETS` 内的 IP 归入「海外IP段」 | `EXCLUDE_SUFFIX` / `EXCLUDE_NETS` |
 | CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 合并去重，按 `GROUPS`（正则）分组，未归类的新域名进入「其它」 | `EXCLUDE_SUFFIX` |

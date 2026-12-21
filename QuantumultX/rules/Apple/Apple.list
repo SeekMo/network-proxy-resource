@@ -1,8 +1,10 @@
 # NAME: Apple
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
+# HOST: 2
 # HOST-SUFFIX: 1553
 # IP-CIDR: 6
-# TOTAL: 1559
+# IP6-CIDR: 4
+# TOTAL: 1565
 # POLICY: Apple（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 核心与官网
@@ -215,6 +217,8 @@ HOST-SUFFIX,appletv.wang,Apple
 HOST-SUFFIX,apple-livephotoskit.com,Apple
 HOST-SUFFIX,apple-mapkit.com,Apple
 HOST-SUFFIX,cdn-apple.com,Apple
+HOST,apple-relay.cloudflare.com,Apple
+HOST,apple-relay.fastly-edge.com,Apple
 HOST-SUFFIX,livephotos.tv,Apple
 # 开发者
 HOST-SUFFIX,macos.com.au,Apple
@@ -1575,3 +1579,7 @@ IP-CIDR,139.178.128.0/18,Apple
 IP-CIDR,144.178.0.0/19,Apple
 IP-CIDR,144.178.36.0/22,Apple
 IP-CIDR,144.178.48.0/20,Apple
+IP6-CIDR,2403:300::/32,Apple
+IP6-CIDR,2620:149::/32,Apple
+IP6-CIDR,2a01:b740::/32,Apple
+IP6-CIDR,2a01:b747::/32,Apple
