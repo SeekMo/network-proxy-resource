@@ -8,7 +8,7 @@
 | --- | --- |
 | 名称 | Meta |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Meta_Domain.yaml](./Meta_Domain.yaml)<br>[Meta_Domain.list](./Meta_Domain.list) |
 
 ## 规则统计

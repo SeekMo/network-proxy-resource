@@ -1,8 +1,8 @@
 # NAME: Google
-# UPDATED: 2026-12-17
-# HOST: 22
+# UPDATED: 2026-12-21
+# HOST: 23
 # HOST-SUFFIX: 36
-# TOTAL: 58
+# TOTAL: 59
 # POLICY: Google（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs）
@@ -64,3 +64,4 @@ HOST,notebooklm-pa.googleapis.com,Google
 HOST,notebooklm.googleapis.com,Google
 HOST,antigravity-pa.googleapis.com,Google
 HOST,antigravity.googleapis.com,Google
+HOST,daily-cloudcode-pa.sandbox.googleapis.com,Google

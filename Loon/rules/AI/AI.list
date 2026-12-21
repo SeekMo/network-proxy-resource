@@ -1,12 +1,12 @@
 # NAME: AI
-# UPDATED: 2026-12-17
-# DOMAIN: 59
-# DOMAIN-SUFFIX: 229
+# UPDATED: 2026-12-21
+# DOMAIN: 60
+# DOMAIN-SUFFIX: 242
 # DOMAIN-WILDCARD: 4
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 2
 # IP-CIDR6: 1
-# TOTAL: 297
+# TOTAL: 311
 
 # OpenAI（ChatGPT/Sora/Codex）
 DOMAIN-SUFFIX,openai.com
@@ -36,6 +36,9 @@ DOMAIN,openai-api.arkoselabs.com
 DOMAIN,openai.qualtrics.com
 DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 DOMAIN-KEYWORD,openai
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+DOMAIN-SUFFIX,openaifoundation.org
 # Anthropic（Claude/Claude Code）
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.com
@@ -122,6 +125,7 @@ DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 # xAI（Grok/Cursor）
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
@@ -222,6 +226,7 @@ DOMAIN-SUFFIX,qoder.com
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,moonshot.ai
 DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,kling.ai
 # 其它AI服务
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,openrouter.ai
@@ -288,6 +293,15 @@ DOMAIN-SUFFIX,comfyci.org
 DOMAIN-SUFFIX,comfyregistry.org
 DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,gateway.ai.cloudflare.com
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,lovable.app
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,tabbit.ai
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,v0.dev
 # 通用依赖（登录验证/支付/客服/监控）
 DOMAIN-SUFFIX,identrust.com
 DOMAIN-SUFFIX,withpersona.com

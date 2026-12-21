@@ -8,7 +8,7 @@
 | --- | --- |
 | 名称 | Others |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Others_Domain.yaml](./Others_Domain.yaml)<br>[Others_Domain.list](./Others_Domain.list) |
 
 ## 规则统计
@@ -16,8 +16,8 @@
 | 类型 | 数量(条) |
 | --- | --- |
 | DOMAIN | 2 |
-| DOMAIN-SUFFIX | 98 |
-| TOTAL | 100 |
+| DOMAIN-SUFFIX | 108 |
+| TOTAL | 110 |
 
 ### 分类统计
 
@@ -29,8 +29,8 @@
 | Poe | 2 | Quora 旗下 Poe |
 | Cognition（Devin/Windsurf/DeepWiki） | 7 | Devin、Windsurf（原 Codeium）、DeepWiki |
 | JetBrains AI | 3 | JetBrains AI Assistant |
-| 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax） | 14 | 字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版 |
-| 其它AI服务 | 65 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
+| 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax） | 15 | 字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版 |
+| 其它AI服务 | 74 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
 
 ## Stash
 

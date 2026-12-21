@@ -8,7 +8,7 @@
 | --- | --- |
 | 名称 | Anthropic |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Anthropic_Domain.yaml](./Anthropic_Domain.yaml)<br>[Anthropic_IP.yaml](./Anthropic_IP.yaml)<br>[Anthropic_Domain.list](./Anthropic_Domain.list)<br>[Anthropic_IP.list](./Anthropic_IP.list) |
 
 ## 规则统计

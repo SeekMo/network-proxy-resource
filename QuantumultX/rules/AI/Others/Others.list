@@ -1,8 +1,8 @@
 # NAME: Others
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # HOST: 2
-# HOST-SUFFIX: 98
-# TOTAL: 100
+# HOST-SUFFIX: 108
+# TOTAL: 110
 # POLICY: Others（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # Perplexity
@@ -47,6 +47,7 @@ HOST-SUFFIX,qoder.com,Others
 HOST-SUFFIX,kimi.ai,Others
 HOST-SUFFIX,moonshot.ai,Others
 HOST-SUFFIX,minimax.io,Others
+HOST-SUFFIX,kling.ai,Others
 # 其它AI服务
 HOST-SUFFIX,midjourney.com,Others
 HOST-SUFFIX,openrouter.ai,Others
@@ -113,3 +114,12 @@ HOST-SUFFIX,comfyci.org,Others
 HOST-SUFFIX,comfyregistry.org,Others
 HOST-SUFFIX,undetectable.ai,Others
 HOST-SUFFIX,gateway.ai.cloudflare.com,Others
+HOST-SUFFIX,bolt.new,Others
+HOST-SUFFIX,lovable.app,Others
+HOST-SUFFIX,lovable.dev,Others
+HOST-SUFFIX,lovableproject.com,Others
+HOST-SUFFIX,suno.ai,Others
+HOST-SUFFIX,suno.com,Others
+HOST-SUFFIX,tabbit.ai,Others
+HOST-SUFFIX,v0.app,Others
+HOST-SUFFIX,v0.dev,Others

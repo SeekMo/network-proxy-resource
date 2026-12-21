@@ -1426,11 +1426,25 @@
       "Poe": "Quora 旗下 Poe",
       "Cognition（Devin/Windsurf/DeepWiki）": "Devin、Windsurf（原 Codeium）、DeepWiki",
       "JetBrains AI": "JetBrains AI Assistant",
-      "国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）": "字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版",
-      "其它AI服务": "Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具",
+      "国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）": "字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax、快手可灵 Kling 的海外版",
+      "其它AI服务": "Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain、Suno、Lovable、v0、Bolt、Tabbit 等其它 AI 产品与开发工具",
       "通用依赖（登录验证/支付/客服/监控）": "多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计"
     },
     "sources": [
+      {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "AI 服务域名参考，只收录 AI 专用的域名，api.github.com、graph.facebook.com、www.bing.com 等共用域名与 Envato 等非 AI 站点不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/quantumultx/ai.list"
+        ]
+      },
+      {
+        "name": "LM-Firefly/Rules",
+        "usage": "境外 AI 服务域名参考",
+        "urls": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/AI-Oversea.list"
+        ]
+      },
       {
         "name": "MetaCubeX/meta-rules-dat",
         "usage": "OpenAI、Anthropic、Google Gemini 分组与其它 AI 服务的主要依据",
@@ -1446,13 +1460,6 @@
         "usage": "各厂商域名参考",
         "urls": [
           "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list"
-        ]
-      },
-      {
-        "name": "LM-Firefly/Rules",
-        "usage": "境外 AI 服务域名参考",
-        "urls": [
-          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/AI-Oversea.list"
         ]
       },
       {

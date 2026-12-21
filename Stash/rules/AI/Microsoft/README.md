@@ -8,7 +8,7 @@
 | --- | --- |
 | 名称 | Microsoft |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Microsoft_Domain.yaml](./Microsoft_Domain.yaml)<br>[Microsoft_Domain.list](./Microsoft_Domain.list) |
 
 ## 规则统计

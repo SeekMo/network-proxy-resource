@@ -1,8 +1,8 @@
 # NAME: Others
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 98
-# TOTAL: 100
+# DOMAIN-SUFFIX: 108
+# TOTAL: 110
 
 # Perplexity
 DOMAIN-SUFFIX,perplexity.ai
@@ -46,6 +46,7 @@ DOMAIN-SUFFIX,qoder.com
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,moonshot.ai
 DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,kling.ai
 # 其它AI服务
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,openrouter.ai
@@ -112,3 +113,12 @@ DOMAIN-SUFFIX,comfyci.org
 DOMAIN-SUFFIX,comfyregistry.org
 DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,gateway.ai.cloudflare.com
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,lovable.app
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,tabbit.ai
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,v0.dev

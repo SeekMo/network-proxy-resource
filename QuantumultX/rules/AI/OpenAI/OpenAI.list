@@ -1,10 +1,10 @@
 # NAME: OpenAI
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # HOST: 9
-# HOST-SUFFIX: 16
+# HOST-SUFFIX: 19
 # HOST-WILDCARD: 1
 # HOST-KEYWORD: 1
-# TOTAL: 27
+# TOTAL: 30
 # POLICY: OpenAI（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # OpenAI（ChatGPT/Sora/Codex）
@@ -35,3 +35,6 @@ HOST,openai-api.arkoselabs.com,OpenAI
 HOST,openai.qualtrics.com,OpenAI
 HOST-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com,OpenAI
 HOST-KEYWORD,openai,OpenAI
+HOST-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI
+HOST-SUFFIX,openaiapi-site.azureedge.net,OpenAI
+HOST-SUFFIX,openaifoundation.org,OpenAI

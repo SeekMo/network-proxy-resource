@@ -8,22 +8,22 @@
 | --- | --- |
 | 名称 | Google |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Google.list](./Google.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 22 |
+| DOMAIN | 23 |
 | DOMAIN-SUFFIX | 36 |
-| TOTAL | 58 |
+| TOTAL | 59 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
-| Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） | 58 | Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API |
+| Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） | 59 | Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API |
 
 ## Loon
 

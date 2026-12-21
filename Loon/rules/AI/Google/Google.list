@@ -1,8 +1,8 @@
 # NAME: Google
-# UPDATED: 2026-12-17
-# DOMAIN: 22
+# UPDATED: 2026-12-21
+# DOMAIN: 23
 # DOMAIN-SUFFIX: 36
-# TOTAL: 58
+# TOTAL: 59
 
 # Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs）
 DOMAIN-SUFFIX,gemini.google
@@ -63,3 +63,4 @@ DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com

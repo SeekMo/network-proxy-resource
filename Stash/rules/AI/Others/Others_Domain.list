@@ -1,10 +1,10 @@
 # NAME: Others
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 98
-# TOTAL: 100
+# DOMAIN-SUFFIX: 108
+# TOTAL: 110
 
 # Perplexity
 +.perplexity.ai
@@ -48,6 +48,7 @@ ppl-ai-file-upload.s3.amazonaws.com
 +.kimi.ai
 +.moonshot.ai
 +.minimax.io
++.kling.ai
 # 其它AI服务
 +.midjourney.com
 +.openrouter.ai
@@ -114,3 +115,12 @@ ppl-ai-file-upload.s3.amazonaws.com
 +.comfyregistry.org
 +.undetectable.ai
 +.gateway.ai.cloudflare.com
++.bolt.new
++.lovable.app
++.lovable.dev
++.lovableproject.com
++.suno.ai
++.suno.com
++.tabbit.ai
++.v0.app
++.v0.dev

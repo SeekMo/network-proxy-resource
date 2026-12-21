@@ -1,10 +1,10 @@
 # NAME: AI
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN: 59
-# DOMAIN-SUFFIX: 229
-# TOTAL: 288
+# DOMAIN: 60
+# DOMAIN-SUFFIX: 242
+# TOTAL: 302
 
 payload:
   # OpenAI（ChatGPT/Sora/Codex）
@@ -33,6 +33,9 @@ payload:
   - 'openai.com.cdn.cloudflare.net'
   - 'openai-api.arkoselabs.com'
   - 'openai.qualtrics.com'
+  - '+.openai.com.cdn.cloudflare.net'
+  - '+.openaiapi-site.azureedge.net'
+  - '+.openaifoundation.org'
   # Anthropic（Claude/Claude Code）
   - '+.anthropic.com'
   - '+.claude.com'
@@ -115,6 +118,7 @@ payload:
   - 'notebooklm.googleapis.com'
   - 'antigravity-pa.googleapis.com'
   - 'antigravity.googleapis.com'
+  - 'daily-cloudcode-pa.sandbox.googleapis.com'
   # xAI（Grok/Cursor）
   - '+.x.ai'
   - '+.grok.com'
@@ -212,6 +216,7 @@ payload:
   - '+.kimi.ai'
   - '+.moonshot.ai'
   - '+.minimax.io'
+  - '+.kling.ai'
   # 其它AI服务
   - '+.midjourney.com'
   - '+.openrouter.ai'
@@ -278,6 +283,15 @@ payload:
   - '+.comfyregistry.org'
   - '+.undetectable.ai'
   - '+.gateway.ai.cloudflare.com'
+  - '+.bolt.new'
+  - '+.lovable.app'
+  - '+.lovable.dev'
+  - '+.lovableproject.com'
+  - '+.suno.ai'
+  - '+.suno.com'
+  - '+.tabbit.ai'
+  - '+.v0.app'
+  - '+.v0.dev'
   # 通用依赖（登录验证/支付/客服/监控）
   - '+.identrust.com'
   - '+.withpersona.com'

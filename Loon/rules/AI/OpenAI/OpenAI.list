@@ -1,10 +1,10 @@
 # NAME: OpenAI
-# UPDATED: 2026-12-17
+# UPDATED: 2026-12-21
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 16
+# DOMAIN-SUFFIX: 19
 # DOMAIN-WILDCARD: 1
 # DOMAIN-KEYWORD: 1
-# TOTAL: 27
+# TOTAL: 30
 
 # OpenAI（ChatGPT/Sora/Codex）
 DOMAIN-SUFFIX,openai.com
@@ -34,3 +34,6 @@ DOMAIN,openai-api.arkoselabs.com
 DOMAIN,openai.qualtrics.com
 DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 DOMAIN-KEYWORD,openai
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+DOMAIN-SUFFIX,openaifoundation.org

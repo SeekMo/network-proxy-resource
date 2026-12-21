@@ -7,28 +7,28 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | AI |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [AI.list](./AI.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 59 |
-| DOMAIN-SUFFIX | 229 |
+| DOMAIN | 60 |
+| DOMAIN-SUFFIX | 242 |
 | DOMAIN-WILDCARD | 4 |
 | DOMAIN-KEYWORD | 2 |
 | IP-CIDR | 2 |
 | IP-CIDR6 | 1 |
-| TOTAL | 297 |
+| TOTAL | 311 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
-| OpenAI（ChatGPT/Sora/Codex） | 27 | ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证 |
+| OpenAI（ChatGPT/Sora/Codex） | 30 | ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证 |
 | Anthropic（Claude/Claude Code） | 26 | Claude 网页 / App / API、Claude Code、MCP，及 Anthropic 自有 IP 段 |
-| Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） | 58 | Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API |
+| Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） | 59 | Gemini、AI Studio、Antigravity、NotebookLM、DeepMind、Jules、Labs / Flow / Opal / Stitch 等专用域名与 API |
 | xAI（Grok/Cursor） | 12 | Grok、x.ai、Grokipedia，以及 Cursor |
 | Meta（Meta AI/Muse/Llama） | 18 | Meta AI、Muse、Llama 及其实时语音、图片生成接口 |
 | Microsoft（Copilot/GitHub Copilot） | 14 | Microsoft Copilot、Edge 侧边栏 Copilot、GitHub Copilot、Azure AI Foundry |
@@ -39,8 +39,8 @@
 | Poe | 2 | Quora 旗下 Poe |
 | Cognition（Devin/Windsurf/DeepWiki） | 7 | Devin、Windsurf（原 Codeium）、DeepWiki |
 | JetBrains AI | 3 | JetBrains AI Assistant |
-| 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax） | 14 | 字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax 的海外版 |
-| 其它AI服务 | 65 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain 等其它 AI 产品与开发工具 |
+| 国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax） | 15 | 字节 Coze / Trae / Cici / Dola、阿里 Qwen / Qoder、Kimi、MiniMax、快手可灵 Kling 的海外版 |
+| 其它AI服务 | 74 | Midjourney、OpenRouter、Manus、Dify、Groq、Cohere、Together AI、ElevenLabs、Ollama、LangChain、Suno、Lovable、v0、Bolt、Tabbit 等其它 AI 产品与开发工具 |
 | 通用依赖（登录验证/支付/客服/监控） | 32 | 多家 AI 平台共用的第三方服务：Persona / hCaptcha 等身份与人机验证、Stripe 支付、Intercom 客服、Datadog / Sentry / Statsig 等监控统计 |
 
 ### 细分规则
@@ -49,14 +49,14 @@
 
 | 规则 | 数量(条) | 包含分组 |
 | --- | --- | --- |
-| [OpenAI](./OpenAI/README.md) | 27 | OpenAI（ChatGPT/Sora/Codex） |
+| [OpenAI](./OpenAI/README.md) | 30 | OpenAI（ChatGPT/Sora/Codex） |
 | [Anthropic](./Anthropic/README.md) | 26 | Anthropic（Claude/Claude Code） |
-| [Google](./Google/README.md) | 58 | Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） |
+| [Google](./Google/README.md) | 59 | Google（Gemini/AI Studio/Antigravity/NotebookLM/DeepMind/Jules/Labs） |
 | [xAI](./xAI/README.md) | 12 | xAI（Grok/Cursor） |
 | [Meta](./Meta/README.md) | 18 | Meta（Meta AI/Muse/Llama） |
 | [Microsoft](./Microsoft/README.md) | 14 | Microsoft（Copilot/GitHub Copilot） |
 | [Apple](./Apple/README.md) | 10 | Apple（Apple Intelligence） |
-| [Others](./Others/README.md) | 100 | Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf/DeepWiki）、JetBrains AI、国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）、其它AI服务 |
+| [Others](./Others/README.md) | 110 | Perplexity、Mistral、Hugging Face、Poe、Cognition（Devin/Windsurf/DeepWiki）、JetBrains AI、国产AI海外版（Coze/Trae/Cici/Dola/Qwen/Qoder/Kimi/MiniMax）、其它AI服务 |
 | [Common](./Common/README.md) | 32 | 通用依赖（登录验证/支付/客服/监控） |
 
 ## Loon
@@ -146,9 +146,10 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 
 | 来源 | 地址 |
 | --- | --- |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/quantumultx/ai.list> |
+| [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/AI-Oversea.list> |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-chat-!cn.list> |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list> |
-| [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/AI-Oversea.list> |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OpenAI/OpenAI.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Anthropic/Anthropic.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Gemini/Gemini.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Jetbrains/Jetbrains.yaml><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Copilot/Copilot.list> |
 | ddgksf2013 | <https://ddgksf2013.top/filter/Ai.yaml> |
 | [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AI.txt><br><https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AppleIntelligence.txt> |

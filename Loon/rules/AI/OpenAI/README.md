@@ -8,7 +8,7 @@
 | --- | --- |
 | 名称 | OpenAI |
 | 上级规则 | [AI](../README.md) |
-| 最后更新时间 | `2026-12-17` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [OpenAI.list](./OpenAI.list) |
 
 ## 规则统计
@@ -16,16 +16,16 @@
 | 类型 | 数量(条) |
 | --- | --- |
 | DOMAIN | 9 |
-| DOMAIN-SUFFIX | 16 |
+| DOMAIN-SUFFIX | 19 |
 | DOMAIN-WILDCARD | 1 |
 | DOMAIN-KEYWORD | 1 |
-| TOTAL | 27 |
+| TOTAL | 30 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
-| OpenAI（ChatGPT/Sora/Codex） | 27 | ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证 |
+| OpenAI（ChatGPT/Sora/Codex） | 30 | ChatGPT、Sora、OpenAI API，含 Azure / imgix 上的专用存储、LiveKit 实时语音、Arkose 专用验证 |
 
 ## Loon
 

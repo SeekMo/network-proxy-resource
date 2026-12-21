@@ -1,12 +1,12 @@
 # NAME: AI
-# UPDATED: 2026-12-17
-# HOST: 59
-# HOST-SUFFIX: 229
+# UPDATED: 2026-12-21
+# HOST: 60
+# HOST-SUFFIX: 242
 # HOST-WILDCARD: 4
 # HOST-KEYWORD: 2
 # IP-CIDR: 2
 # IP6-CIDR: 1
-# TOTAL: 297
+# TOTAL: 311
 # POLICY: AI（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # OpenAI（ChatGPT/Sora/Codex）
@@ -37,6 +37,9 @@ HOST,openai-api.arkoselabs.com,AI
 HOST,openai.qualtrics.com,AI
 HOST-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com,AI
 HOST-KEYWORD,openai,AI
+HOST-SUFFIX,openai.com.cdn.cloudflare.net,AI
+HOST-SUFFIX,openaiapi-site.azureedge.net,AI
+HOST-SUFFIX,openaifoundation.org,AI
 # Anthropic（Claude/Claude Code）
 HOST-SUFFIX,anthropic.com,AI
 HOST-SUFFIX,claude.com,AI
@@ -123,6 +126,7 @@ HOST,notebooklm-pa.googleapis.com,AI
 HOST,notebooklm.googleapis.com,AI
 HOST,antigravity-pa.googleapis.com,AI
 HOST,antigravity.googleapis.com,AI
+HOST,daily-cloudcode-pa.sandbox.googleapis.com,AI
 # xAI（Grok/Cursor）
 HOST-SUFFIX,x.ai,AI
 HOST-SUFFIX,grok.com,AI
@@ -223,6 +227,7 @@ HOST-SUFFIX,qoder.com,AI
 HOST-SUFFIX,kimi.ai,AI
 HOST-SUFFIX,moonshot.ai,AI
 HOST-SUFFIX,minimax.io,AI
+HOST-SUFFIX,kling.ai,AI
 # 其它AI服务
 HOST-SUFFIX,midjourney.com,AI
 HOST-SUFFIX,openrouter.ai,AI
@@ -289,6 +294,15 @@ HOST-SUFFIX,comfyci.org,AI
 HOST-SUFFIX,comfyregistry.org,AI
 HOST-SUFFIX,undetectable.ai,AI
 HOST-SUFFIX,gateway.ai.cloudflare.com,AI
+HOST-SUFFIX,bolt.new,AI
+HOST-SUFFIX,lovable.app,AI
+HOST-SUFFIX,lovable.dev,AI
+HOST-SUFFIX,lovableproject.com,AI
+HOST-SUFFIX,suno.ai,AI
+HOST-SUFFIX,suno.com,AI
+HOST-SUFFIX,tabbit.ai,AI
+HOST-SUFFIX,v0.app,AI
+HOST-SUFFIX,v0.dev,AI
 # 通用依赖（登录验证/支付/客服/监控）
 HOST-SUFFIX,identrust.com,AI
 HOST-SUFFIX,withpersona.com,AI
