@@ -31,6 +31,7 @@
 | Apple | [1559 条](./Shadowrocket/rules/Apple/README.md) | [1559 条](./QuantumultX/rules/Apple/README.md) | [1559 条](./Loon/rules/Apple/README.md) | [1559 条](./Stash/rules/Apple/README.md) |
 | Baidu | [274 条](./Shadowrocket/rules/Baidu/README.md) | [274 条](./QuantumultX/rules/Baidu/README.md) | [274 条](./Loon/rules/Baidu/README.md) | [274 条](./Stash/rules/Baidu/README.md) |
 | BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
+| BlockHttpDNS | [101 条](./Shadowrocket/rules/BlockHttpDNS/README.md) | [101 条](./QuantumultX/rules/BlockHttpDNS/README.md) | [101 条](./Loon/rules/BlockHttpDNS/README.md) | [101 条](./Stash/rules/BlockHttpDNS/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | CryptoCurrency | [396 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [396 条](./QuantumultX/rules/CryptoCurrency/README.md) | [396 条](./Loon/rules/CryptoCurrency/README.md) | [392 条](./Stash/rules/CryptoCurrency/README.md) |
 | DouYin | [362 条](./Shadowrocket/rules/DouYin/README.md) | [362 条](./QuantumultX/rules/DouYin/README.md) | [362 条](./Loon/rules/DouYin/README.md) | [362 条](./Stash/rules/DouYin/README.md) |
@@ -96,7 +97,7 @@ image/collection_<序号>/         图标等图片资源，按样式与尺寸分
 
 本仓库的规则、模块与图标参考或整理自以下项目，感谢各位作者的分享！
 
-- **分流规则**：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
+- **分流规则**：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
 - **模块 / 插件 / 重写 / 覆写**：[xxxjacc/SurgeModule](https://github.com/xxxjacc/SurgeModule) · [Maasea/sgmodule](https://github.com/Maasea/sgmodule)
 - **图标**：[Koolson/Qure](https://github.com/Koolson/Qure)
 

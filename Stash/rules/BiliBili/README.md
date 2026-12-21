@@ -117,7 +117,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - [AdBlock](../AdBlock/README.md) 规则放在本规则之前。
+> - [AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md) 规则放在本规则之前。
 > - 本规则放在 [China](../China/README.md)、[Global](../Global/README.md) 规则之前。
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。

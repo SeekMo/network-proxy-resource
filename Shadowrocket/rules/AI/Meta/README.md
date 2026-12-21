@@ -44,7 +44,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md)、[BlockHttpDNS](../../BlockHttpDNS/README.md) 之后，其它所有分流规则之前。
 
 - 策略组 `Meta` 为示例名称，按实际配置替换为你自己的策略组。
 - 建议放在 `GEOIP,CN` 及 `FINAL` 之前，避免 Meta 流量被提前直连。

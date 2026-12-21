@@ -112,7 +112,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md)、[BlockHttpDNS](../../BlockHttpDNS/README.md) 之后，其它所有分流规则之前。
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `anthropic-domain` 建议放在 `anthropic-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。

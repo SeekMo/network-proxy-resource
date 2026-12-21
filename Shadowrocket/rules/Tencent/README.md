@@ -56,7 +56,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 规则放在本规则之前。
+> - [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md) 规则放在本规则之前。
 > - [TencentGlobal](../TencentGlobal/README.md) 规则放在本规则之前。
 > - 本规则放在 [China](../China/README.md) 规则之前。
 

@@ -114,7 +114,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)，再接其它分流规则。
+> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md)、[AI](../AI/README.md)，再接其它分流规则。
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `lan-domain` 建议放在 `lan-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。

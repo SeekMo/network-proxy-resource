@@ -48,7 +48,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)，再接其它分流规则。
+> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md)、[AI](../AI/README.md)，再接其它分流规则。
 
 - `LAN.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - 本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。

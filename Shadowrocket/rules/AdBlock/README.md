@@ -44,7 +44,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [AI](../AI/README.md)）之前。
+> - 本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [BlockHttpDNS](../BlockHttpDNS/README.md)、[AI](../AI/README.md)）之前。
 
 - 策略组 `REJECT` 为示例名称，按实际配置替换为你自己的策略组。
 - `AdBlock.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。

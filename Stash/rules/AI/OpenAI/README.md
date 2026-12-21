@@ -91,7 +91,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后，其它所有分流规则之前。
+> - 本规则放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md)、[BlockHttpDNS](../../BlockHttpDNS/README.md) 之后，其它所有分流规则之前。
 
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `OpenAI` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。

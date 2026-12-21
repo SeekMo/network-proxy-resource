@@ -37,6 +37,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | [build_rules_baidu.py](./build-rules/build_rules_baidu.py) | 规则文件生成 | 生成 Baidu 规则 |
 | [build_rules_xiaohongshu.py](./build-rules/build_rules_xiaohongshu.py) | 规则文件生成 | 生成 XiaoHongShu 规则 |
 | [build_rules_bilibili.py](./build-rules/build_rules_bilibili.py) | 规则文件生成 | 生成 BiliBili 规则 |
+| [build_rules_blockhttpdns.py](./build-rules/build_rules_blockhttpdns.py) | 规则文件生成 | 生成 BlockHttpDNS（拦截 HTTPDNS）规则 |
 | [build_rules_adblock_exclude.py](./build-rules/build_rules_adblock_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
 | [build_rules_ai_split.py](./build-rules/build_rules_ai_split.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
 | [gen_readme.py](./gen/gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
@@ -72,6 +73,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「百度其它」，中文域名转成 Punycode | `EXCLUDE_SUFFIX` |
 | XiaoHongShu | `build_rules_xiaohongshu.py` | MetaCubeX、blackmatrix7 合并去重，按 `GROUPS`（域名集合）分组，未列出的归入「其它」 | `EXCLUDE_SUFFIX` |
 | BiliBili | `build_rules_bilibili.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的大陆版、港澳台番剧与海外版规则合并去重，按 `GROUPS`（正则）分组，海外版域名归入「海外版」，`INTL_NETS` 内的 IP 归入「海外IP段」 | `EXCLUDE_SUFFIX` / `EXCLUDE_NETS` |
+| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组 | `BROAD_NETS`（宽泛网段） |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | AI 细分规则 | `build_rules_ai_split.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 

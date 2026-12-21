@@ -41,7 +41,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后。
+> - 本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md)、[BlockHttpDNS](../../BlockHttpDNS/README.md) 之后。
 
 - 策略组 `Common` 为示例名称，按实际配置替换为你自己的策略组。
 - 本规则是各 AI 厂商共用的第三方服务，单独引用意义不大：按厂商引用细分规则时，放在各厂商规则之后，策略指向主要使用的 AI 策略组（各厂商规则命中后不会再走到这里）。

@@ -108,7 +108,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [AI](../AI/README.md)）之前。
+> - 本规则放在 [LAN](../LAN/README.md) 之后、其它所有分流规则（包括 [BlockHttpDNS](../BlockHttpDNS/README.md)、[AI](../AI/README.md)）之前。
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `adblock-domain` 建议放在 `adblock-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。

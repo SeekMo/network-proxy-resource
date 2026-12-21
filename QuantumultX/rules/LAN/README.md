@@ -59,7 +59,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md)，再接其它分流规则。
+> - 本规则放在所有分流规则的最前面，其后依次是 [AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md)、[AI](../AI/README.md)，再接其它分流规则。
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `LAN`，引用时请务必通过 `force-policy` 指定为 `DIRECT`。
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。

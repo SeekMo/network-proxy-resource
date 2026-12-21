@@ -88,7 +88,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md) 之后。
+> - 本规则放在各 AI 厂商细分规则之后、其它分流规则之前，与各厂商规则一起放在 [LAN](../../LAN/README.md)、[AdBlock](../../AdBlock/README.md)、[BlockHttpDNS](../../BlockHttpDNS/README.md) 之后。
 
 - `behavior` 必须与文件类型一致，不能写成 `classical`。
 - 策略组 `Common` 为示例名称，按实际配置替换为你自己的策略组。

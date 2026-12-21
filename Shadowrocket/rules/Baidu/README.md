@@ -48,7 +48,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
-> - [AdBlock](../AdBlock/README.md) 规则放在本规则之前。
+> - [AdBlock](../AdBlock/README.md)、[BlockHttpDNS](../BlockHttpDNS/README.md) 规则放在本规则之前。
 > - 本规则放在 [China](../China/README.md) 规则之前。
 > - 希望 hao123 海外站走代理时，[Global](../Global/README.md) 规则放在本规则之前。
 
