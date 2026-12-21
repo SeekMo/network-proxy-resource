@@ -1826,18 +1826,19 @@
     "policy": "REJECT",
     "position_note": false,
     "order": [
-      "本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，[AI](../AI/README.md) 及其它所有分流规则之前。[Tencent](../Tencent/README.md)、[Baidu](../Baidu/README.md)、[BiliBili](../BiliBili/README.md)、[China](../China/README.md) 规则覆盖了部分 HTTPDNS 域名与 IP，放在后面时这部分请求会被放行。"
+      "本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，[AI](../AI/README.md) 及其它所有分流规则之前。[Tencent](../Tencent/README.md)、[Baidu](../Baidu/README.md)、[BiliBili](../BiliBili/README.md)、[China](../China/README.md)、[Global](../Global/README.md) 规则覆盖了部分 HTTPDNS 域名与 IP，放在后面时这部分请求会被放行。"
     ],
     "groups": {
       "美团": "美团 HTTPDNS，以及美团使用的腾讯云 DNSPod 解析接口",
-      "腾讯": "微信、酷狗与腾讯云 HTTPDNS（httpdns.pro）",
+      "腾讯": "微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro）",
       "阿里巴巴": "阿里云 HTTPDNS 与淘宝系 App 的解析接口",
       "百度": "百度与百度智能云 HTTPDNS",
       "华为": "华为云与华为终端云 HTTPDNS",
       "网易": "网易云音乐、LOFTER、网易云信等 HTTPDNS",
-      "手机厂商": "OPPO（HeyTap）与小米浏览器的 HTTPDNS",
-      "其它 App 与云服务": "微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮，以及金山云、火山引擎等 HTTPDNS",
-      "HTTPDNS 服务器 IP": "各家 HTTPDNS 服务器的 IPv4 / IPv6 地址，App 常直接用写死的 IP 请求 HTTPDNS"
+      "字节跳动": "字节跳动 App 与火山引擎的 HTTPDNS",
+      "手机厂商": "OPPO（HeyTap）、小米浏览器与小米推送的 HTTPDNS",
+      "其它 App 与云服务": "微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS",
+      "HTTPDNS 服务器 IP": "各家 HTTPDNS 服务器的 IPv4 / IPv6 地址（其中多数为微信 HTTPDNS 在各地的地址），App 常直接用写死的 IP 请求 HTTPDNS"
     },
     "sources": [
       {
@@ -1860,28 +1861,39 @@
         "urls": [
           "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list"
         ]
+      },
+      {
+        "name": "fmz200/wool_scripts",
+        "usage": "Surge 模块，只取 [Rule] 段的域名与 IP，补充微信 HTTPDNS 在各地的服务器 IP、字节跳动、YY、滴滴等",
+        "urls": [
+          "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockHTTPDNS.module"
+        ]
       }
     ],
     "notes": {
       "Shadowrocket": [
         "本规则只拦截 HTTPDNS 查询，不影响 App 的正常访问。个别 App 改用系统 DNS 后，首次启动或加载可能稍慢。",
         "遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `IP-CIDR,202.90.110.46/32,DIRECT,no-resolve` 放行。",
-        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。"
+        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。",
+        "fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。"
       ],
       "Loon": [
         "本规则只拦截 HTTPDNS 查询，不影响 App 的正常访问。个别 App 改用系统 DNS 后，首次启动或加载可能稍慢。",
         "遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `IP-CIDR,202.90.110.46/32,DIRECT,no-resolve` 放行。",
-        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。"
+        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。",
+        "fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。"
       ],
       "QuantumultX": [
         "本规则只拦截 HTTPDNS 查询，不影响 App 的正常访问。个别 App 改用系统 DNS 后，首次启动或加载可能稍慢。",
         "遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `IP-CIDR,202.90.110.46/32,DIRECT` 放行。",
-        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。"
+        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。",
+        "fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。"
       ],
       "Stash": [
         "本规则只拦截 HTTPDNS 查询，不影响 App 的正常访问。个别 App 改用系统 DNS 后，首次启动或加载可能稍慢。",
         "遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `- IP-CIDR,202.90.110.46/32,DIRECT,no-resolve` 放行。",
-        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。"
+        "QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。",
+        "fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。"
       ]
     }
   },

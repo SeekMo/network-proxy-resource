@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/<
 
 ## 模块 / 插件 / 重写 / 覆写
 
-模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `Meitu`），与 `common-js/` 下的目录、`image/collection_01/app/` 下的图标文件名一致（如 `Meitu.png`）；文件名为模块名（英文、`_` 连接，如 `Meitu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
+BlockHttpDNS 模块由 `build_rules_blockhttpdns.py` 与 BlockHttpDNS 规则一起生成，改脚本后重新运行，不要手动编辑；其余模块手工编写。模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `Meitu`），与 `common-js/` 下的目录、`image/collection_01/app/` 下的图标文件名一致（如 `Meitu.png`）；文件名为模块名（英文、`_` 连接，如 `Meitu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
 
 | 客户端       | 后缀          | 文件头                                         | 写法                                                                                                          |
 | ------------ | ------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +151,7 @@ LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu�
 | --- | --- | --- |
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，不下载来源 |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
-| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 全部合并，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在「HTTPDNS 服务器 IP」；排除名单 `BROAD_NETS`（QuixoticHeart 放宽的腾讯云网段，改用 VirgilClyne 的精确地址）；策略固定为 `REJECT`，放在 LAN、AdBlock 之后、AI 之前 |
+| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 全部合并，fmz200 的 Surge 模块只取 `[Rule]` 段的域名与 IP，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在「HTTPDNS 服务器 IP」；排除名单 `BROAD_NETS`（QuixoticHeart 放宽的腾讯云网段，改用 VirgilClyne 的精确地址）、`EXCLUDE_DOMAINS`（P2P 穿透服务）、`EXCLUDE_NETS`（笔误的 IP）；策略固定为 `REJECT`，放在 LAN、AdBlock 之后、AI 之前；同时生成四个客户端的 BlockHttpDNS 模块（规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口与 `MITM`），模块文件不要手动编辑 |
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7，排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7 |
 | AI 细分规则 | `build_rules_ai_split.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |

@@ -1,0 +1,67 @@
+#!name=HTTPDNS拦截
+#!desc=拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。支付宝调度接口等少数 HTTPS 接口需要 MITM。
+#!date=2026-12-21
+#!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection_01/option/Server.png
+#!homepage=https://github.com/SeekMo/network-proxy-resource
+#!reference=https://github.com/Moli-X/Resources/blob/main/QuantumultX/Rewrite/HTTPDNS.Block.conf
+
+# QuantumultX 的重写资源不能包含分流规则：拦截 HTTPDNS 域名与 IP 需另在 [filter_remote] 中引用 BlockHttpDNS 规则
+
+hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
+
+# 支付宝调度接口：AMDC 下发的域名调度信息，需要 MITM
+^https?:\/\/amdc\.alipay\.com\/s?query url reject-200
+^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query url reject-200
+^https?:\/\/110\.76\.8\.150\/squery url reject-200
+^https?:\/\/203\.209\.230\.39\/squery url reject-200
+^https?:\/\/203\.209\.245\.102\/squery url reject-200
+^https?:\/\/203\.209\.245\.158\/squery url reject-200
+^https?:\/\/203\.209\.247\.95\/squery url reject-200
+^https?:\/\/203\.209\.250\.41\/squery url reject-200
+^https?:\/\/203\.209\.250\.114\/squery url reject-200
+^https?:\/\/203\.209\.251\.147\/squery url reject-200
+^https?:\/\/\[2400:b180:6001::18f\]\/squery url reject-200
+^https?:\/\/\[2400:b200:1005:3000::155\]\/squery url reject-200
+^https?:\/\/\[2400:b200:1005:3000::1d3\]\/squery url reject-200
+^https?:\/\/\[2400:b200:5000:b000::c8\]\/squery url reject-200
+
+# 腾讯云解析接口：DNSPod HTTPDNS 的 /d 接口，拼多多、QQ 音乐等 App 使用
+^https?:\/\/119\.29\.29\.29\/d url reject-200
+^http:\/\/182\.254\.116\.116\/d url reject-200
+^http:\/\/81\.69\.130\.131\/d url reject-200
+^http:\/\/101\.35\.204\.35\/d url reject-200
+^http:\/\/101\.35\.212\.35\/d url reject-200
+^http:\/\/114\.110\.96\.6\/d url reject-200
+^http:\/\/114\.110\.96\.26\/d url reject-200
+^http:\/\/114\.110\.97\.30\/d url reject-200
+^http:\/\/114\.110\.97\.97\/d url reject-200
+^http:\/\/121\.5\.84\.85\/d url reject-200
+^http:\/\/\[240c:409f::3:0:163\]\/d url reject-200
+^http:\/\/\[240c:409f::3:0:359\]\/d url reject-200
+^http:\/\/\[2402:4e00:1411:201:0:9964:ba21:5a41\]\/d url reject-200
+
+# 阿里云解析接口：阿里云 HTTPDNS 的 IPv6 地址（IPv4 的 203.107.1.0/24 已由规则整个拦截），需要 MITM
+^https?:\/\/\[2401:b180:2000:30::1c\]\/\d+\/d url reject-200
+^https?:\/\/\[2401:b180:2000:20::10\]\/\d+\/d url reject-200
+
+# 微信 CDN 调度：微信获取 CDN 地址的接口
+^https?:\/\/short\.weixin\.qq\.com\/cgi-bin\/micromsg-bin\/getcdndns url reject-200
+^https?:\/\/hkextshort\.weixin\.qq\.com\/cgi-bin\/micromsg-bin\/getcdndns url reject-200
+
+# 其它 App 解析接口：美团、微博、知乎、虎牙、YY、金山云的 HTTPDNS 接口
+^http:\/\/103\.37\.155\.60\/fetch url reject-200
+^http:\/\/api\.weibo\.cn\/2\/httpdns\/config url reject-200
+^http:\/\/api\.weibo\.cn\/httpdns\/config url reject-200
+^http:\/\/103\.41\.167\.237\/v2\/resolv url reject-200
+^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns url reject-200
+^http:\/\/103\.44\.58\.64\/md\? url reject-200
+^http:\/\/162\.14\.3\.250\/v4 url reject-200
+
+# 喜马拉雅解析接口：喜马拉雅 GSLB 的 HTTPDNS 接口，需要 MITM
+^https:\/\/gslbali\.ximalaya\.com\/linkeye-cloud\/httpdns\/ url reject-200
+
+# 非标准端口接口：8053 端口的明文 HTTPDNS 接口（fmz200 收录），能否匹配取决于客户端是否处理非 80 端口的 HTTP 请求
+^http:\/\/54\.222\.159\.138:8053\/httpdns\/ url reject-200
+^http:\/\/101\.42\.130\.147:8053\/httpdns\/ url reject-200
+^http:\/\/106\.55\.220\.18:8053\/httpdns\/ url reject-200
+^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url reject-200

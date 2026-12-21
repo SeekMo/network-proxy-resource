@@ -19,7 +19,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | [build_rules_common.py](./build-rules/build_rules_common.py) | 公共模块 | 规则文件生成脚本共用的函数：读取来源、去掉被上级后缀覆盖的域名、按四个客户端的格式输出并写统计头 |
 | [build_rules_lan.py](./build-rules/build_rules_lan.py) | 规则文件生成 | 生成 LAN 规则 |
 | [build_rules_adblock_exclude.py](./build-rules/build_rules_adblock_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
-| [build_rules_blockhttpdns.py](./build-rules/build_rules_blockhttpdns.py) | 规则文件生成 | 生成 BlockHttpDNS（拦截 HTTPDNS）规则 |
+| [build_rules_blockhttpdns.py](./build-rules/build_rules_blockhttpdns.py) | 规则文件生成 | 生成 BlockHttpDNS（拦截 HTTPDNS）规则，以及四个客户端的 BlockHttpDNS 模块 |
 | [build_rules_china.py](./build-rules/build_rules_china.py) | 规则文件生成 | 生成 China 规则 |
 | [build_rules_global.py](./build-rules/build_rules_global.py) | 规则文件生成 | 生成 Global 规则 |
 | [build_rules_ai_split.py](./build-rules/build_rules_ai_split.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
@@ -55,7 +55,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | --- | --- | --- | --- |
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，IP 段以 IANA 特殊用途地址登记表为准，不下载来源 | — |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
-| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组 | `BROAD_NETS`（宽泛网段） |
+| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 与 fmz200 模块的 `[Rule]` 段合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组；同时生成 BlockHttpDNS 模块，规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口 | `BROAD_NETS`（宽泛网段）/ `EXCLUDE_DOMAINS` / `EXCLUDE_NETS` |
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AI 细分规则 | `build_rules_ai_split.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |

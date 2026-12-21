@@ -2,9 +2,9 @@
 # UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
-# DOMAIN: 9
+# DOMAIN: 20
 # DOMAIN-SUFFIX: 49
-# TOTAL: 58
+# TOTAL: 69
 
 # 美团
 +.httpdns.meituan.com
@@ -15,6 +15,8 @@ dnspod.meituan.httpdns.qcloud.com
 dnspod.meituan.httpdns.start.qcloud.com
 # 腾讯
 +.dns.weixin.qq.com.cn
+paydns.wechatpay.cn
+serveraddr.service.kugou.com
 +.httpdns.kg.qq.com
 aedns.weixin.qq.com
 +.dns.weixin.qq.com
@@ -46,12 +48,17 @@ resolvers-cn.httpdns.aliyuncs.com
 +.httpdns-sdk.n.netease.com
 +.httpdns.yunxindns.com
 httpdns.yunxinfw.com
+# 字节跳动
+dig.zjurl.cn
++.httpdns.volcengineapi.com
+dig.bdurl.net
 # 手机厂商
 +.httpdns.ocloud.heytapmobi.com
 +.httpdns.push.heytapmobi.com
 +.httpdns.browser.miui.com
 +.httpdns.ocloud.oppomobile.com
 +.httpdns.push.oppomobile.com
+resolver.msg.xiaomi.net
 # 其它 App 与云服务
 +.dotserver.douyucdn.cn
 +.dns.weibo.cn
@@ -60,15 +67,20 @@ httpdns.calorietech.com
 +.httpdns.cctv.com
 httpdns.immomo.com
 +.apidns.kwd.inkuai.com
+apidns-js.kwd.inkuai.com
 +.httpdns.kwd.inkuai.com
 +.dns.iqiyi.com
 +.doh.iqiyi.com
 +.dns.qiyipic.iqiyi.com
 +.dns.jd.com
 +.hdns.ksyun.com
-+.httpdns.volcengineapi.com
+dns2.q2cdn.com
+hd.xiaojukeji.com
 +.httpdns.gslb.yy.com
+httpdns-v6.gslb.yy.com
+union-httpdns.gslb.yy.com
 yuyin-httpdns.gslb.yy.com
+yyapp-httpdns.gslb.yy.com
 +.httpdns.zhihu.com
 +.httpdns.zybang.com
 +.doh.ptqy.gitv.tv

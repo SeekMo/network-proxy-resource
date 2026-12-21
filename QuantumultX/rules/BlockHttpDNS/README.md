@@ -14,25 +14,26 @@
 
 | 类型 | 数量(条) |
 | --- | --- |
-| HOST | 9 |
+| HOST | 20 |
 | HOST-SUFFIX | 49 |
-| IP-CIDR | 39 |
-| IP6-CIDR | 4 |
-| TOTAL | 101 |
+| IP-CIDR | 74 |
+| IP6-CIDR | 7 |
+| TOTAL | 150 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
 | 美团 | 6 | 美团 HTTPDNS，以及美团使用的腾讯云 DNSPod 解析接口 |
-| 腾讯 | 5 | 微信、酷狗与腾讯云 HTTPDNS（httpdns.pro） |
+| 腾讯 | 7 | 微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro） |
 | 阿里巴巴 | 5 | 阿里云 HTTPDNS 与淘宝系 App 的解析接口 |
 | 百度 | 5 | 百度与百度智能云 HTTPDNS |
 | 华为 | 6 | 华为云与华为终端云 HTTPDNS |
 | 网易 | 7 | 网易云音乐、LOFTER、网易云信等 HTTPDNS |
-| 手机厂商 | 5 | OPPO（HeyTap）与小米浏览器的 HTTPDNS |
-| 其它 App 与云服务 | 19 | 微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮，以及金山云、火山引擎等 HTTPDNS |
-| HTTPDNS 服务器 IP | 43 | 各家 HTTPDNS 服务器的 IPv4 / IPv6 地址，App 常直接用写死的 IP 请求 HTTPDNS |
+| 字节跳动 | 3 | 字节跳动 App 与火山引擎的 HTTPDNS |
+| 手机厂商 | 6 | OPPO（HeyTap）、小米浏览器与小米推送的 HTTPDNS |
+| 其它 App 与云服务 | 24 | 微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS |
+| HTTPDNS 服务器 IP | 81 | 各家 HTTPDNS 服务器的 IPv4 / IPv6 地址（其中多数为微信 HTTPDNS 在各地的地址），App 常直接用写死的 IP 请求 HTTPDNS |
 
 ## QuantumultX
 
@@ -61,7 +62,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 > [!CAUTION]
 > **规则顺序**
 >
-> - 本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，[AI](../AI/README.md) 及其它所有分流规则之前。[Tencent](../Tencent/README.md)、[Baidu](../Baidu/README.md)、[BiliBili](../BiliBili/README.md)、[China](../China/README.md) 规则覆盖了部分 HTTPDNS 域名与 IP，放在后面时这部分请求会被放行。
+> - 本规则放在 [LAN](../LAN/README.md)、[AdBlock](../AdBlock/README.md) 之后，[AI](../AI/README.md) 及其它所有分流规则之前。[Tencent](../Tencent/README.md)、[Baidu](../Baidu/README.md)、[BiliBili](../BiliBili/README.md)、[China](../China/README.md)、[Global](../Global/README.md) 规则覆盖了部分 HTTPDNS 域名与 IP，放在后面时这部分请求会被放行。
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `BlockHttpDNS`，引用时请务必通过 `force-policy` 指定为 `REJECT`。
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。
@@ -69,6 +70,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 - 本规则只拦截 HTTPDNS 查询，不影响 App 的正常访问。个别 App 改用系统 DNS 后，首次启动或加载可能稍慢。
 - 遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `IP-CIDR,202.90.110.46/32,DIRECT` 放行。
 - QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。
+- fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。
 
 ## 规则链接
 
@@ -136,3 +138,4 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/httpdns.list> |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list> |
 | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) | <https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list> |
+| [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | <https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockHTTPDNS.module> |
