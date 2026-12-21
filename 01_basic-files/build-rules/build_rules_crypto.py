@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 的加密货币规则，生成四个客户端的 CryptoCurrency 规则。
+"""同步 MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7、iab0x00 的加密货币规则，生成四个客户端的 CryptoCurrency 规则。
 
-四个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「其它」分组，便于发现后补进 GROUPS。
+五个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「其它」分组，便于发现后补进 GROUPS。
 EXCLUDE_SUFFIX 中的域名不收录（写明原因）；被其它关键词包含的关键词去掉；PROCESS-NAME 不收录。
 
 输出：
@@ -24,6 +24,7 @@ NAME = "CryptoCurrency"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 CryptoCurrency 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_category-cryptocurrency.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list",
+    "QuixoticHeart_crypto.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/crypto.list",
     "ACL4SSR_Crypto.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Crypto.list",
     "blackmatrix7_Cryptocurrency.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list",
     "iab0x00_Crypto.txt": "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Crypto.txt",
@@ -45,14 +46,14 @@ GROUPS = [
     ("Binance", r"binance|bnbstatic|bnapp|bntrace|bsappapi|bscdnweb|bmwweb|^ff(bbbdc6|e390)"),
     ("OKX", r"okx|okex|oklink|xlayer"),
     ("Bybit", r"bybit|^by(abcde|apis|apps|bdc6|cbe|csi|d3c3|mj)\.|bytick"),
-    ("火币与 HTX", r"huobi|^htx\.|hbabit|hbfile|heco"),
+    ("火币与 HTX", r"huobi|^htx\.|hbabit|hbfile|heco|huo\.xyz$"),
     ("Gate", r"^gate|gateio|gateapi|gatedata|gateimg"),
     ("其它交易所", r"coinbase|kraken|kucoin|bitfinex|bitstamp|bitmex|bitget|bingx|bithumb|upbit|coinone|korbit|bitflyer"
                r"|bitbank|btcbox|coincheck|mexc|poloniex|bittrex|bibox|deribit|^cex\.io$|^crypto\.com$|^gemini\.com$"
                r"|^ftx\.|^liquid\.com$|^zb\.|^aex\.com$|asproex|probit|^osl\.com$|backpack|lighter|hyperliquid|dydx"
                r"|saasexch|bitderiv|wsot2022|localbitcoins|paxful|bisq|bitsquare|bitquick|bestchange|stealthex"
                r"|guardarian|cryptomus|coingate|chippay|wisecoin|nexo|kurs\.expert|platov|payget|delets|ramon"
-               r"|onemoment|redotpay|fiat24|straitsx|polymarket"),
+               r"|onemoment|redotpay|fiat24|straitsx|polymarket|bitmart|coinex|pionex|biconomy|^hkd\.|mocortech"),
     ("钱包", r"metamask|metaswap|trustwallet|trezor|satoshilabs|onekey|safepal|tokenpocket|^token\.im$|phantom"
            r"|myetherwallet|jaxx|tronlink|walletconnect|web3modal|unisat|invity"),
     ("DeFi与NFT", r"uniswap|sushi|pancakeswap|curve\.fi|aave|compound|makerdao|1inch|synthetix|raydium|mdex|sunswap"
@@ -64,7 +65,7 @@ GROUPS = [
                  r"|bitnodes|ethernodes|cryptoid|cryptofees|fundingrates|digiconomist|cbeci|bitcoinvisuals|bitcoinity"
                  r"|coin\.dance|crypto51|watchtheburn|ethgasstation|masternodes|eosflare|eospark|eostracker|bloks"
                  r"|coinmap|cointrendz|thetie|bytetree|viewbase|nyctale|aimoon|1ml\.com|coinowo|debot|tradeblock"),
-    ("资讯与社区", r"coindesk|bitcoinmagazine|theblock|bitcointalk|magicians|ethfans|dropsearn|apy999|dcabtc"),
+    ("资讯与社区", r"coindesk|bitcoinmagazine|theblock|bitcointalk|magicians|ethfans|dropsearn|apy999|dcabtc|altcoinsbox"),
     ("矿池", r"f2pool|poolin|ethermine|ewapool"),
     ("公链与项目", r"bitcoin|ethereum|solana|avax|arbitrum|optimism|^base\.org$|blast|bnbchain|eos|tron|ripple|litecoin"
                r"|dogecoin|fantom|flare|filecoin|ipfs|lightning|acinq|zksync|taiko|coredao|bitlayer|megaeth|oasis"

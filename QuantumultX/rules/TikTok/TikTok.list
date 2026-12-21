@@ -1,9 +1,9 @@
 # NAME: TikTok
-# UPDATED: 2026-12-19
-# HOST: 7
-# HOST-SUFFIX: 47
+# UPDATED: 2026-12-21
+# HOST: 6
+# HOST-SUFFIX: 85
 # HOST-KEYWORD: 2
-# TOTAL: 56
+# TOTAL: 93
 # POLICY: TikTok（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 核心与生态
@@ -24,6 +24,10 @@ HOST-SUFFIX,tiktokmusic.app,TikTok
 HOST-SUFFIX,ttwebview.com,TikTok
 HOST-SUFFIX,musical.ly,TikTok
 HOST-SUFFIX,muscdn.com,TikTok
+HOST-SUFFIX,musically.ly,TikTok
+HOST-SUFFIX,tiktok.in,TikTok
+HOST-SUFFIX,tiktok.org,TikTok
+HOST-SUFFIX,ttapis.com,TikTok
 # CDN与静态资源
 HOST-SUFFIX,tiktokcdn.com,TikTok
 HOST-SUFFIX,tiktokcdn-us.com,TikTok
@@ -36,14 +40,35 @@ HOST-SUFFIX,ttwstatic.com,TikTok
 HOST-SUFFIX,tiktokstaticb.com,TikTok
 HOST-SUFFIX,ttoverseaus.net,TikTok
 HOST-SUFFIX,tiktokcdn.com.akamaized.net,TikTok
-HOST,p16-tiktokcdn-com.akamaized.net,TikTok
+HOST-SUFFIX,p16-tiktokcdn-com.akamaized.net,TikTok
 HOST-SUFFIX,tiktokcdn.com.edgesuite.net,TikTok
 HOST-SUFFIX,tiktokcdn-us.com.edgesuite.net,TikTok
 HOST-SUFFIX,tiktokv.com.edgekey.net,TikTok
 HOST-SUFFIX,tiktokv.com.edgesuite.net,TikTok
+HOST-SUFFIX,tiktokcdn-in.com,TikTok
+HOST-SUFFIX,tiktokcdn-eu.net,TikTok
+HOST-SUFFIX,tiktokcdn-com.akamaized.net,TikTok
+HOST-SUFFIX,v16-tiktokcdn-com.akamaized.net,TikTok
+HOST-SUFFIX,p16.hypstarcdn.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.atomile.com,TikTok
+HOST-SUFFIX,tiktokcdn-us.com.atomile.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.c.bytefcdn-oversea.com,TikTok
+HOST-SUFFIX,tiktokv.com.c.bytefcdn-oversea.com,TikTok
+HOST-SUFFIX,ttlivecdn.com.c.bytefcdn-oversea.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.c.bytefcdn-ttpeu.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.c.bytetcdn.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.c.worldfcdn.com,TikTok
+HOST-SUFFIX,tiktokv.com.c.worldfcdn.com,TikTok
+HOST-SUFFIX,ttlivecdn.com.c.worldfcdn.com,TikTok
+HOST-SUFFIX,tiktokcdn-us.com.c.worldfcdn2.com,TikTok
+HOST-SUFFIX,tiktokv.com.c.worldfcdn2.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.qlivecdn.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.rocket-cdn.com,TikTok
+HOST-SUFFIX,tiktokcdn.com.tlivepush.com,TikTok
 # TikTok Shop
 HOST-SUFFIX,tiktokshop.com,TikTok
 HOST-SUFFIX,tiktokglobalshopv.com,TikTok
+HOST-SUFFIX,tiktokglobalshop.com,TikTok
 # CapCut
 HOST-SUFFIX,capcut.com,TikTok
 HOST-SUFFIX,capcutapi.com,TikTok
@@ -61,6 +86,18 @@ HOST-SUFFIX,byteintlapi.com,TikTok
 HOST-SUFFIX,bytegecko-i18n.com,TikTok
 HOST,lf16-effectcdn.byteeffecttos-g.com,TikTok
 HOST,lf16-pkgcdn.pitaya-clientai.com,TikTok
+HOST-SUFFIX,sgsnssdk.com,TikTok
+HOST-SUFFIX,ttdns2.com,TikTok
+HOST-SUFFIX,ttoversea.net,TikTok
+HOST-SUFFIX,gts.byteoversea.net,TikTok
+HOST-SUFFIX,sgali3.l.byteoversea.net,TikTok
+HOST-SUFFIX,quic-tiktok-core-proxy-i18n-gcpva.byteoversea.net,TikTok
+HOST-SUFFIX,quic-tiktok-proxy-i18n-gcpva.byteoversea.net,TikTok
+HOST-SUFFIX,tiktok-lb-alisg.byteoversea.net,TikTok
+HOST-SUFFIX,tiktok-lb-maliva.byteoversea.net,TikTok
+HOST-SUFFIX,tiktok-platform-lb-alisg.byteoversea.net,TikTok
+HOST-SUFFIX,tiktok-platform-lb-maliva.byteoversea.net,TikTok
+HOST-SUFFIX,tiktok-lb-texas.useast5.byteoversea.net.byteigtm.com,TikTok
 # 统计与归因
 HOST,roovza-launches.appsflyersdk.com,TikTok
 HOST,roovza.inapps.appsflyersdk.com,TikTok

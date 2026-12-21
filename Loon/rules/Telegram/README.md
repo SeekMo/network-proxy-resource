@@ -7,19 +7,19 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Telegram |
-| 最后更新时间 | `2026-12-13` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Telegram.list](./Telegram.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN-SUFFIX | 29 |
+| DOMAIN-SUFFIX | 30 |
 | DOMAIN-KEYWORD | 1 |
-| IP-CIDR | 10 |
+| IP-CIDR | 11 |
 | IP-CIDR6 | 5 |
 | IP-ASN | 5 |
-| TOTAL | 50 |
+| TOTAL | 52 |
 
 ### 分类统计
 
@@ -29,8 +29,8 @@
 | Telegraph | 3 | Telegraph 文章发布平台及其短域名 |
 | CDN与文件 | 3 | Telegram 专用 CDN 与用户内容域名 |
 | Fragment与TON | 4 | Fragment 用户名与号码交易平台、TON 区块链及钱包接口、Telegram 内置钱包 Wallet |
-| 第三方客户端 | 4 | iMe、Swiftgram、Turrit、Nicegram 等第三方客户端 |
-| IP段 | 15 | Telegram 官方公布的 IPv4 / IPv6 段 |
+| 第三方客户端 | 5 | iMe、Swiftgram、Turrit、Nicegram 等第三方客户端 |
+| IP段 | 16 | Telegram 官方公布的 IPv4 / IPv6 段，以及注册在 Telegram 名下的 95.161.64.0/20、109.239.140.0/24 |
 | 自治系统 | 5 | Telegram Messenger Inc 自有 ASN |
 
 ## Loon
@@ -114,8 +114,9 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.list> |  |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/telegram.list> |  |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list> |  |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list> |  |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list> |  |
 | [Moli-X/Tool](https://github.com/Moli-X/Tool) | <https://raw.githubusercontent.com/Moli-X/Tool/X/Shadowrocket/Rules/Telegram.list> |  |
 | [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Telegram.txt> |  |

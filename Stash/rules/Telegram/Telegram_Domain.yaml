@@ -1,9 +1,9 @@
 # NAME: Telegram
-# UPDATED: 2026-12-13
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN-SUFFIX: 29
-# TOTAL: 29
+# DOMAIN-SUFFIX: 30
+# TOTAL: 30
 
 payload:
   # 核心与生态
@@ -40,3 +40,4 @@ payload:
   - '+.imem.app'
   - '+.swiftgram.app'
   - '+.iturrit.com'
+  - '+.nicegram.app'

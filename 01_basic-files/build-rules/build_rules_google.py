@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、Loyalsoldier、blackmatrix7 的 Google 规则，生成四个客户端的 Google 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 的 Google 规则，生成四个客户端的 Google 规则。
 
-五个来源全部参与合并去重，YouTube 相关域名不收录（另建 YouTube 规则）。整理时：
+六个来源全部参与合并去重（QuixoticHeart 只取域名，见 DOMAIN_ONLY），YouTube 相关域名不收录（另建 YouTube 规则）。整理时：
   - 单标签后缀（顶级域）只保留 Google 自有的品牌顶级域 BRAND_TLDS；LM-Firefly 的 Google Scholar 一节把
     au、tw、co 等国家顶级域写成了后缀，会匹配整个国家的网站，全部丢弃；
   - YouTube：任一段含 youtube 的域名，以及 YOUTUBE_DOMAINS 及其子域名；
@@ -29,8 +29,9 @@ NAME = "Google"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 Google 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_google.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/google.list",
-    "ACL4SSR_Google.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list",
+    "QuixoticHeart_google.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/google.list",
     "LM-Firefly_Google.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+    "ACL4SSR_Google.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list",
     "Loyalsoldier_google.txt": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt",
     "blackmatrix7_Google.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list",
 }
@@ -51,7 +52,16 @@ EXCLUDE_DOMAINS = {
     "oasisfeng.com",  # 第三方开发者 Oasis Feng 的个人站点，只保留 Loyalsoldier 收录的 gtm.oasisfeng.com（Google 跟踪代码）
     # 以下已收录在 AI/Google，避免与 AI 规则的策略冲突
     "deepmind.com", "gemma.ai", "g.ai", "ai.studio",
+    # 以下为 QuixoticHeart 收录、不属于 Google 的域名：日本、韩国的第三方网站（DNS 不在 Google），
+    # 以及名称仿冒 Google、DoubleClick 的第三方或未注册域名
+    "azabu-u.ac.jp", "couchcoaster.jp", "delivery.dmkt-sp.jp", "m-78.jp", "nichibenren.or.jp", "nicorette.co.kr",
+    "googleapi.club", "googleseo.life", "doubleclick-net.com", "doubleclicks.me",
+    "doubleclick1.xyz", "doubleclick2.xyz", "doubleclick3.xyz", "doubleclick4.xyz", "doubleclick5.xyz", "doubleclick6.xyz",
 }
+
+# 只采集域名、不采集 IP 段的来源：QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），
+# 包含 Google Cloud 客户使用的地址与 8.8.8.8 公共 DNS，会把托管在 Google Cloud 上的第三方网站一并匹配
+DOMAIN_ONLY = {"QuixoticHeart_google.list"}
 
 # 分组：(分组名, 精确列表或正则)，按顺序匹配，先命中先归类
 GROUPS = [
@@ -123,7 +133,7 @@ def build_groups(src_dir):
             elif t == "DOMAIN-KEYWORD":
                 if "youtube" not in v.lower():
                     keyword.append(v.lower())
-            elif t in ("IP-CIDR", "IP-CIDR6"):
+            elif t in ("IP-CIDR", "IP-CIDR6") and fname not in DOMAIN_ONLY:
                 n = ip.ip_network(v, strict=False)
                 if not any(n.version == y.version and n.subnet_of(y) for y in YOUTUBE_IPS):
                     (v4 if n.version == 4 else v6).append(n)

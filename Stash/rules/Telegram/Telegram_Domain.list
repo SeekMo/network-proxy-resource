@@ -1,9 +1,9 @@
 # NAME: Telegram
-# UPDATED: 2026-12-13
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
-# DOMAIN-SUFFIX: 29
-# TOTAL: 29
+# DOMAIN-SUFFIX: 30
+# TOTAL: 30
 
 # 核心与生态
 +.telegram.org
@@ -39,3 +39,4 @@
 +.imem.app
 +.swiftgram.app
 +.iturrit.com
++.nicegram.app

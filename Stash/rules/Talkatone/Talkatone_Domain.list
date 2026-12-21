@@ -1,9 +1,9 @@
 # NAME: Talkatone
-# UPDATED: 2026-12-20
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
-# DOMAIN-SUFFIX: 10
-# TOTAL: 10
+# DOMAIN-SUFFIX: 9
+# TOTAL: 9
 
 # 核心与官网
 +.tktn.at
@@ -17,5 +17,3 @@
 +.inner-active.mobi
 # IP定位
 +.ip-api.com
-# 其它依赖
-+.tenor.com

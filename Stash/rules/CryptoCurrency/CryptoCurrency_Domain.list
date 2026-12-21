@@ -1,10 +1,10 @@
 # NAME: CryptoCurrency
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 383
-# TOTAL: 392
+# DOMAIN-SUFFIX: 406
+# TOTAL: 415
 
 # 第三方托管子域名
 +.rp-static-apne1.s3.ap-northeast-1.amazonaws.com
@@ -24,6 +24,7 @@ d3r7nsslvs6aaf.cloudfront.net
 token-api.metaswap.codefi.network
 bybit.ada.support
 # Binance
++.bnappweb.academy
 +.binancezh.be
 +.binancezh.biz
 +.bnappweb.black
@@ -75,6 +76,7 @@ bybit.ada.support
 +.okx-dns.com
 +.okx-dns1.com
 +.okx-dns2.com
++.okex.org
 +.xlayer.tech
 # Bybit
 +.bybit.biz
@@ -112,10 +114,13 @@ bybit.ada.support
 +.huobi.ug
 +.huobiasia.vip
 +.huobi.ws
++.365huo.xyz
 # Gate
 +.gate.ac
 +.gate.com
 +.gateimg.com
++.gatetrace.com
++.gatexsecurity.com
 +.gate.io
 +.gateapi.io
 +.gateio.live
@@ -139,18 +144,24 @@ bybit.ada.support
 +.asproexapi.com
 +.bestchange.com
 +.bibox.com
++.biconomy.com
 +.bingx.com
 +.bitderiv.com
 +.bitfinex.com
 +.bitflyer.com
 +.bitget.com
++.bitgetapp.com
++.bitgetapps.com
++.bitgetimg.com
 +.bithumb.com
++.bitmart.com
 +.bitmex.com
 +.bittrex.com
 +.chippay.com
 +.coinbase.com
 +.coincheck.com
 +.coincheckup.com
++.coinex.com
 +.coingate.com
 +.coinonecore.com
 +.coinonecorp.com
@@ -161,6 +172,7 @@ bybit.ada.support
 +.ftx.com
 +.gemini.com
 +.guardarian.com
++.hkd.com
 +.kraken.com
 +.kucoin.com
 +.liquid.com
@@ -168,9 +180,11 @@ bybit.ada.support
 +.localbitcoinschain.com
 +.mexc.com
 +.mexcsensors.com
++.mocortech.com
 +.nexo.com
 +.osl.com
 +.paxful.com
++.pionex.com
 +.poloniex.com
 +.polymarket.com
 +.probit.com
@@ -185,6 +199,7 @@ bybit.ada.support
 +.dydx.exchange
 +.lighter.exchange
 +.kurs.expert
++.bitget.fit
 +.saasexch.info
 +.bisq.io
 +.bitsquare.io
@@ -198,6 +213,7 @@ bybit.ada.support
 +.coinone.co.kr
 +.korbit.co.kr
 +.zb.live
++.hkd.mobi
 +.ramon.money
 +.bestchange.net
 +.bitstamp.net
@@ -303,6 +319,7 @@ bybit.ada.support
 +.cryptocompare.com
 +.cryptoquant.com
 +.dovemetrics.com
++.dune.com
 +.duneanalytics.com
 +.bitnodes.earn.com
 +.eospark.com
@@ -328,6 +345,7 @@ bybit.ada.support
 +.eostracker.io
 +.etherscan.io
 +.nyctale.io
++.solscan.io
 +.thetie.io
 +.zkscan.io
 +.blockchair.net
@@ -342,6 +360,7 @@ bybit.ada.support
 +.fundingrates.xyz
 # 资讯与社区
 +.theblock.co
++.altcoinsbox.com
 +.apy999.com
 +.bitcoinmagazine.com
 +.coindesk.com
@@ -410,5 +429,9 @@ bybit.ada.support
 +.taiko.xyz
 # 其它
 +.yingwangtech.cloud
++.gotoda.co
++.bb-os.com
 +.cyberx.com
++.greentreeone.com
++.panpno.com
 +.chainbroker.io

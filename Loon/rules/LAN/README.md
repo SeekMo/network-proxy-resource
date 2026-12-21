@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | LAN |
-| 最后更新时间 | `2026-12-16` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [LAN.list](./LAN.list) |
 
 ## 规则统计
@@ -17,8 +17,8 @@
 | DOMAIN | 11 |
 | DOMAIN-SUFFIX | 126 |
 | IP-CIDR | 14 |
-| IP-CIDR6 | 8 |
-| TOTAL | 159 |
+| IP-CIDR6 | 10 |
+| TOTAL | 161 |
 
 ### 分类统计
 
@@ -30,7 +30,7 @@
 | 内网直连服务 | 2 | Plex 媒体服务器直连域名、Tailscale MagicDNS 域名 |
 | 反向解析 | 97 | 私有与保留地址的 in-addr.arpa / ip6.arpa 反向解析域名 |
 | IPv4 | 14 | 私有网络、回环、链路本地、运营商级 NAT、文档示例、基准测试、组播与保留地址 |
-| IPv6 | 8 | 回环与未指定地址、唯一本地地址、链路本地、组播、文档示例与丢弃前缀 |
+| IPv6 | 10 | 回环与未指定地址、唯一本地地址、链路本地、组播、文档示例与丢弃前缀 |
 
 ## Loon
 
@@ -52,6 +52,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 
 - `LAN.list` 中的 IP 类规则已带 `no-resolve`，不会因匹配 IP 规则而额外触发 DNS 解析。
 - 本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。
+- 部分规则仓库把 `192.31.196.0/24`、`192.52.193.0/24`（AS112、AMT）、`2620:4f:8000::/48`、NAT64 前缀 `64:ff9b::/96` 与整个 `2001::/23` 也写进局域网规则。前几段在 IANA 登记表中可全局路由，NAT64 前缀承载的是转换后的公网 IPv4 流量，`2001::/23` 中也有可全局路由的子段，本规则都不收录，只收其中的 `2001:2::/48`。
 
 ## 规则链接
 
@@ -118,7 +119,8 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | --- | --- | --- |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | <https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt> | 仅参考，未采集 |
 | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/private.txt> | 仅参考，未采集 |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list> | 仅参考，未采集 |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/private.list> | 仅参考，未采集 |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list> | 仅参考，未采集 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list> | 仅参考，未采集 |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list> | 仅参考，未采集 |
 | IANA 特殊用途地址登记表 | <https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml><br><https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml> | 用于核对 IP 段，未采集 |

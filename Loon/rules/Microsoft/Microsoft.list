@@ -1,9 +1,9 @@
 # NAME: Microsoft
-# UPDATED: 2026-12-20
+# UPDATED: 2026-12-21
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 704
+# DOMAIN-SUFFIX: 705
 # DOMAIN-KEYWORD: 4
-# TOTAL: 710
+# TOTAL: 711
 
 # 第三方CDN托管
 DOMAIN-SUFFIX,vip5.afdorigin-prod-am02.afdogw.com
@@ -199,6 +199,7 @@ DOMAIN-SUFFIX,onedrive.com
 DOMAIN-SUFFIX,onenote.com
 DOMAIN-SUFFIX,outlook.com
 DOMAIN-SUFFIX,outlookmobile.com
+DOMAIN-SUFFIX,powerapps.com
 DOMAIN-SUFFIX,powerautomate.com
 DOMAIN-SUFFIX,powerbi.com
 DOMAIN-SUFFIX,renovacionoffice.com
@@ -724,7 +725,7 @@ DOMAIN-SUFFIX,nxta.org
 DOMAIN-SUFFIX,imaginecup.pl
 DOMAIN-SUFFIX,kidgrid.tv
 # 关键词
-DOMAIN-KEYWORD,microsoft
 DOMAIN-KEYWORD,1drv
 DOMAIN-KEYWORD,onedrive
 DOMAIN-KEYWORD,skydrive
+DOMAIN-KEYWORD,microsoft

@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Microsoft |
-| 最后更新时间 | `2026-12-20` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Microsoft.list](./Microsoft.list) |
 
 ## 规则统计
@@ -15,9 +15,9 @@
 | 类型 | 数量(条) |
 | --- | --- |
 | HOST | 2 |
-| HOST-SUFFIX | 704 |
+| HOST-SUFFIX | 705 |
 | HOST-KEYWORD | 4 |
-| TOTAL | 710 |
+| TOTAL | 711 |
 
 ### 分类统计
 
@@ -28,7 +28,7 @@
 | 广告与统计 | 14 | Microsoft Advertising（Bing Ads）、Clarity、Application Insights、遥测上报等 |
 | 账号与认证 | 40 | Microsoft 账户（live.com）、Entra ID（microsoftonline.com、msauth）、证书与 OCSP 等 |
 | Xbox与游戏 | 53 | Xbox、Game Pass、PlayFab、Minecraft、Mojang、Bethesda 等游戏业务 |
-| Office与Microsoft 365 | 86 | Office、Outlook、Hotmail、OneDrive、SharePoint、Teams、Skype、Yammer、Dynamics、Power Platform 等 |
+| Office与Microsoft 365 | 87 | Office、Outlook、Hotmail、OneDrive、SharePoint、Teams、Skype、Yammer、Dynamics、Power Platform 等 |
 | Azure云服务 | 149 | Azure 公有云、Azure 中国（世纪互联）与 Azure 上的网站、存储、CDN 域名 |
 | Bing与MSN | 75 | Bing 搜索、MSN、Microsoft Start、Microsoft 翻译、微软小冰、Cortana 等 |
 | Windows与系统服务 | 51 | Windows、Windows 更新、Edge、网络连通性检测、Surface、Microsoft Store、aka.ms 短链等 |
@@ -139,5 +139,6 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/microsoft.list> |  |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Microsoft.list> |  |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list> |  |

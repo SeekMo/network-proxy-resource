@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 Microsoft 规则，生成四个客户端的 Microsoft 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 的 Microsoft 规则，生成四个客户端的 Microsoft 规则。
 
-三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「收购、活动与其它」分组。
+四个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「收购、活动与其它」分组。
 EXCLUDE_SUFFIX 中的域名（含子域名）不收录，EXCLUDE_DOMAINS 只排除该条目本身（均写明原因）；
 单标签后缀只保留 Microsoft 品牌顶级域 BRAND_TLDS。
 GitHub 与 npm 已拆分为单独的 GitHub 规则，按 build_rules_github.is_github() 排除。USER-AGENT 不收录。来源中没有 IP 段。
@@ -27,6 +27,7 @@ NAME = "Microsoft"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 Microsoft 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_microsoft.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list",
+    "QuixoticHeart_microsoft.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/microsoft.list",
     "LM-Firefly_Microsoft.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Microsoft.list",
     "blackmatrix7_Microsoft.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list",
 }

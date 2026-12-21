@@ -1,9 +1,10 @@
 # NAME: Google
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN-SUFFIX: 715
-# TOTAL: 715
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 716
+# TOTAL: 717
 
 payload:
   # 核心与账号
@@ -56,6 +57,7 @@ payload:
   - '+.abc.xyz'
   # 广告与统计
   - '+.doubleclick.cn'
+  - '+.googleadsserving.cn'
   - '+.admeld.com'
   - '+.admob.com'
   - '+.admob-cn.com'
@@ -73,11 +75,13 @@ payload:
   - '+.clickserve.cc-dt.com'
   - '+.www.destinationurl.com'
   - '+.doubleclick.com'
+  - '+.doubleclickbygoogle.com'
   - '+.google-analytics.com'
   - '+.google-analytics-cn.com'
   - '+.google-syndication.com'
   - '+.googleadapis.com'
-  - '+.clickserver.googleads.com'
+  - '+.googleads.com'
+  - '+.googleads-cn.com'
   - '+.googleadservices.com'
   - '+.googleadservices-cn.com'
   - '+.googleanalytics.com'
@@ -214,6 +218,7 @@ payload:
   - '+.google.cm'
   - '+.blogspot.com.co'
   - '+.google.com.co'
+  - '+.google.co'
   - '+.google.co.cr'
   - '+.google.com.cu'
   - '+.blogspot.cv'
@@ -512,17 +517,14 @@ payload:
   - '+.whatbrowser.org'
   - '+.fastlane.tools'
   # 硬件与子公司
-  - '+.calicolabs.com'
   - '+.capitalg.com'
   - '+.chromebook.com'
   - '+.chromecast.com'
   - '+.chroniclesec.com'
   - '+.fitbit.com'
-  - '+.gfiber.com'
   - '+.googlefiber.com'
   - '+.googleventures.com'
   - '+.gv.com'
-  - '+.isomorphiclabs.com'
   - '+.nest.com'
   - '+.neverware.com'
   - '+.projectara.com'
@@ -533,10 +535,8 @@ payload:
   - '+.verilystudywatch.com'
   - '+.waymo.com'
   - '+.waze.com'
-  - '+.wing.com'
   - '+.x.company'
   - '+.googlefiber.net'
-  - '+.webpass.net'
   - '+.studywatchbyverily.org'
   - '+.verilystudywatch.org'
   - '+.chronicle.security'
@@ -588,6 +588,7 @@ payload:
   - '+.digisfera.com'
   - '+.digitalattackmap.com'
   - '+.episodic.com'
+  - 'google-ohttp-relay-safebrowsing.fastly-edge.com'
   - '+.fflick.com'
   - '+.financeleadsonline.com'
   - '+.foofle.com'
@@ -609,6 +610,7 @@ payload:
   - '+.googlefinland.com'
   - '+.googlemashups.com'
   - '+.googlepagecreator.com'
+  - '+.badad.googleplex.com'
   - '+.googleplus.com'
   - '+.googlesverige.com'
   - '+.googlr.com'
@@ -662,6 +664,7 @@ payload:
   - '+.stxmosquito.com'
   - '+.stxmosquitoproject.com'
   - '+.synergyse.com'
+  - '+.tenor.com'
   - '+.thecleversense.com'
   - '+.thinkquarterly.com'
   - '+.thinkwithgoogle.com'

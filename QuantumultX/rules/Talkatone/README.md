@@ -7,16 +7,16 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Talkatone |
-| 最后更新时间 | `2026-12-20` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Talkatone.list](./Talkatone.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| HOST-SUFFIX | 10 |
+| HOST-SUFFIX | 9 |
 | IP-CIDR | 5 |
-| TOTAL | 15 |
+| TOTAL | 14 |
 
 ### 分类统计
 
@@ -25,7 +25,6 @@
 | 核心与官网 | 3 | talkatone.com 与短链 tktn.at、tktn.be |
 | 广告与统计 | 5 | App 内广告与归因统计：AdAdvisor（agkn.com）、InMobi、Kochava、MobileFuse、Inneractive（inner-active.mobi） |
 | IP定位 | 1 | ip-api.com IP 地理定位服务 |
-| 其它依赖 | 1 | GIF 服务 tenor.com |
 | IP段 | 5 | Talkatone 服务器所在托管商的 IPv4 段 |
 
 ## QuantumultX
@@ -62,9 +61,10 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。
 - QuantumultX 会先匹配域名规则，命中即走对应策略，不做 DNS 解析。只有域名规则全部未命中、轮到 `ip-cidr` / `geoip` 等 IP 规则时，才会解析出真实 IP 再匹配。本文件中域名规则排在 IP 规则之前，Talkatone 相关域名请求会先命中域名规则，不会走到 IP 规则。IP 段主要用于匹配直接以 IP 发起的连接。
 - 本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。
-- 来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。
+- 来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。
 - [AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。
 - 来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。
+- 来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。
 - IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。
 
 ## 规则链接
@@ -131,4 +131,5 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/talkatone.list> |  |
 | [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Talkatone.txt> |  |

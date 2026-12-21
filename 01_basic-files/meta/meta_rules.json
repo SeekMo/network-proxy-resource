@@ -7,7 +7,7 @@
       "CDN与文件": "Telegram 专用 CDN 与用户内容域名",
       "Fragment与TON": "Fragment 用户名与号码交易平台、TON 区块链及钱包接口、Telegram 内置钱包 Wallet",
       "第三方客户端": "iMe、Swiftgram、Turrit、Nicegram 等第三方客户端",
-      "IP段": "Telegram 官方公布的 IPv4 / IPv6 段",
+      "IP段": "Telegram 官方公布的 IPv4 / IPv6 段，以及注册在 Telegram 名下的 95.161.64.0/20、109.239.140.0/24",
       "自治系统": "Telegram Messenger Inc 自有 ASN"
     },
     "sources": [
@@ -20,10 +20,10 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名与 IP 段参考",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "补充 nicegram.app 与 Telegram 名下的 109.239.140.0/24；5.28.192.0/18 不属于 Telegram、tgstat.com 为第三方统计网站，不收录",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/telegram.list"
         ]
       },
       {
@@ -31,6 +31,13 @@
         "usage": "域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list"
         ]
       },
       {
@@ -89,7 +96,7 @@
     ],
     "notes": {
       "Stash": [
-        "`domain` / `ipcidr` 类型规则集不支持关键字与 ASN 匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,nicegram` 与 5 条 `IP-ASN`。Telegram 的 IP 段已完整收录在 `Telegram_IP` 中。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD, nicegram, Telegram`。"
+        "`domain` / `ipcidr` 类型规则集不支持关键字与 ASN 匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,nicegram` 与 5 条 `IP-ASN`（Nicegram 官网与接口已由 `nicegram.app` 覆盖）。Telegram 的 IP 段已完整收录在 `Telegram_IP` 中。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD, nicegram, Telegram`。"
       ]
     }
   },
@@ -228,10 +235,10 @@
     "description": "TikTok 国际版相关服务的分流规则，覆盖 TikTok 主站与接口、CDN 与静态资源、TikTok Shop、CapCut，以及 TikTok 使用的字节跳动海外基础服务与归因统计域名。由 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的规则合并去重，不含抖音等国内服务，抖音中国大陆版见 DouYin 规则。",
     "groups": {
       "核心与生态": "tiktok.com、接口域名、TikTok Minis、TikTok Music，以及原 Musical.ly 域名",
-      "CDN与静态资源": "TikTok 专用 CDN，以及在 Akamai 上的 CNAME 域名",
+      "CDN与静态资源": "TikTok 专用 CDN，以及在 Akamai、bytefcdn、worldfcdn 等 CDN 服务商上的 CNAME 域名",
       "TikTok Shop": "TikTok 电商平台",
       "CapCut": "字节跳动海外版剪辑工具 CapCut（剪映国际版）",
-      "字节跳动海外服务": "TikTok 依赖的字节跳动海外存储、图片、接口与特效资源",
+      "字节跳动海外服务": "TikTok 依赖的字节跳动海外存储、图片、接口、特效资源与负载均衡",
       "统计与归因": "TikTok 使用的 AppsFlyer 归因统计子域名",
       "关键词": "域名中包含 tiktok、musical.ly 的请求"
     },
@@ -244,10 +251,10 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名与关键词参考",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "补充 TikTok 海外 CDN、负载均衡与直播域名；混入的 pstatp.com、byteimg.com 等字节跳动国内 CDN 与腾讯云直播 CDN 不收录",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/tiktok.list"
         ]
       },
       {
@@ -255,6 +262,13 @@
         "usage": "域名与关键词参考，PROCESS-NAME、USER-AGENT 不收录",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/TikTok.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与关键词参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list"
         ]
       },
       {
@@ -272,23 +286,27 @@
       "Shadowrocket": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
         "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
-        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
+        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。",
+        "QuixoticHeart 还收录了 `pstatp.com`、`byteimg.com`、`bytedance.com`、`byteglb.com` 下的子域名（含抖音火山版直播流），以及 `musemuse.cn`、腾讯云直播 CDN `tlivecdn.com`。这些是字节跳动、腾讯在国内使用的域名，已收录在 [DouYin](../DouYin/README.md)、[China](../China/README.md)，本规则不收录，避免国内流量被代理。"
       ],
       "Loon": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
         "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
-        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
+        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。",
+        "QuixoticHeart 还收录了 `pstatp.com`、`byteimg.com`、`bytedance.com`、`byteglb.com` 下的子域名（含抖音火山版直播流），以及 `musemuse.cn`、腾讯云直播 CDN `tlivecdn.com`。这些是字节跳动、腾讯在国内使用的域名，已收录在 [DouYin](../DouYin/README.md)、[China](../China/README.md)，本规则不收录，避免国内流量被代理。"
       ],
       "QuantumultX": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
         "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
-        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。"
+        "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。",
+        "QuixoticHeart 还收录了 `pstatp.com`、`byteimg.com`、`bytedance.com`、`byteglb.com` 下的子域名（含抖音火山版直播流），以及 `musemuse.cn`、腾讯云直播 CDN `tlivecdn.com`。这些是字节跳动、腾讯在国内使用的域名，已收录在 [DouYin](../DouYin/README.md)、[China](../China/README.md)，本规则不收录，避免国内流量被代理。"
       ],
       "Stash": [
         "来源中的 `snssdk.com`、`bytedapm.com` 同时被今日头条、抖音等国内 App 使用，已收录在 [China](../China/README.md) 中，本规则不收录，避免国内流量被代理。`trae.ai`、`marscode.com` 属于字节跳动的 AI 编程工具 Trae，已收录在 [AI/Others](../AI/Others/README.md) 中。",
         "抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。",
         "China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。",
-        "来源中没有 IP 段，Stash 版本只有 `TikTok_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,tiktok` 与 `DOMAIN-KEYWORD,musical.ly`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,tiktok,TikTok`。"
+        "来源中没有 IP 段，Stash 版本只有 `TikTok_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,tiktok` 与 `DOMAIN-KEYWORD,musical.ly`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,tiktok,TikTok`。",
+        "QuixoticHeart 还收录了 `pstatp.com`、`byteimg.com`、`bytedance.com`、`byteglb.com` 下的子域名（含抖音火山版直播流），以及 `musemuse.cn`、腾讯云直播 CDN `tlivecdn.com`。这些是字节跳动、腾讯在国内使用的域名，已收录在 [DouYin](../DouYin/README.md)、[China](../China/README.md)，本规则不收录，避免国内流量被代理。"
       ]
     }
   },
@@ -315,17 +333,25 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名、关键词与 IP 段参考",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "只采集域名；IP 段为 Google 全部 ASN 公告段，含 Google Cloud 客户地址，不采集。混入的日韩第三方网站与仿冒域名写在 EXCLUDE_DOMAINS",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list"
-        ]
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/google.list"
+        ],
+        "note": "只采集域名，IP 段未采集"
       },
       {
         "name": "LM-Firefly/Rules",
         "usage": "域名与 IP 段参考，Google Scholar 一节误写的国家顶级域、PROCESS-NAME、DOMAIN-REGEX 不收录",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名、关键词与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list"
         ]
       },
       {
@@ -351,26 +377,30 @@
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
+        "QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），包含 Google Cloud 客户使用的地址与 `8.8.8.8` 公共 DNS，会把托管在 Google Cloud 上的第三方网站也归到本规则，因此只采集它的域名。它混入的日本、韩国第三方网站（如 `nichibenren.or.jp`）与 `doubleclick1.xyz` 等仿冒域名也不收录。"
       ],
       "Loon": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
+        "QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），包含 Google Cloud 客户使用的地址与 `8.8.8.8` 公共 DNS，会把托管在 Google Cloud 上的第三方网站也归到本规则，因此只采集它的域名。它混入的日本、韩国第三方网站（如 `nichibenren.or.jp`）与 `doubleclick1.xyz` 等仿冒域名也不收录。"
       ],
       "QuantumultX": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
-        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。"
+        "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
+        "QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），包含 Google Cloud 客户使用的地址与 `8.8.8.8` 公共 DNS，会把托管在 Google Cloud 上的第三方网站也归到本规则，因此只采集它的域名。它混入的日本、韩国第三方网站（如 `nichibenren.or.jp`）与 `doubleclick1.xyz` 等仿冒域名也不收录。"
       ],
       "Stash": [
         "本规则不收录 YouTube 相关域名与 IP 段（`youtube.com`、`youtu.be`、`ytimg.com`、`googlevideo.com` 等），由 [YouTube](../YouTube/README.md) 规则提供。但 `googleapis.com`、`google.com` 等后缀与关键词 `google` 仍会匹配到 `youtubei.googleapis.com` 这类 YouTube 接口，`ggpht.com` 也同时承载 YouTube 头像与缩略图，使用 YouTube 规则时应放在本规则之前。",
         "部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。",
         "本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。",
         "本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。",
-        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,google` 等 5 条关键词规则。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,google,Google`。"
+        "`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,google` 等 5 条关键词规则。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,google,Google`。",
+        "QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），包含 Google Cloud 客户使用的地址与 `8.8.8.8` 公共 DNS，会把托管在 Google Cloud 上的第三方网站也归到本规则，因此只采集它的域名。它混入的日本、韩国第三方网站（如 `nichibenren.or.jp`）与 `doubleclick1.xyz` 等仿冒域名也不收录。"
       ]
     }
   },
@@ -394,10 +424,10 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名与关键词参考",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "YouTube 域名参考；其中 ggpht.com、ggpht.cn 为 Google 其它服务共用，按 SHARED_SUFFIX 留在 Google 规则",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/youtube.list"
         ]
       },
       {
@@ -405,6 +435,13 @@
         "usage": "域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与关键词参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list"
         ]
       },
       {
@@ -447,7 +484,7 @@
       "Bybit": "Bybit 主站、接口与 CDN 域名",
       "火币与 HTX": "火币 / HTX 与 HECO 链",
       "Gate": "Gate.io 主站、接口与静态资源",
-      "其它交易所": "Coinbase、Kraken、KuCoin、Bitget、MEXC、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场",
+      "其它交易所": "Coinbase、Kraken、KuCoin、Bitget、MEXC、BitMart、CoinEx、Pionex、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场",
       "钱包": "MetaMask、Trust Wallet、Trezor、OneKey、SafePal、imToken、Phantom、TronLink、WalletConnect 等",
       "DeFi与NFT": "Uniswap、PancakeSwap、Aave、Curve、1inch 等 DeFi 协议，OpenSea 等 NFT 平台与 DeFi 数据看板",
       "区块浏览器与数据": "Etherscan、BscScan 等区块浏览器，CoinGecko、CoinMarketCap、Glassnode、Dune、DefiLlama 等行情与链上数据",
@@ -463,6 +500,13 @@
         "usage": "域名参考（geosite category-cryptocurrency）",
         "urls": [
           "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list"
+        ]
+      },
+      {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "交易所、钱包与区块链工具域名，补充 Bitget、BitMart、CoinEx、Pionex 等交易所及 MEXC、火币的备用域名；PROCESS-NAME 不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/crypto.list"
         ]
       },
       {
@@ -693,6 +737,13 @@
         ]
       },
       {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "Microsoft 域名参考，补充 powerapps.com；GitHub 与 npm 按 is_github() 排除",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/microsoft.list"
+        ]
+      },
+      {
         "name": "LM-Firefly/Rules",
         "usage": "域名参考",
         "urls": [
@@ -835,6 +886,13 @@
         ]
       },
       {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "PayPal 域名参考（目前条目均已被其它来源覆盖）",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/paypal.list"
+        ]
+      },
+      {
         "name": "LM-Firefly/Rules",
         "usage": "域名参考",
         "urls": [
@@ -882,7 +940,6 @@
       "核心与官网": "talkatone.com 与短链 tktn.at、tktn.be",
       "广告与统计": "App 内广告与归因统计：AdAdvisor（agkn.com）、InMobi、Kochava、MobileFuse、Inneractive（inner-active.mobi）",
       "IP定位": "ip-api.com IP 地理定位服务",
-      "其它依赖": "GIF 服务 tenor.com",
       "IP段": "Talkatone 服务器所在托管商的 IPv4 段"
     },
     "sources": [
@@ -891,6 +948,13 @@
         "usage": "域名参考（geosite）",
         "urls": [
           "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.list"
+        ]
+      },
+      {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "Talkatone 域名与 IP 段参考，混入的 crashlytics.com（Google Firebase）不收录",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/talkatone.list"
         ]
       },
       {
@@ -908,30 +972,34 @@
     "notes": {
       "Shadowrocket": [
         "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
-        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
         "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
         "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。",
         "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
       ],
       "Loon": [
         "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
-        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
         "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
         "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。",
         "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
       ],
       "QuantumultX": [
         "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
-        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
         "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
         "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。",
         "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
       ],
       "Stash": [
         "本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。",
-        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）、IP 定位 `ip-api.com` 与 GIF 服务 `tenor.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
+        "来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。",
         "[AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。",
         "来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。",
+        "来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。",
         "IP 段为 Talkatone 服务器所在托管商（EGIHosting、Internap）的 /24 段，只收录这几个段，不收录托管商的整个 ASN，避免误伤同一托管商的其它网站。"
       ]
     }
@@ -957,10 +1025,10 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名参考，去掉混入的快手域名",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "抖音专用规则，全部收录（目前条目均已被其它来源覆盖）",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/douyin.list"
         ]
       },
       {
@@ -968,6 +1036,13 @@
         "usage": "域名参考，只取字节跳动基础服务、抖音、火山、今日头条、西瓜视频分段（基础服务段按 LM_BASE_ALLOW / LM_BASE_DENY 过滤，扩充前已收录的写在 LM_BASE_KEEP），IP-CIDR、PROCESS-NAME、USER-AGENT 不收录",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/ByteDance.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名参考，去掉混入的快手域名",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list"
         ]
       },
       {
@@ -1578,16 +1653,20 @@
     ],
     "notes": {
       "Shadowrocket": [
-        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。",
+        "部分规则仓库把 `192.31.196.0/24`、`192.52.193.0/24`（AS112、AMT）、`2620:4f:8000::/48`、NAT64 前缀 `64:ff9b::/96` 与整个 `2001::/23` 也写进局域网规则。前几段在 IANA 登记表中可全局路由，NAT64 前缀承载的是转换后的公网 IPv4 流量，`2001::/23` 中也有可全局路由的子段，本规则都不收录，只收其中的 `2001:2::/48`。"
       ],
       "QuantumultX": [
-        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。",
+        "部分规则仓库把 `192.31.196.0/24`、`192.52.193.0/24`（AS112、AMT）、`2620:4f:8000::/48`、NAT64 前缀 `64:ff9b::/96` 与整个 `2001::/23` 也写进局域网规则。前几段在 IANA 登记表中可全局路由，NAT64 前缀承载的是转换后的公网 IPv4 流量，`2001::/23` 中也有可全局路由的子段，本规则都不收录，只收其中的 `2001:2::/48`。"
       ],
       "Loon": [
-        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。",
+        "部分规则仓库把 `192.31.196.0/24`、`192.52.193.0/24`（AS112、AMT）、`2620:4f:8000::/48`、NAT64 前缀 `64:ff9b::/96` 与整个 `2001::/23` 也写进局域网规则。前几段在 IANA 登记表中可全局路由，NAT64 前缀承载的是转换后的公网 IPv4 流量，`2001::/23` 中也有可全局路由的子段，本规则都不收录，只收其中的 `2001:2::/48`。"
       ],
       "Stash": [
-        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。"
+        "本规则用于让局域网、本机回环与保留地址的请求直连，策略固定为 `DIRECT`，请放在其它分流规则之前。",
+        "部分规则仓库把 `192.31.196.0/24`、`192.52.193.0/24`（AS112、AMT）、`2620:4f:8000::/48`、NAT64 前缀 `64:ff9b::/96` 与整个 `2001::/23` 也写进局域网规则。前几段在 IANA 登记表中可全局路由，NAT64 前缀承载的是转换后的公网 IPv4 流量，`2001::/23` 中也有可全局路由的子段，本规则都不收录，只收其中的 `2001:2::/48`。"
       ]
     },
     "sources": [
@@ -1608,10 +1687,10 @@
         "note": "仅参考，未采集"
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "域名与 IP 段参考",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "局域网域名与 IP 段参考，按 IANA 登记表核对后只补充了 2001:2::/48",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/private.list"
         ],
         "note": "仅参考，未采集"
       },
@@ -1620,6 +1699,14 @@
         "usage": "RFC 保留域名、反向解析域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list"
+        ],
+        "note": "仅参考，未采集"
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "域名与 IP 段参考",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
         ],
         "note": "仅参考，未采集"
       },
@@ -1788,6 +1875,14 @@
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/proxy.list"
+        ],
+        "note": "仅参考，未采集"
+      },
+      {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "仅列为参考，未合并",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/proxy.list"
         ],
         "note": "仅参考，未采集"
       },

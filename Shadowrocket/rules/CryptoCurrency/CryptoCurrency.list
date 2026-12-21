@@ -1,9 +1,9 @@
 # NAME: CryptoCurrency
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 383
+# DOMAIN-SUFFIX: 406
 # DOMAIN-KEYWORD: 4
-# TOTAL: 396
+# TOTAL: 419
 
 # 第三方托管子域名
 DOMAIN-SUFFIX,rp-static-apne1.s3.ap-northeast-1.amazonaws.com
@@ -23,6 +23,7 @@ DOMAIN,d3r7nsslvs6aaf.cloudfront.net
 DOMAIN,token-api.metaswap.codefi.network
 DOMAIN,bybit.ada.support
 # Binance
+DOMAIN-SUFFIX,bnappweb.academy
 DOMAIN-SUFFIX,binancezh.be
 DOMAIN-SUFFIX,binancezh.biz
 DOMAIN-SUFFIX,bnappweb.black
@@ -74,6 +75,7 @@ DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,okex.org
 DOMAIN-SUFFIX,xlayer.tech
 # Bybit
 DOMAIN-SUFFIX,bybit.biz
@@ -111,10 +113,13 @@ DOMAIN-SUFFIX,huobi.sc
 DOMAIN-SUFFIX,huobi.ug
 DOMAIN-SUFFIX,huobiasia.vip
 DOMAIN-SUFFIX,huobi.ws
+DOMAIN-SUFFIX,365huo.xyz
 # Gate
 DOMAIN-SUFFIX,gate.ac
 DOMAIN-SUFFIX,gate.com
 DOMAIN-SUFFIX,gateimg.com
+DOMAIN-SUFFIX,gatetrace.com
+DOMAIN-SUFFIX,gatexsecurity.com
 DOMAIN-SUFFIX,gate.io
 DOMAIN-SUFFIX,gateapi.io
 DOMAIN-SUFFIX,gateio.live
@@ -138,18 +143,24 @@ DOMAIN-SUFFIX,asproex.com
 DOMAIN-SUFFIX,asproexapi.com
 DOMAIN-SUFFIX,bestchange.com
 DOMAIN-SUFFIX,bibox.com
+DOMAIN-SUFFIX,biconomy.com
 DOMAIN-SUFFIX,bingx.com
 DOMAIN-SUFFIX,bitderiv.com
 DOMAIN-SUFFIX,bitfinex.com
 DOMAIN-SUFFIX,bitflyer.com
 DOMAIN-SUFFIX,bitget.com
+DOMAIN-SUFFIX,bitgetapp.com
+DOMAIN-SUFFIX,bitgetapps.com
+DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bithumb.com
+DOMAIN-SUFFIX,bitmart.com
 DOMAIN-SUFFIX,bitmex.com
 DOMAIN-SUFFIX,bittrex.com
 DOMAIN-SUFFIX,chippay.com
 DOMAIN-SUFFIX,coinbase.com
 DOMAIN-SUFFIX,coincheck.com
 DOMAIN-SUFFIX,coincheckup.com
+DOMAIN-SUFFIX,coinex.com
 DOMAIN-SUFFIX,coingate.com
 DOMAIN-SUFFIX,coinonecore.com
 DOMAIN-SUFFIX,coinonecorp.com
@@ -160,6 +171,7 @@ DOMAIN-SUFFIX,fiat24.com
 DOMAIN-SUFFIX,ftx.com
 DOMAIN-SUFFIX,gemini.com
 DOMAIN-SUFFIX,guardarian.com
+DOMAIN-SUFFIX,hkd.com
 DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,kucoin.com
 DOMAIN-SUFFIX,liquid.com
@@ -167,9 +179,11 @@ DOMAIN-SUFFIX,localbitcoins.com
 DOMAIN-SUFFIX,localbitcoinschain.com
 DOMAIN-SUFFIX,mexc.com
 DOMAIN-SUFFIX,mexcsensors.com
+DOMAIN-SUFFIX,mocortech.com
 DOMAIN-SUFFIX,nexo.com
 DOMAIN-SUFFIX,osl.com
 DOMAIN-SUFFIX,paxful.com
+DOMAIN-SUFFIX,pionex.com
 DOMAIN-SUFFIX,poloniex.com
 DOMAIN-SUFFIX,polymarket.com
 DOMAIN-SUFFIX,probit.com
@@ -184,6 +198,7 @@ DOMAIN-SUFFIX,backpack.exchange
 DOMAIN-SUFFIX,dydx.exchange
 DOMAIN-SUFFIX,lighter.exchange
 DOMAIN-SUFFIX,kurs.expert
+DOMAIN-SUFFIX,bitget.fit
 DOMAIN-SUFFIX,saasexch.info
 DOMAIN-SUFFIX,bisq.io
 DOMAIN-SUFFIX,bitsquare.io
@@ -197,6 +212,7 @@ DOMAIN-SUFFIX,btcbox.co.jp
 DOMAIN-SUFFIX,coinone.co.kr
 DOMAIN-SUFFIX,korbit.co.kr
 DOMAIN-SUFFIX,zb.live
+DOMAIN-SUFFIX,hkd.mobi
 DOMAIN-SUFFIX,ramon.money
 DOMAIN-SUFFIX,bestchange.net
 DOMAIN-SUFFIX,bitstamp.net
@@ -302,6 +318,7 @@ DOMAIN-SUFFIX,cointrendz.com
 DOMAIN-SUFFIX,cryptocompare.com
 DOMAIN-SUFFIX,cryptoquant.com
 DOMAIN-SUFFIX,dovemetrics.com
+DOMAIN-SUFFIX,dune.com
 DOMAIN-SUFFIX,duneanalytics.com
 DOMAIN-SUFFIX,bitnodes.earn.com
 DOMAIN-SUFFIX,eospark.com
@@ -327,6 +344,7 @@ DOMAIN-SUFFIX,eosflare.io
 DOMAIN-SUFFIX,eostracker.io
 DOMAIN-SUFFIX,etherscan.io
 DOMAIN-SUFFIX,nyctale.io
+DOMAIN-SUFFIX,solscan.io
 DOMAIN-SUFFIX,thetie.io
 DOMAIN-SUFFIX,zkscan.io
 DOMAIN-SUFFIX,blockchair.net
@@ -341,6 +359,7 @@ DOMAIN-SUFFIX,tronscan.org
 DOMAIN-SUFFIX,fundingrates.xyz
 # 资讯与社区
 DOMAIN-SUFFIX,theblock.co
+DOMAIN-SUFFIX,altcoinsbox.com
 DOMAIN-SUFFIX,apy999.com
 DOMAIN-SUFFIX,bitcoinmagazine.com
 DOMAIN-SUFFIX,coindesk.com
@@ -409,10 +428,14 @@ DOMAIN-SUFFIX,tether.to
 DOMAIN-SUFFIX,taiko.xyz
 # 其它
 DOMAIN-SUFFIX,yingwangtech.cloud
+DOMAIN-SUFFIX,gotoda.co
+DOMAIN-SUFFIX,bb-os.com
 DOMAIN-SUFFIX,cyberx.com
+DOMAIN-SUFFIX,greentreeone.com
+DOMAIN-SUFFIX,panpno.com
 DOMAIN-SUFFIX,chainbroker.io
 # 关键词
 DOMAIN-KEYWORD,binance
 DOMAIN-KEYWORD,huobi
-DOMAIN-KEYWORD,okx
 DOMAIN-KEYWORD,metamask
+DOMAIN-KEYWORD,okx

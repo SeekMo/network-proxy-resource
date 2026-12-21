@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的抖音规则，生成四个客户端的 DouYin 规则（抖音中国大陆版）。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的抖音规则，生成四个客户端的 DouYin 规则（抖音中国大陆版）。
 
-MetaCubeX、blackmatrix7 为抖音专用规则，全部收录；ACL4SSR、LM-Firefly 为整个字节跳动的规则：
+MetaCubeX、QuixoticHeart、blackmatrix7 为抖音专用规则，全部收录；ACL4SSR、LM-Firefly 为整个字节跳动的规则：
   - ACL4SSR 全部收录，去掉混入的快手域名（EXCLUDE_SUFFIX）。
   - LM-Firefly 按文件中的 `## >>` 产品分段，只收录 LM_SECTIONS 中与抖音相关的分段（字节跳动基础服务、抖音、
     火山版、今日头条、西瓜视频）；飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。
@@ -31,8 +31,9 @@ NAME = "DouYin"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 DouYin 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_douyin.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/douyin.list",
-    "ACL4SSR_ByteDance.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list",
+    "QuixoticHeart_douyin.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/douyin.list",
     "LM-Firefly_ByteDance.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/ByteDance.list",
+    "ACL4SSR_ByteDance.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list",
     "blackmatrix7_DouYin.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouYin/DouYin.list",
 }
 

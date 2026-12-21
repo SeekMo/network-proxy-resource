@@ -7,26 +7,26 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | TikTok |
-| 最后更新时间 | `2026-12-19` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [TikTok_Domain.yaml](./TikTok_Domain.yaml)<br>[TikTok_Domain.list](./TikTok_Domain.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 7 |
-| DOMAIN-SUFFIX | 47 |
-| TOTAL | 54 |
+| DOMAIN | 6 |
+| DOMAIN-SUFFIX | 85 |
+| TOTAL | 91 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
-| 核心与生态 | 17 | tiktok.com、接口域名、TikTok Minis、TikTok Music，以及原 Musical.ly 域名 |
-| CDN与静态资源 | 16 | TikTok 专用 CDN，以及在 Akamai 上的 CNAME 域名 |
-| TikTok Shop | 2 | TikTok 电商平台 |
+| 核心与生态 | 21 | tiktok.com、接口域名、TikTok Minis、TikTok Music，以及原 Musical.ly 域名 |
+| CDN与静态资源 | 36 | TikTok 专用 CDN，以及在 Akamai、bytefcdn、worldfcdn 等 CDN 服务商上的 CNAME 域名 |
+| TikTok Shop | 3 | TikTok 电商平台 |
 | CapCut | 5 | 字节跳动海外版剪辑工具 CapCut（剪映国际版） |
-| 字节跳动海外服务 | 10 | TikTok 依赖的字节跳动海外存储、图片、接口与特效资源 |
+| 字节跳动海外服务 | 22 | TikTok 依赖的字节跳动海外存储、图片、接口、特效资源与负载均衡 |
 | 统计与归因 | 4 | TikTok 使用的 AppsFlyer 归因统计子域名 |
 
 ## Stash
@@ -100,6 +100,7 @@ rules:
 - 抖音中国大陆版见 [DouYin](../DouYin/README.md)，两个规则没有重叠。
 - China 规则中也含有 `tiktokd.net`、`tiktokd.org`，本规则需要放在 China 规则之前，否则这部分请求会被直连。
 - 来源中没有 IP 段，Stash 版本只有 `TikTok_Domain` 一个规则集。`domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,tiktok` 与 `DOMAIN-KEYWORD,musical.ly`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,tiktok,TikTok`。
+- QuixoticHeart 还收录了 `pstatp.com`、`byteimg.com`、`bytedance.com`、`byteglb.com` 下的子域名（含抖音火山版直播流），以及 `musemuse.cn`、腾讯云直播 CDN `tlivecdn.com`。这些是字节跳动、腾讯在国内使用的域名，已收录在 [DouYin](../DouYin/README.md)、[China](../China/README.md)，本规则不收录，避免国内流量被代理。
 
 ## 规则链接
 
@@ -208,6 +209,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list> |  |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/tiktok.list> |  |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/TikTok.list> |  |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list> |  |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list> |  |

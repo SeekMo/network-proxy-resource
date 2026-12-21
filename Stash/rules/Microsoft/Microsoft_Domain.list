@@ -1,10 +1,10 @@
 # NAME: Microsoft
-# UPDATED: 2026-12-20
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: text
 # DOMAIN: 2
-# DOMAIN-SUFFIX: 704
-# TOTAL: 706
+# DOMAIN-SUFFIX: 705
+# TOTAL: 707
 
 # 第三方CDN托管
 +.vip5.afdorigin-prod-am02.afdogw.com
@@ -200,6 +200,7 @@ aurora-customization-usw2.lithium.com
 +.onenote.com
 +.outlook.com
 +.outlookmobile.com
++.powerapps.com
 +.powerautomate.com
 +.powerbi.com
 +.renovacionoffice.com

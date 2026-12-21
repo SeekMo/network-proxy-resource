@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的 YouTube 规则，生成四个客户端的 YouTube 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 YouTube 规则，生成四个客户端的 YouTube 规则。
 
-四个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组。整理时：
+五个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组。整理时：
   - SHARED_SUFFIX 是 Google 其它服务共用的域名，留在 Google 规则，本规则只收录其中 YouTube 专用的子域名；
   - EXTRA_SUFFIX 是来源缺失、手动补充的域名；
   - IP 段为 Google（AS15169）中 YouTube 使用的段，Google 规则不再收录（见 build_rules_google.py 的 YOUTUBE_IPS）；
@@ -27,8 +27,9 @@ NAME = "YouTube"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 YouTube 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_youtube.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
-    "ACL4SSR_YouTube.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",
+    "QuixoticHeart_youtube.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/youtube.list",
     "LM-Firefly_YouTube.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list",
+    "ACL4SSR_YouTube.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",
     "blackmatrix7_YouTube.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list",
 }
 

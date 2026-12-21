@@ -1,9 +1,10 @@
 # NAME: Google
-# UPDATED: 2026-12-19
-# HOST-SUFFIX: 715
+# UPDATED: 2026-12-21
+# HOST: 1
+# HOST-SUFFIX: 716
 # HOST-KEYWORD: 5
 # IP-CIDR: 2
-# TOTAL: 722
+# TOTAL: 724
 # POLICY: Google（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 核心与账号
@@ -56,6 +57,7 @@ HOST-SUFFIX,xn--qcka1pmc,Google
 HOST-SUFFIX,abc.xyz,Google
 # 广告与统计
 HOST-SUFFIX,doubleclick.cn,Google
+HOST-SUFFIX,googleadsserving.cn,Google
 HOST-SUFFIX,admeld.com,Google
 HOST-SUFFIX,admob.com,Google
 HOST-SUFFIX,admob-cn.com,Google
@@ -73,11 +75,13 @@ HOST-SUFFIX,app-measurement-cn.com,Google
 HOST-SUFFIX,clickserve.cc-dt.com,Google
 HOST-SUFFIX,www.destinationurl.com,Google
 HOST-SUFFIX,doubleclick.com,Google
+HOST-SUFFIX,doubleclickbygoogle.com,Google
 HOST-SUFFIX,google-analytics.com,Google
 HOST-SUFFIX,google-analytics-cn.com,Google
 HOST-SUFFIX,google-syndication.com,Google
 HOST-SUFFIX,googleadapis.com,Google
-HOST-SUFFIX,clickserver.googleads.com,Google
+HOST-SUFFIX,googleads.com,Google
+HOST-SUFFIX,googleads-cn.com,Google
 HOST-SUFFIX,googleadservices.com,Google
 HOST-SUFFIX,googleadservices-cn.com,Google
 HOST-SUFFIX,googleanalytics.com,Google
@@ -214,6 +218,7 @@ HOST-SUFFIX,google.cl,Google
 HOST-SUFFIX,google.cm,Google
 HOST-SUFFIX,blogspot.com.co,Google
 HOST-SUFFIX,google.com.co,Google
+HOST-SUFFIX,google.co,Google
 HOST-SUFFIX,google.co.cr,Google
 HOST-SUFFIX,google.com.cu,Google
 HOST-SUFFIX,blogspot.cv,Google
@@ -512,17 +517,14 @@ HOST-SUFFIX,webrtc.org,Google
 HOST-SUFFIX,whatbrowser.org,Google
 HOST-SUFFIX,fastlane.tools,Google
 # 硬件与子公司
-HOST-SUFFIX,calicolabs.com,Google
 HOST-SUFFIX,capitalg.com,Google
 HOST-SUFFIX,chromebook.com,Google
 HOST-SUFFIX,chromecast.com,Google
 HOST-SUFFIX,chroniclesec.com,Google
 HOST-SUFFIX,fitbit.com,Google
-HOST-SUFFIX,gfiber.com,Google
 HOST-SUFFIX,googlefiber.com,Google
 HOST-SUFFIX,googleventures.com,Google
 HOST-SUFFIX,gv.com,Google
-HOST-SUFFIX,isomorphiclabs.com,Google
 HOST-SUFFIX,nest.com,Google
 HOST-SUFFIX,neverware.com,Google
 HOST-SUFFIX,projectara.com,Google
@@ -533,10 +535,8 @@ HOST-SUFFIX,verilystudyhub.com,Google
 HOST-SUFFIX,verilystudywatch.com,Google
 HOST-SUFFIX,waymo.com,Google
 HOST-SUFFIX,waze.com,Google
-HOST-SUFFIX,wing.com,Google
 HOST-SUFFIX,x.company,Google
 HOST-SUFFIX,googlefiber.net,Google
-HOST-SUFFIX,webpass.net,Google
 HOST-SUFFIX,studywatchbyverily.org,Google
 HOST-SUFFIX,verilystudywatch.org,Google
 HOST-SUFFIX,chronicle.security,Google
@@ -588,6 +588,7 @@ HOST-SUFFIX,deja.com,Google
 HOST-SUFFIX,digisfera.com,Google
 HOST-SUFFIX,digitalattackmap.com,Google
 HOST-SUFFIX,episodic.com,Google
+HOST,google-ohttp-relay-safebrowsing.fastly-edge.com,Google
 HOST-SUFFIX,fflick.com,Google
 HOST-SUFFIX,financeleadsonline.com,Google
 HOST-SUFFIX,foofle.com,Google
@@ -609,6 +610,7 @@ HOST-SUFFIX,googlee.com,Google
 HOST-SUFFIX,googlefinland.com,Google
 HOST-SUFFIX,googlemashups.com,Google
 HOST-SUFFIX,googlepagecreator.com,Google
+HOST-SUFFIX,badad.googleplex.com,Google
 HOST-SUFFIX,googleplus.com,Google
 HOST-SUFFIX,googlesverige.com,Google
 HOST-SUFFIX,googlr.com,Google
@@ -662,6 +664,7 @@ HOST-SUFFIX,stcroixmosquitoproject.com,Google
 HOST-SUFFIX,stxmosquito.com,Google
 HOST-SUFFIX,stxmosquitoproject.com,Google
 HOST-SUFFIX,synergyse.com,Google
+HOST-SUFFIX,tenor.com,Google
 HOST-SUFFIX,thecleversense.com,Google
 HOST-SUFFIX,thinkquarterly.com,Google
 HOST-SUFFIX,thinkwithgoogle.com,Google

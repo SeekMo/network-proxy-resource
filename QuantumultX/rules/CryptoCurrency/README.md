@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | CryptoCurrency |
-| 最后更新时间 | `2026-12-19` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [CryptoCurrency.list](./CryptoCurrency.list) |
 
 ## 规则统计
@@ -15,28 +15,28 @@
 | 类型 | 数量(条) |
 | --- | --- |
 | HOST | 9 |
-| HOST-SUFFIX | 383 |
+| HOST-SUFFIX | 406 |
 | HOST-KEYWORD | 4 |
-| TOTAL | 396 |
+| TOTAL | 419 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
 | 第三方托管子域名 | 16 | 加密货币服务托管在 AppsFlyer、Zendesk、CloudFront、GitHub Pages 等第三方平台上的专用子域名，只匹配这些子域名本身 |
-| Binance | 42 | Binance 主站、接口、静态资源与各地镜像域名 |
-| OKX | 9 | OKX（原 OKEx）、OKLink 浏览器与 X Layer |
+| Binance | 43 | Binance 主站、接口、静态资源与各地镜像域名 |
+| OKX | 10 | OKX（原 OKEx）、OKLink 浏览器与 X Layer |
 | Bybit | 17 | Bybit 主站、接口与 CDN 域名 |
-| 火币与 HTX | 17 | 火币 / HTX 与 HECO 链 |
-| Gate | 9 | Gate.io 主站、接口与静态资源 |
-| 其它交易所 | 87 | Coinbase、Kraken、KuCoin、Bitget、MEXC、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场 |
+| 火币与 HTX | 18 | 火币 / HTX 与 HECO 链 |
+| Gate | 11 | Gate.io 主站、接口与静态资源 |
+| 其它交易所 | 98 | Coinbase、Kraken、KuCoin、Bitget、MEXC、BitMart、CoinEx、Pionex、Upbit 等中心化交易所，以及 dYdX、Hyperliquid 等衍生品交易平台、场外兑换、支付与预测市场 |
 | 钱包 | 21 | MetaMask、Trust Wallet、Trezor、OneKey、SafePal、imToken、Phantom、TronLink、WalletConnect 等 |
 | DeFi与NFT | 46 | Uniswap、PancakeSwap、Aave、Curve、1inch 等 DeFi 协议，OpenSea 等 NFT 平台与 DeFi 数据看板 |
-| 区块浏览器与数据 | 60 | Etherscan、BscScan 等区块浏览器，CoinGecko、CoinMarketCap、Glassnode、Dune、DefiLlama 等行情与链上数据 |
-| 资讯与社区 | 9 | CoinDesk、The Block、Bitcoin Magazine、Bitcointalk 等 |
+| 区块浏览器与数据 | 62 | Etherscan、BscScan 等区块浏览器，CoinGecko、CoinMarketCap、Glassnode、Dune、DefiLlama 等行情与链上数据 |
+| 资讯与社区 | 10 | CoinDesk、The Block、Bitcoin Magazine、Bitcointalk 等 |
 | 矿池 | 4 | F2Pool、Poolin 等矿池 |
 | 公链与项目 | 52 | Bitcoin、Ethereum、Solana、Arbitrum、Optimism、BNB Chain 等公链官网，以及 Infura、The Graph、IPFS 等基础设施 |
-| 其它 | 3 | 未归入以上分组的加密货币相关域名 |
+| 其它 | 7 | 未归入以上分组的加密货币相关域名 |
 | 关键词 | 4 | 域名中包含 binance、huobi、okx、metamask 的请求 |
 
 ## QuantumultX
@@ -137,6 +137,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/crypto.list> |  |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Crypto.list> |  |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list> |  |
 | [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) | <https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Crypto.txt> |  |

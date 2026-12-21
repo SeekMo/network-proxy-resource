@@ -1,10 +1,10 @@
 # NAME: TikTok
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN: 7
-# DOMAIN-SUFFIX: 47
-# TOTAL: 54
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 85
+# TOTAL: 91
 
 payload:
   # 核心与生态
@@ -25,6 +25,10 @@ payload:
   - '+.ttwebview.com'
   - '+.musical.ly'
   - '+.muscdn.com'
+  - '+.musically.ly'
+  - '+.tiktok.in'
+  - '+.tiktok.org'
+  - '+.ttapis.com'
   # CDN与静态资源
   - '+.tiktokcdn.com'
   - '+.tiktokcdn-us.com'
@@ -37,14 +41,35 @@ payload:
   - '+.tiktokstaticb.com'
   - '+.ttoverseaus.net'
   - '+.tiktokcdn.com.akamaized.net'
-  - 'p16-tiktokcdn-com.akamaized.net'
+  - '+.p16-tiktokcdn-com.akamaized.net'
   - '+.tiktokcdn.com.edgesuite.net'
   - '+.tiktokcdn-us.com.edgesuite.net'
   - '+.tiktokv.com.edgekey.net'
   - '+.tiktokv.com.edgesuite.net'
+  - '+.tiktokcdn-in.com'
+  - '+.tiktokcdn-eu.net'
+  - '+.tiktokcdn-com.akamaized.net'
+  - '+.v16-tiktokcdn-com.akamaized.net'
+  - '+.p16.hypstarcdn.com'
+  - '+.tiktokcdn.com.atomile.com'
+  - '+.tiktokcdn-us.com.atomile.com'
+  - '+.tiktokcdn.com.c.bytefcdn-oversea.com'
+  - '+.tiktokv.com.c.bytefcdn-oversea.com'
+  - '+.ttlivecdn.com.c.bytefcdn-oversea.com'
+  - '+.tiktokcdn.com.c.bytefcdn-ttpeu.com'
+  - '+.tiktokcdn.com.c.bytetcdn.com'
+  - '+.tiktokcdn.com.c.worldfcdn.com'
+  - '+.tiktokv.com.c.worldfcdn.com'
+  - '+.ttlivecdn.com.c.worldfcdn.com'
+  - '+.tiktokcdn-us.com.c.worldfcdn2.com'
+  - '+.tiktokv.com.c.worldfcdn2.com'
+  - '+.tiktokcdn.com.qlivecdn.com'
+  - '+.tiktokcdn.com.rocket-cdn.com'
+  - '+.tiktokcdn.com.tlivepush.com'
   # TikTok Shop
   - '+.tiktokshop.com'
   - '+.tiktokglobalshopv.com'
+  - '+.tiktokglobalshop.com'
   # CapCut
   - '+.capcut.com'
   - '+.capcutapi.com'
@@ -62,6 +87,18 @@ payload:
   - '+.bytegecko-i18n.com'
   - 'lf16-effectcdn.byteeffecttos-g.com'
   - 'lf16-pkgcdn.pitaya-clientai.com'
+  - '+.sgsnssdk.com'
+  - '+.ttdns2.com'
+  - '+.ttoversea.net'
+  - '+.gts.byteoversea.net'
+  - '+.sgali3.l.byteoversea.net'
+  - '+.quic-tiktok-core-proxy-i18n-gcpva.byteoversea.net'
+  - '+.quic-tiktok-proxy-i18n-gcpva.byteoversea.net'
+  - '+.tiktok-lb-alisg.byteoversea.net'
+  - '+.tiktok-lb-maliva.byteoversea.net'
+  - '+.tiktok-platform-lb-alisg.byteoversea.net'
+  - '+.tiktok-platform-lb-maliva.byteoversea.net'
+  - '+.tiktok-lb-texas.useast5.byteoversea.net.byteigtm.com'
   # 统计与归因
   - 'roovza-launches.appsflyersdk.com'
   - 'roovza.inapps.appsflyersdk.com'

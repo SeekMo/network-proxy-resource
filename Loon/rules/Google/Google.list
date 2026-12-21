@@ -1,9 +1,10 @@
 # NAME: Google
-# UPDATED: 2026-12-19
-# DOMAIN-SUFFIX: 715
+# UPDATED: 2026-12-21
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 716
 # DOMAIN-KEYWORD: 5
 # IP-CIDR: 2
-# TOTAL: 722
+# TOTAL: 724
 
 # 核心与账号
 DOMAIN-SUFFIX,android
@@ -55,6 +56,7 @@ DOMAIN-SUFFIX,xn--qcka1pmc
 DOMAIN-SUFFIX,abc.xyz
 # 广告与统计
 DOMAIN-SUFFIX,doubleclick.cn
+DOMAIN-SUFFIX,googleadsserving.cn
 DOMAIN-SUFFIX,admeld.com
 DOMAIN-SUFFIX,admob.com
 DOMAIN-SUFFIX,admob-cn.com
@@ -72,11 +74,13 @@ DOMAIN-SUFFIX,app-measurement-cn.com
 DOMAIN-SUFFIX,clickserve.cc-dt.com
 DOMAIN-SUFFIX,www.destinationurl.com
 DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,doubleclickbygoogle.com
 DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,google-analytics-cn.com
 DOMAIN-SUFFIX,google-syndication.com
 DOMAIN-SUFFIX,googleadapis.com
-DOMAIN-SUFFIX,clickserver.googleads.com
+DOMAIN-SUFFIX,googleads.com
+DOMAIN-SUFFIX,googleads-cn.com
 DOMAIN-SUFFIX,googleadservices.com
 DOMAIN-SUFFIX,googleadservices-cn.com
 DOMAIN-SUFFIX,googleanalytics.com
@@ -213,6 +217,7 @@ DOMAIN-SUFFIX,google.cl
 DOMAIN-SUFFIX,google.cm
 DOMAIN-SUFFIX,blogspot.com.co
 DOMAIN-SUFFIX,google.com.co
+DOMAIN-SUFFIX,google.co
 DOMAIN-SUFFIX,google.co.cr
 DOMAIN-SUFFIX,google.com.cu
 DOMAIN-SUFFIX,blogspot.cv
@@ -511,17 +516,14 @@ DOMAIN-SUFFIX,webrtc.org
 DOMAIN-SUFFIX,whatbrowser.org
 DOMAIN-SUFFIX,fastlane.tools
 # 硬件与子公司
-DOMAIN-SUFFIX,calicolabs.com
 DOMAIN-SUFFIX,capitalg.com
 DOMAIN-SUFFIX,chromebook.com
 DOMAIN-SUFFIX,chromecast.com
 DOMAIN-SUFFIX,chroniclesec.com
 DOMAIN-SUFFIX,fitbit.com
-DOMAIN-SUFFIX,gfiber.com
 DOMAIN-SUFFIX,googlefiber.com
 DOMAIN-SUFFIX,googleventures.com
 DOMAIN-SUFFIX,gv.com
-DOMAIN-SUFFIX,isomorphiclabs.com
 DOMAIN-SUFFIX,nest.com
 DOMAIN-SUFFIX,neverware.com
 DOMAIN-SUFFIX,projectara.com
@@ -532,10 +534,8 @@ DOMAIN-SUFFIX,verilystudyhub.com
 DOMAIN-SUFFIX,verilystudywatch.com
 DOMAIN-SUFFIX,waymo.com
 DOMAIN-SUFFIX,waze.com
-DOMAIN-SUFFIX,wing.com
 DOMAIN-SUFFIX,x.company
 DOMAIN-SUFFIX,googlefiber.net
-DOMAIN-SUFFIX,webpass.net
 DOMAIN-SUFFIX,studywatchbyverily.org
 DOMAIN-SUFFIX,verilystudywatch.org
 DOMAIN-SUFFIX,chronicle.security
@@ -587,6 +587,7 @@ DOMAIN-SUFFIX,deja.com
 DOMAIN-SUFFIX,digisfera.com
 DOMAIN-SUFFIX,digitalattackmap.com
 DOMAIN-SUFFIX,episodic.com
+DOMAIN,google-ohttp-relay-safebrowsing.fastly-edge.com
 DOMAIN-SUFFIX,fflick.com
 DOMAIN-SUFFIX,financeleadsonline.com
 DOMAIN-SUFFIX,foofle.com
@@ -608,6 +609,7 @@ DOMAIN-SUFFIX,googlee.com
 DOMAIN-SUFFIX,googlefinland.com
 DOMAIN-SUFFIX,googlemashups.com
 DOMAIN-SUFFIX,googlepagecreator.com
+DOMAIN-SUFFIX,badad.googleplex.com
 DOMAIN-SUFFIX,googleplus.com
 DOMAIN-SUFFIX,googlesverige.com
 DOMAIN-SUFFIX,googlr.com
@@ -661,6 +663,7 @@ DOMAIN-SUFFIX,stcroixmosquitoproject.com
 DOMAIN-SUFFIX,stxmosquito.com
 DOMAIN-SUFFIX,stxmosquitoproject.com
 DOMAIN-SUFFIX,synergyse.com
+DOMAIN-SUFFIX,tenor.com
 DOMAIN-SUFFIX,thecleversense.com
 DOMAIN-SUFFIX,thinkquarterly.com
 DOMAIN-SUFFIX,thinkwithgoogle.com

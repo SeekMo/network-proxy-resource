@@ -1,9 +1,9 @@
 # NAME: TikTok
-# UPDATED: 2026-12-19
-# DOMAIN: 7
-# DOMAIN-SUFFIX: 47
+# UPDATED: 2026-12-21
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 85
 # DOMAIN-KEYWORD: 2
-# TOTAL: 56
+# TOTAL: 93
 
 # 核心与生态
 DOMAIN-SUFFIX,tiktok.com
@@ -23,6 +23,10 @@ DOMAIN-SUFFIX,tiktokmusic.app
 DOMAIN-SUFFIX,ttwebview.com
 DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,muscdn.com
+DOMAIN-SUFFIX,musically.ly
+DOMAIN-SUFFIX,tiktok.in
+DOMAIN-SUFFIX,tiktok.org
+DOMAIN-SUFFIX,ttapis.com
 # CDN与静态资源
 DOMAIN-SUFFIX,tiktokcdn.com
 DOMAIN-SUFFIX,tiktokcdn-us.com
@@ -35,14 +39,35 @@ DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tiktokstaticb.com
 DOMAIN-SUFFIX,ttoverseaus.net
 DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net
-DOMAIN,p16-tiktokcdn-com.akamaized.net
+DOMAIN-SUFFIX,p16-tiktokcdn-com.akamaized.net
 DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net
 DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net
 DOMAIN-SUFFIX,tiktokv.com.edgekey.net
 DOMAIN-SUFFIX,tiktokv.com.edgesuite.net
+DOMAIN-SUFFIX,tiktokcdn-in.com
+DOMAIN-SUFFIX,tiktokcdn-eu.net
+DOMAIN-SUFFIX,tiktokcdn-com.akamaized.net
+DOMAIN-SUFFIX,v16-tiktokcdn-com.akamaized.net
+DOMAIN-SUFFIX,p16.hypstarcdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.atomile.com
+DOMAIN-SUFFIX,tiktokcdn-us.com.atomile.com
+DOMAIN-SUFFIX,tiktokcdn.com.c.bytefcdn-oversea.com
+DOMAIN-SUFFIX,tiktokv.com.c.bytefcdn-oversea.com
+DOMAIN-SUFFIX,ttlivecdn.com.c.bytefcdn-oversea.com
+DOMAIN-SUFFIX,tiktokcdn.com.c.bytefcdn-ttpeu.com
+DOMAIN-SUFFIX,tiktokcdn.com.c.bytetcdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.c.worldfcdn.com
+DOMAIN-SUFFIX,tiktokv.com.c.worldfcdn.com
+DOMAIN-SUFFIX,ttlivecdn.com.c.worldfcdn.com
+DOMAIN-SUFFIX,tiktokcdn-us.com.c.worldfcdn2.com
+DOMAIN-SUFFIX,tiktokv.com.c.worldfcdn2.com
+DOMAIN-SUFFIX,tiktokcdn.com.qlivecdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.rocket-cdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.tlivepush.com
 # TikTok Shop
 DOMAIN-SUFFIX,tiktokshop.com
 DOMAIN-SUFFIX,tiktokglobalshopv.com
+DOMAIN-SUFFIX,tiktokglobalshop.com
 # CapCut
 DOMAIN-SUFFIX,capcut.com
 DOMAIN-SUFFIX,capcutapi.com
@@ -60,6 +85,18 @@ DOMAIN-SUFFIX,byteintlapi.com
 DOMAIN-SUFFIX,bytegecko-i18n.com
 DOMAIN,lf16-effectcdn.byteeffecttos-g.com
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com
+DOMAIN-SUFFIX,sgsnssdk.com
+DOMAIN-SUFFIX,ttdns2.com
+DOMAIN-SUFFIX,ttoversea.net
+DOMAIN-SUFFIX,gts.byteoversea.net
+DOMAIN-SUFFIX,sgali3.l.byteoversea.net
+DOMAIN-SUFFIX,quic-tiktok-core-proxy-i18n-gcpva.byteoversea.net
+DOMAIN-SUFFIX,quic-tiktok-proxy-i18n-gcpva.byteoversea.net
+DOMAIN-SUFFIX,tiktok-lb-alisg.byteoversea.net
+DOMAIN-SUFFIX,tiktok-lb-maliva.byteoversea.net
+DOMAIN-SUFFIX,tiktok-platform-lb-alisg.byteoversea.net
+DOMAIN-SUFFIX,tiktok-platform-lb-maliva.byteoversea.net
+DOMAIN-SUFFIX,tiktok-lb-texas.useast5.byteoversea.net.byteigtm.com
 # 统计与归因
 DOMAIN,roovza-launches.appsflyersdk.com
 DOMAIN,roovza.inapps.appsflyersdk.com

@@ -1,9 +1,9 @@
 # NAME: Microsoft
-# UPDATED: 2026-12-20
+# UPDATED: 2026-12-21
 # HOST: 2
-# HOST-SUFFIX: 704
+# HOST-SUFFIX: 705
 # HOST-KEYWORD: 4
-# TOTAL: 710
+# TOTAL: 711
 # POLICY: Microsoft（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 第三方CDN托管
@@ -200,6 +200,7 @@ HOST-SUFFIX,onedrive.com,Microsoft
 HOST-SUFFIX,onenote.com,Microsoft
 HOST-SUFFIX,outlook.com,Microsoft
 HOST-SUFFIX,outlookmobile.com,Microsoft
+HOST-SUFFIX,powerapps.com,Microsoft
 HOST-SUFFIX,powerautomate.com,Microsoft
 HOST-SUFFIX,powerbi.com,Microsoft
 HOST-SUFFIX,renovacionoffice.com,Microsoft
@@ -725,7 +726,7 @@ HOST-SUFFIX,nxta.org,Microsoft
 HOST-SUFFIX,imaginecup.pl,Microsoft
 HOST-SUFFIX,kidgrid.tv,Microsoft
 # 关键词
-HOST-KEYWORD,microsoft,Microsoft
 HOST-KEYWORD,1drv,Microsoft
 HOST-KEYWORD,onedrive,Microsoft
 HOST-KEYWORD,skydrive,Microsoft
+HOST-KEYWORD,microsoft,Microsoft

@@ -1,10 +1,10 @@
 # NAME: LAN
-# UPDATED: 2026-12-16
+# UPDATED: 2026-12-21
 # DOMAIN: 11
 # DOMAIN-SUFFIX: 126
 # IP-CIDR: 14
-# IP-CIDR6: 8
-# TOTAL: 159
+# IP-CIDR6: 10
+# TOTAL: 161
 
 # 特殊用途域名
 DOMAIN-SUFFIX,lan
@@ -166,6 +166,8 @@ IP-CIDR,224.0.0.0/3,no-resolve
 # IPv6
 IP-CIDR6,::/127,no-resolve
 IP-CIDR6,100::/64,no-resolve
+IP-CIDR6,100:0:0:1::/64,no-resolve
+IP-CIDR6,2001:2::/48,no-resolve
 IP-CIDR6,2001:db8::/32,no-resolve
 IP-CIDR6,3fff::/20,no-resolve
 IP-CIDR6,5f00::/16,no-resolve

@@ -163,20 +163,20 @@ LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu�
 | Apple | `build_rules_apple.py` | MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已归 Google 的 Crashlytics、不属于 Apple 的 DigiCert 与 Cloudflare 域名）；中文域名转成 Punycode，IP 段只保留 `APPLE_NETS` / `APPLE_NETS6`（RIPEstat 核对的 AS714 公告段）内的条目 |
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已独立运营或出售的作业帮、太和音乐、悠洋游戏）；中文域名转成 Punycode |
 | BiliBili | `build_rules_bilibili.py` | MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的大陆版、港澳台番剧与海外版规则全部合并，按 `GROUPS`（正则）分组，海外版域名（`INTL_SUFFIX` / `INTL_DOMAINS`）与海外 IP（`INTL_NETS`）单独分组；排除名单 `EXCLUDE_SUFFIX`（腾讯云共用 CDN、第三方站点）、`EXCLUDE_NETS`（公共 DNS 与阿里云 HTTPDNS） |
-| CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（非加密货币专用的通用服务） |
-| DouYin | `build_rules_douyin.py` | MetaCubeX、ACL4SSR、blackmatrix7 全部合并，LM-Firefly 只收录 `LM_SECTIONS` 中与抖音相关的分段（整份是字节跳动全部产品），其中「字节跳动」通用段按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤（不收火山引擎、飞书、Coze、测试环境），扩充前已收录的域名写在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组；排除名单 `EXCLUDE_SUFFIX`（混入的快手域名），并自动排除已在 TikTok、AI 规则中的域名，TikTok 或 AI 规则变动后重新生成 |
+| CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7、iab0x00 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（非加密货币专用的通用服务） |
+| DouYin | `build_rules_douyin.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7 全部合并，LM-Firefly 只收录 `LM_SECTIONS` 中与抖音相关的分段（整份是字节跳动全部产品），其中「字节跳动」通用段按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤（不收火山引擎、飞书、Coze、测试环境），扩充前已收录的域名写在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组；排除名单 `EXCLUDE_SUFFIX`（混入的快手域名），并自动排除已在 TikTok、AI 规则中的域名，TikTok 或 AI 规则变动后重新生成 |
 | GitHub | `build_rules_github.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI/Microsoft 中的 Copilot 域名）；`is_github()` 同时供 Microsoft 规则排除 GitHub 域名，修改时两个规则一起重新生成 |
-| Google | `build_rules_google.py` | MetaCubeX、ACL4SSR、LM-Firefly、Loyalsoldier、blackmatrix7 全部合并，按 `GROUPS` 分组；不含 YouTube 的域名与 IP 段（`YOUTUBE_DOMAINS` / `YOUTUBE_IPS`），单标签后缀只保留 Google 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_DOMAINS` |
+| Google | `build_rules_google.py` | MetaCubeX、QuixoticHeart（只取域名，`DOMAIN_ONLY`）、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 全部合并，按 `GROUPS` 分组；不含 YouTube 的域名与 IP 段（`YOUTUBE_DOMAINS` / `YOUTUBE_IPS`），单标签后缀只保留 Google 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_DOMAINS` |
 | Meta | `build_rules_meta.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`，补充名单 `EXTRA_SUFFIX`；IP 段只保留 `META_NETS`（RIPEstat 核对的 AS32934 公告段）内的条目 |
-| Microsoft | `build_rules_microsoft.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组；单标签后缀只保留 Microsoft 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_SUFFIX`（Akamai 共用域名与不属于 Microsoft 的第三方服务）、`EXCLUDE_DOMAINS`（已在 AI/Microsoft 中的 Copilot 域名）；GitHub 与 npm 按 `build_rules_github.is_github()` 排除，由 GitHub 规则提供 |
-| PayPal | `build_rules_paypal.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，中文域名转成 Punycode |
+| Microsoft | `build_rules_microsoft.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组；单标签后缀只保留 Microsoft 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_SUFFIX`（Akamai 共用域名与不属于 Microsoft 的第三方服务）、`EXCLUDE_DOMAINS`（已在 AI/Microsoft 中的 Copilot 域名）；GitHub 与 npm 按 `build_rules_github.is_github()` 排除，由 GitHub 规则提供 |
+| PayPal | `build_rules_paypal.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，中文域名转成 Punycode |
 | Porn | `build_rules_porn.py` | MetaCubeX、ACL4SSR、LM-Firefly 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（混入的博彩网站） |
-| Talkatone | `build_rules_talkatone.py` | MetaCubeX、iab0x00 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI 规则中的 Cohere）；IP 段为托管商的 /24 段，不收录整个 ASN |
+| Talkatone | `build_rules_talkatone.py` | MetaCubeX、QuixoticHeart、iab0x00 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI 规则中的 Cohere、已在 Google 规则中的 Crashlytics、Tenor）；IP 段为托管商的 /24 段，不收录整个 ASN |
 | Tencent、TencentGlobal | `build_rules_tencent.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，海外服务（`GLOBAL_SUFFIX` / `GLOBAL_PATTERN`、海外子域名 `GLOBAL_EXTRA`、海外 IP `GLOBAL_NETS`）拆到 TencentGlobal，其余按 `GROUPS`（正则）分组留在 Tencent；排除名单 `EXCLUDE_SUFFIX`（不属于腾讯的喜马拉雅、NBA 官网，误写的泰国二级域 in.th）；中文域名转成 Punycode，IP 段只保留 `TENCENT_NETS`（RIPEstat 核对的 AS132203 公告段）内的条目 |
-| TikTok | `build_rules_tiktok.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（与 China、AI 重叠的字节跳动域名） |
+| TikTok | `build_rules_tiktok.py` | MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`（与 China、AI 重叠的字节跳动域名） |
 | X | `build_rules_x.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX` |
 | XiaoHongShu | `build_rules_xiaohongshu.py` | MetaCubeX、blackmatrix7 全部合并，按 `GROUPS`（域名集合）分组，排除名单 `EXCLUDE_SUFFIX`（目前为空） |
-| YouTube | `build_rules_youtube.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组；与 Google 其它服务共用的 `SHARED_SUFFIX` 留在 Google 规则，补充名单 `EXTRA_SUFFIX` |
+| YouTube | `build_rules_youtube.py` | MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 全部合并，按 `GROUPS` 分组；与 Google 其它服务共用的 `SHARED_SUFFIX` 留在 Google 规则，补充名单 `EXTRA_SUFFIX` |
 
 ```bash
 python3 01_basic-files/build-rules/build_rules_china.py                       # 在线下载来源并生成，UPDATED 取今天

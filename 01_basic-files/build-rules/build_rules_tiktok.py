@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的 TikTok 规则，生成四个客户端的 TikTok 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 TikTok 规则，生成四个客户端的 TikTok 规则。
 
-四个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组，便于发现后补进 GROUPS。
+五个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组，便于发现后补进 GROUPS。
 EXCLUDE_SUFFIX 中的域名不收录（写明原因）；被其它关键词包含的关键词去掉；PROCESS-NAME、USER-AGENT 不收录。
 
 输出：
@@ -21,8 +21,9 @@ NAME = "TikTok"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 TikTok 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_tiktok.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list",
-    "ACL4SSR_TikTok.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list",
+    "QuixoticHeart_tiktok.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/tiktok.list",
     "LM-Firefly_TikTok.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/TikTok.list",
+    "ACL4SSR_TikTok.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list",
     "blackmatrix7_TikTok.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list",
 }
 
@@ -33,22 +34,44 @@ EXCLUDE_SUFFIX = {
     "trae.ai",                 # 字节跳动 AI 编程工具 Trae，已收录在 AI/Others
     "marscode.com",            # 同上（MarsCode），已收录在 AI/Others
     "trae-api-sg.mchost.guru", # Trae 的接口域名，与 TikTok 无关
+    # 以下为 QuixoticHeart 收录的字节跳动、腾讯国内 CDN 与调度域名，已收录在 DouYin、China，避免国内流量被代理
+    "pstatp.com",              # 字节跳动国内 CDN（含抖音火山版直播流 pull-*-hs）
+    "byteimg.com",             # 字节跳动国内图片 CDN
+    "bytedance.com",           # 字节跳动官网与国内服务
+    "byteglb.com",             # 字节跳动国内调度域名，已收录在 DouYin（DouYin 会自动排除 TikTok 中的域名）
+    "musemuse.cn",             # Musical.ly 国内版
+    "tlivecdn.com",            # 腾讯云直播 CDN，其它网站共用；TikTok 专用的 tiktokcdn.com.tlivepush.com 等保留
 }
 
 # 分组 → 域名（按此顺序输出；来源中出现、此处未列出的域名归入「其它」）
 GROUPS = [
     ("核心与生态", ["tiktok.com", "tik-tokapi.com", "tiktokv.com", "tiktokv.eu", "tiktokv.us", "tiktokw.eu", "tiktokw.us",
                 "tiktokd.net", "tiktokd.org", "tiktok-row.net", "tiktokvapp.com", "tiktok-minis.com", "tiktokminis.us",
-                "tiktokmusic.app", "ttwebview.com", "musical.ly", "muscdn.com"]),
+                "tiktokmusic.app", "ttwebview.com", "musical.ly", "muscdn.com", "musically.ly", "tiktok.in", "tiktok.org",
+                "ttapis.com"]),
     ("CDN与静态资源", ["tiktokcdn.com", "tiktokcdn-us.com", "tiktokcdn-eu.com", "tiktokeu-cdn.com", "tiktokrow-cdn.com",
                   "ttcdn-us.com", "ttlivecdn.com", "ttwstatic.com", "tiktokstaticb.com", "ttoverseaus.net",
                   "tiktokcdn.com.akamaized.net", "p16-tiktokcdn-com.akamaized.net", "tiktokcdn.com.edgesuite.net",
-                  "tiktokcdn-us.com.edgesuite.net", "tiktokv.com.edgekey.net", "tiktokv.com.edgesuite.net"]),
-    ("TikTok Shop", ["tiktokshop.com", "tiktokglobalshopv.com"]),
+                  "tiktokcdn-us.com.edgesuite.net", "tiktokv.com.edgekey.net", "tiktokv.com.edgesuite.net",
+                  "tiktokcdn-in.com", "tiktokcdn-eu.net", "tiktokcdn-com.akamaized.net", "v16-tiktokcdn-com.akamaized.net",
+                  "p16.hypstarcdn.com",
+                  # 在其它 CDN 服务商上的 CNAME 域名
+                  "tiktokcdn.com.atomile.com", "tiktokcdn-us.com.atomile.com", "tiktokcdn.com.c.bytefcdn-oversea.com",
+                  "tiktokv.com.c.bytefcdn-oversea.com", "ttlivecdn.com.c.bytefcdn-oversea.com",
+                  "tiktokcdn.com.c.bytefcdn-ttpeu.com", "tiktokcdn.com.c.bytetcdn.com", "tiktokcdn.com.c.worldfcdn.com",
+                  "tiktokv.com.c.worldfcdn.com", "ttlivecdn.com.c.worldfcdn.com", "tiktokcdn-us.com.c.worldfcdn2.com",
+                  "tiktokv.com.c.worldfcdn2.com", "tiktokcdn.com.qlivecdn.com", "tiktokcdn.com.rocket-cdn.com",
+                  "tiktokcdn.com.tlivepush.com"]),
+    ("TikTok Shop", ["tiktokshop.com", "tiktokglobalshopv.com", "tiktokglobalshop.com"]),
     ("CapCut", ["capcut.com", "capcutapi.com", "capcutapi.us", "capcutcdn-us.com", "capcutstatic.com"]),
     ("字节跳动海外服务", ["byteoversea.com", "ibytedtos.com", "ibyteimg.com", "ipstatp.com", "sgpstatp.com", "isnssdk.com",
                   "byteintlapi.com", "bytegecko-i18n.com", "lf16-effectcdn.byteeffecttos-g.com",
-                  "lf16-pkgcdn.pitaya-clientai.com"]),
+                  "lf16-pkgcdn.pitaya-clientai.com", "sgsnssdk.com", "ttdns2.com", "ttoversea.net",
+                  # 海外负载均衡与调度
+                  "gts.byteoversea.net", "sgali3.l.byteoversea.net", "quic-tiktok-core-proxy-i18n-gcpva.byteoversea.net",
+                  "quic-tiktok-proxy-i18n-gcpva.byteoversea.net", "tiktok-lb-alisg.byteoversea.net",
+                  "tiktok-lb-maliva.byteoversea.net", "tiktok-platform-lb-alisg.byteoversea.net",
+                  "tiktok-platform-lb-maliva.byteoversea.net", "tiktok-lb-texas.useast5.byteoversea.net.byteigtm.com"]),
     ("统计与归因", ["roovza-launches.appsflyersdk.com", "roovza.inapps.appsflyersdk.com",
                "roovza.launches.appsflyersdk.com", "roovza.skadsdk.appsflyersdk.com"]),
 ]

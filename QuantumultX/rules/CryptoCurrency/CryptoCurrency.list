@@ -1,9 +1,9 @@
 # NAME: CryptoCurrency
-# UPDATED: 2026-12-19
+# UPDATED: 2026-12-21
 # HOST: 9
-# HOST-SUFFIX: 383
+# HOST-SUFFIX: 406
 # HOST-KEYWORD: 4
-# TOTAL: 396
+# TOTAL: 419
 # POLICY: CryptoCurrency（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 第三方托管子域名
@@ -24,6 +24,7 @@ HOST,d3r7nsslvs6aaf.cloudfront.net,CryptoCurrency
 HOST,token-api.metaswap.codefi.network,CryptoCurrency
 HOST,bybit.ada.support,CryptoCurrency
 # Binance
+HOST-SUFFIX,bnappweb.academy,CryptoCurrency
 HOST-SUFFIX,binancezh.be,CryptoCurrency
 HOST-SUFFIX,binancezh.biz,CryptoCurrency
 HOST-SUFFIX,bnappweb.black,CryptoCurrency
@@ -75,6 +76,7 @@ HOST-SUFFIX,okx.com,CryptoCurrency
 HOST-SUFFIX,okx-dns.com,CryptoCurrency
 HOST-SUFFIX,okx-dns1.com,CryptoCurrency
 HOST-SUFFIX,okx-dns2.com,CryptoCurrency
+HOST-SUFFIX,okex.org,CryptoCurrency
 HOST-SUFFIX,xlayer.tech,CryptoCurrency
 # Bybit
 HOST-SUFFIX,bybit.biz,CryptoCurrency
@@ -112,10 +114,13 @@ HOST-SUFFIX,huobi.sc,CryptoCurrency
 HOST-SUFFIX,huobi.ug,CryptoCurrency
 HOST-SUFFIX,huobiasia.vip,CryptoCurrency
 HOST-SUFFIX,huobi.ws,CryptoCurrency
+HOST-SUFFIX,365huo.xyz,CryptoCurrency
 # Gate
 HOST-SUFFIX,gate.ac,CryptoCurrency
 HOST-SUFFIX,gate.com,CryptoCurrency
 HOST-SUFFIX,gateimg.com,CryptoCurrency
+HOST-SUFFIX,gatetrace.com,CryptoCurrency
+HOST-SUFFIX,gatexsecurity.com,CryptoCurrency
 HOST-SUFFIX,gate.io,CryptoCurrency
 HOST-SUFFIX,gateapi.io,CryptoCurrency
 HOST-SUFFIX,gateio.live,CryptoCurrency
@@ -139,18 +144,24 @@ HOST-SUFFIX,asproex.com,CryptoCurrency
 HOST-SUFFIX,asproexapi.com,CryptoCurrency
 HOST-SUFFIX,bestchange.com,CryptoCurrency
 HOST-SUFFIX,bibox.com,CryptoCurrency
+HOST-SUFFIX,biconomy.com,CryptoCurrency
 HOST-SUFFIX,bingx.com,CryptoCurrency
 HOST-SUFFIX,bitderiv.com,CryptoCurrency
 HOST-SUFFIX,bitfinex.com,CryptoCurrency
 HOST-SUFFIX,bitflyer.com,CryptoCurrency
 HOST-SUFFIX,bitget.com,CryptoCurrency
+HOST-SUFFIX,bitgetapp.com,CryptoCurrency
+HOST-SUFFIX,bitgetapps.com,CryptoCurrency
+HOST-SUFFIX,bitgetimg.com,CryptoCurrency
 HOST-SUFFIX,bithumb.com,CryptoCurrency
+HOST-SUFFIX,bitmart.com,CryptoCurrency
 HOST-SUFFIX,bitmex.com,CryptoCurrency
 HOST-SUFFIX,bittrex.com,CryptoCurrency
 HOST-SUFFIX,chippay.com,CryptoCurrency
 HOST-SUFFIX,coinbase.com,CryptoCurrency
 HOST-SUFFIX,coincheck.com,CryptoCurrency
 HOST-SUFFIX,coincheckup.com,CryptoCurrency
+HOST-SUFFIX,coinex.com,CryptoCurrency
 HOST-SUFFIX,coingate.com,CryptoCurrency
 HOST-SUFFIX,coinonecore.com,CryptoCurrency
 HOST-SUFFIX,coinonecorp.com,CryptoCurrency
@@ -161,6 +172,7 @@ HOST-SUFFIX,fiat24.com,CryptoCurrency
 HOST-SUFFIX,ftx.com,CryptoCurrency
 HOST-SUFFIX,gemini.com,CryptoCurrency
 HOST-SUFFIX,guardarian.com,CryptoCurrency
+HOST-SUFFIX,hkd.com,CryptoCurrency
 HOST-SUFFIX,kraken.com,CryptoCurrency
 HOST-SUFFIX,kucoin.com,CryptoCurrency
 HOST-SUFFIX,liquid.com,CryptoCurrency
@@ -168,9 +180,11 @@ HOST-SUFFIX,localbitcoins.com,CryptoCurrency
 HOST-SUFFIX,localbitcoinschain.com,CryptoCurrency
 HOST-SUFFIX,mexc.com,CryptoCurrency
 HOST-SUFFIX,mexcsensors.com,CryptoCurrency
+HOST-SUFFIX,mocortech.com,CryptoCurrency
 HOST-SUFFIX,nexo.com,CryptoCurrency
 HOST-SUFFIX,osl.com,CryptoCurrency
 HOST-SUFFIX,paxful.com,CryptoCurrency
+HOST-SUFFIX,pionex.com,CryptoCurrency
 HOST-SUFFIX,poloniex.com,CryptoCurrency
 HOST-SUFFIX,polymarket.com,CryptoCurrency
 HOST-SUFFIX,probit.com,CryptoCurrency
@@ -185,6 +199,7 @@ HOST-SUFFIX,backpack.exchange,CryptoCurrency
 HOST-SUFFIX,dydx.exchange,CryptoCurrency
 HOST-SUFFIX,lighter.exchange,CryptoCurrency
 HOST-SUFFIX,kurs.expert,CryptoCurrency
+HOST-SUFFIX,bitget.fit,CryptoCurrency
 HOST-SUFFIX,saasexch.info,CryptoCurrency
 HOST-SUFFIX,bisq.io,CryptoCurrency
 HOST-SUFFIX,bitsquare.io,CryptoCurrency
@@ -198,6 +213,7 @@ HOST-SUFFIX,btcbox.co.jp,CryptoCurrency
 HOST-SUFFIX,coinone.co.kr,CryptoCurrency
 HOST-SUFFIX,korbit.co.kr,CryptoCurrency
 HOST-SUFFIX,zb.live,CryptoCurrency
+HOST-SUFFIX,hkd.mobi,CryptoCurrency
 HOST-SUFFIX,ramon.money,CryptoCurrency
 HOST-SUFFIX,bestchange.net,CryptoCurrency
 HOST-SUFFIX,bitstamp.net,CryptoCurrency
@@ -303,6 +319,7 @@ HOST-SUFFIX,cointrendz.com,CryptoCurrency
 HOST-SUFFIX,cryptocompare.com,CryptoCurrency
 HOST-SUFFIX,cryptoquant.com,CryptoCurrency
 HOST-SUFFIX,dovemetrics.com,CryptoCurrency
+HOST-SUFFIX,dune.com,CryptoCurrency
 HOST-SUFFIX,duneanalytics.com,CryptoCurrency
 HOST-SUFFIX,bitnodes.earn.com,CryptoCurrency
 HOST-SUFFIX,eospark.com,CryptoCurrency
@@ -328,6 +345,7 @@ HOST-SUFFIX,eosflare.io,CryptoCurrency
 HOST-SUFFIX,eostracker.io,CryptoCurrency
 HOST-SUFFIX,etherscan.io,CryptoCurrency
 HOST-SUFFIX,nyctale.io,CryptoCurrency
+HOST-SUFFIX,solscan.io,CryptoCurrency
 HOST-SUFFIX,thetie.io,CryptoCurrency
 HOST-SUFFIX,zkscan.io,CryptoCurrency
 HOST-SUFFIX,blockchair.net,CryptoCurrency
@@ -342,6 +360,7 @@ HOST-SUFFIX,tronscan.org,CryptoCurrency
 HOST-SUFFIX,fundingrates.xyz,CryptoCurrency
 # 资讯与社区
 HOST-SUFFIX,theblock.co,CryptoCurrency
+HOST-SUFFIX,altcoinsbox.com,CryptoCurrency
 HOST-SUFFIX,apy999.com,CryptoCurrency
 HOST-SUFFIX,bitcoinmagazine.com,CryptoCurrency
 HOST-SUFFIX,coindesk.com,CryptoCurrency
@@ -410,10 +429,14 @@ HOST-SUFFIX,tether.to,CryptoCurrency
 HOST-SUFFIX,taiko.xyz,CryptoCurrency
 # 其它
 HOST-SUFFIX,yingwangtech.cloud,CryptoCurrency
+HOST-SUFFIX,gotoda.co,CryptoCurrency
+HOST-SUFFIX,bb-os.com,CryptoCurrency
 HOST-SUFFIX,cyberx.com,CryptoCurrency
+HOST-SUFFIX,greentreeone.com,CryptoCurrency
+HOST-SUFFIX,panpno.com,CryptoCurrency
 HOST-SUFFIX,chainbroker.io,CryptoCurrency
 # 关键词
 HOST-KEYWORD,binance,CryptoCurrency
 HOST-KEYWORD,huobi,CryptoCurrency
-HOST-KEYWORD,okx,CryptoCurrency
 HOST-KEYWORD,metamask,CryptoCurrency
+HOST-KEYWORD,okx,CryptoCurrency

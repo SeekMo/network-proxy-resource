@@ -1,10 +1,10 @@
 # NAME: LAN
-# UPDATED: 2026-12-16
+# UPDATED: 2026-12-21
 # BEHAVIOR: ipcidr
 # FORMAT: text
 # IP-CIDR: 14
-# IP-CIDR6: 8
-# TOTAL: 22
+# IP-CIDR6: 10
+# TOTAL: 24
 
 # IPv4
 0.0.0.0/8
@@ -24,6 +24,8 @@
 # IPv6
 ::/127
 100::/64
+100:0:0:1::/64
+2001:2::/48
 2001:db8::/32
 3fff::/20
 5f00::/16

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、iab0x00 的 Talkatone 规则，生成四个客户端的 Talkatone 规则。
+"""同步 MetaCubeX、QuixoticHeart、iab0x00 的 Talkatone 规则，生成四个客户端的 Talkatone 规则。
 
-两个来源全部参与合并去重，按 GROUPS 归类，未列出的归入「其它依赖」。来源除 Talkatone 自身域名外，
+三个来源全部参与合并去重，按 GROUPS 归类，未列出的归入「其它依赖」。来源除 Talkatone 自身域名外，
 还收录了 App 内广告、归因统计、IP 定位等第三方服务，这些服务也被其它 App 使用，归入单独的分组便于识别。
 EXCLUDE_SUFFIX 中的域名不收录（写明原因）。IP 段为 Talkatone 服务器所在的托管商 /24 段，不收录托管商的整个 ASN。
 
@@ -24,12 +24,15 @@ NAME = "Talkatone"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 Talkatone 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_talkatone.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.list",
+    "QuixoticHeart_talkatone.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/talkatone.list",
     "iab0x00_Talkatone.txt": "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/Talkatone.txt",
 }
 
 # 不收录的域名（含其子域名）
 EXCLUDE_SUFFIX = {
     "cohere.com",  # AI 公司 Cohere，已收录在 AI/Others 规则
+    "crashlytics.com",  # Google Firebase 的崩溃统计 SDK，几乎所有 App 共用，已收录在 Google 规则（QuixoticHeart 收录）
+    "tenor.com",  # Google 旗下的 GIF 服务，Gboard 等众多 App 共用，已收录在 Google 规则
 }
 
 # 分组 → 域名（含子域名），按顺序归类；未列出的归入「其它依赖」

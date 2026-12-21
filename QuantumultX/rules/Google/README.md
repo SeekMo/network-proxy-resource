@@ -7,30 +7,31 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | Google |
-| 最后更新时间 | `2026-12-19` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [Google.list](./Google.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| HOST-SUFFIX | 715 |
+| HOST | 1 |
+| HOST-SUFFIX | 716 |
 | HOST-KEYWORD | 5 |
 | IP-CIDR | 2 |
-| TOTAL | 722 |
+| TOTAL | 724 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
 | 核心与账号 | 47 | google.com、Gmail、Drive、Maps、Play、Blogger、短链 g.co / goo.gl，以及 .google、.goog、.android 等 Google 品牌顶级域 |
-| 广告与统计 | 50 | DoubleClick、AdSense、AdMob、Google Analytics、Tag Manager 等广告与统计域名 |
+| 广告与统计 | 53 | DoubleClick、AdSense、AdMob、Google Analytics、Tag Manager 等广告与统计域名 |
 | 中国大陆服务 | 20 | Google 面向中国大陆注册的 .cn 与 -cn 域名（字体、静态资源、广告、统计等），与其它条目一样走本规则的策略 |
 | CDN与基础服务 | 28 | gstatic、googleapis、googleusercontent、gvt1 / gvt2 更新、reCAPTCHA、证书与安全浏览等基础服务 |
-| 各国站点 | 263 | google.co.jp、google.com.hk 等各国搜索站点与 Blogspot 各国域名 |
+| 各国站点 | 264 | google.co.jp、google.com.hk 等各国搜索站点与 Blogspot 各国域名 |
 | 开发者与开源 | 91 | Firebase、App Engine、Go、Dart / Flutter、Chromium、TensorFlow、Kaggle、Angular、.dev 域名等 |
-| 硬件与子公司 | 29 | Fitbit、Nest、Chromecast、Waymo、Waze、Verily、Wing、X 实验室、GV / CapitalG 等 |
-| 收购、品牌保护与其它 | 187 | 历年收购的产品、活动站与 Google 防御性注册的拼写变体域名 |
+| 硬件与子公司 | 24 | Fitbit、Nest、Chromecast、Waymo、Waze、Verily、Wing、X 实验室、GV / CapitalG 等 |
+| 收购、品牌保护与其它 | 190 | 历年收购的产品、活动站与 Google 防御性注册的拼写变体域名 |
 | 关键词 | 5 | 域名中包含 google、gmail、appspot、blogspot、recaptcha 的请求 |
 | IP段 | 2 | Google 自有 ASN（AS15169）的 IPv4 段，YouTube 使用的段归入 YouTube 规则 |
 
@@ -70,6 +71,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 - 部分规则仓库另有 Google CN 规则，把字体、更新、证书校验、广告统计等「在中国大陆可直连」的 Google 域名单独拆出来直连。本规则不做拆分，这些域名全部走同一策略：一部分 Google 请求直连、一部分走代理，会让 Google 同时看到真实 IP 与节点 IP，既暴露真实 IP，又造成出口 IP 不一致，增加账号风控风险。
 - 本规则的 `.google` 顶级域、`google.com`、`googleapis.com` 等后缀同时覆盖了 [AI/Google](../AI/Google/README.md) 中的 Gemini、AI Studio、NotebookLM 等域名，`deepmind.com`、`gemma.ai`、`g.ai`、`ai.studio` 已在 AI/Google 中，本规则不再重复收录。希望 Google AI 走 AI 线路时，把 AI 规则放在本规则之前。
 - 本规则包含 DoubleClick、AdMob、Google Analytics 等广告与统计域名，同时使用 [AdBlock](../AdBlock/README.md) 时，AdBlock 放在本规则之前，这部分请求会被拦截。
+- QuixoticHeart 的 IP 段是 Google 全部 ASN 公告段（约 6600 条），包含 Google Cloud 客户使用的地址与 `8.8.8.8` 公共 DNS，会把托管在 Google Cloud 上的第三方网站也归到本规则，因此只采集它的域名。它混入的日本、韩国第三方网站（如 `nichibenren.or.jp`）与 `doubleclick1.xyz` 等仿冒域名也不收录。
 
 ## 规则链接
 
@@ -135,7 +137,8 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | 来源 | 地址 | 备注 |
 | --- | --- | --- |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/google.list> |  |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list> |  |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/google.list> | 只采集域名，IP 段未采集 |
 | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list> |  |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list> |  |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | <https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt> |  |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list> |  |

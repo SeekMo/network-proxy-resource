@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 PayPal 规则，生成四个客户端的 PayPal 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 的 PayPal 规则，生成四个客户端的 PayPal 规则。
 
-三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌保护与拼写变体」分组。
+四个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌保护与拼写变体」分组。
 中文域名统一转成 Punycode（来源中同时写了中文与 Punycode 两种形式，转换后去重）；USER-AGENT 不收录。来源中没有 IP 段。
 
 输出：
@@ -24,6 +24,7 @@ NAME = "PayPal"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 PayPal 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_paypal.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.list",
+    "QuixoticHeart_paypal.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/paypal.list",
     "LM-Firefly_PayPal.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/PayPal.list",
     "blackmatrix7_PayPal.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list",
 }

@@ -17,7 +17,7 @@
 
 | 名称 | Shadowrocket | QuantumultX | Loon | Stash |
 | --- | --- | --- | --- | --- |
-| LAN | [159 条](./Shadowrocket/rules/LAN/README.md) | [159 条](./QuantumultX/rules/LAN/README.md) | [159 条](./Loon/rules/LAN/README.md) | [159 条](./Stash/rules/LAN/README.md) |
+| LAN | [161 条](./Shadowrocket/rules/LAN/README.md) | [161 条](./QuantumultX/rules/LAN/README.md) | [161 条](./Loon/rules/LAN/README.md) | [161 条](./Stash/rules/LAN/README.md) |
 | AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | BlockHttpDNS | [150 条](./Shadowrocket/rules/BlockHttpDNS/README.md) | [150 条](./QuantumultX/rules/BlockHttpDNS/README.md) | [150 条](./Loon/rules/BlockHttpDNS/README.md) | [150 条](./Stash/rules/BlockHttpDNS/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
@@ -35,19 +35,19 @@
 | Apple | [1565 条](./Shadowrocket/rules/Apple/README.md) | [1565 条](./QuantumultX/rules/Apple/README.md) | [1565 条](./Loon/rules/Apple/README.md) | [1565 条](./Stash/rules/Apple/README.md) |
 | Baidu | [274 条](./Shadowrocket/rules/Baidu/README.md) | [274 条](./QuantumultX/rules/Baidu/README.md) | [274 条](./Loon/rules/Baidu/README.md) | [274 条](./Stash/rules/Baidu/README.md) |
 | BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
-| CryptoCurrency | [396 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [396 条](./QuantumultX/rules/CryptoCurrency/README.md) | [396 条](./Loon/rules/CryptoCurrency/README.md) | [392 条](./Stash/rules/CryptoCurrency/README.md) |
+| CryptoCurrency | [419 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [419 条](./QuantumultX/rules/CryptoCurrency/README.md) | [419 条](./Loon/rules/CryptoCurrency/README.md) | [415 条](./Stash/rules/CryptoCurrency/README.md) |
 | DouYin | [362 条](./Shadowrocket/rules/DouYin/README.md) | [362 条](./QuantumultX/rules/DouYin/README.md) | [362 条](./Loon/rules/DouYin/README.md) | [362 条](./Stash/rules/DouYin/README.md) |
 | GitHub | [62 条](./Shadowrocket/rules/GitHub/README.md) | [62 条](./QuantumultX/rules/GitHub/README.md) | [62 条](./Loon/rules/GitHub/README.md) | [61 条](./Stash/rules/GitHub/README.md) |
-| Google | [722 条](./Shadowrocket/rules/Google/README.md) | [722 条](./QuantumultX/rules/Google/README.md) | [722 条](./Loon/rules/Google/README.md) | [717 条](./Stash/rules/Google/README.md) |
+| Google | [724 条](./Shadowrocket/rules/Google/README.md) | [724 条](./QuantumultX/rules/Google/README.md) | [724 条](./Loon/rules/Google/README.md) | [719 条](./Stash/rules/Google/README.md) |
 | Meta | [566 条](./Shadowrocket/rules/Meta/README.md) | [566 条](./QuantumultX/rules/Meta/README.md) | [566 条](./Loon/rules/Meta/README.md) | [563 条](./Stash/rules/Meta/README.md) |
-| Microsoft | [710 条](./Shadowrocket/rules/Microsoft/README.md) | [710 条](./QuantumultX/rules/Microsoft/README.md) | [710 条](./Loon/rules/Microsoft/README.md) | [706 条](./Stash/rules/Microsoft/README.md) |
+| Microsoft | [711 条](./Shadowrocket/rules/Microsoft/README.md) | [711 条](./QuantumultX/rules/Microsoft/README.md) | [711 条](./Loon/rules/Microsoft/README.md) | [707 条](./Stash/rules/Microsoft/README.md) |
 | PayPal | [247 条](./Shadowrocket/rules/PayPal/README.md) | [247 条](./QuantumultX/rules/PayPal/README.md) | [247 条](./Loon/rules/PayPal/README.md) | [246 条](./Stash/rules/PayPal/README.md) |
 | Porn | [6787 条](./Shadowrocket/rules/Porn/README.md) | [6787 条](./QuantumultX/rules/Porn/README.md) | [6787 条](./Loon/rules/Porn/README.md) | [6786 条](./Stash/rules/Porn/README.md) |
-| Talkatone | [15 条](./Shadowrocket/rules/Talkatone/README.md) | [15 条](./QuantumultX/rules/Talkatone/README.md) | [15 条](./Loon/rules/Talkatone/README.md) | [15 条](./Stash/rules/Talkatone/README.md) |
-| Telegram | [50 条](./Shadowrocket/rules/Telegram/README.md) | [50 条](./QuantumultX/rules/Telegram/README.md) | [50 条](./Loon/rules/Telegram/README.md) | [44 条](./Stash/rules/Telegram/README.md) |
+| Talkatone | [14 条](./Shadowrocket/rules/Talkatone/README.md) | [14 条](./QuantumultX/rules/Talkatone/README.md) | [14 条](./Loon/rules/Talkatone/README.md) | [14 条](./Stash/rules/Talkatone/README.md) |
+| Telegram | [52 条](./Shadowrocket/rules/Telegram/README.md) | [52 条](./QuantumultX/rules/Telegram/README.md) | [52 条](./Loon/rules/Telegram/README.md) | [46 条](./Stash/rules/Telegram/README.md) |
 | Tencent | [2523 条](./Shadowrocket/rules/Tencent/README.md) | [2523 条](./QuantumultX/rules/Tencent/README.md) | [2523 条](./Loon/rules/Tencent/README.md) | [2523 条](./Stash/rules/Tencent/README.md) |
 | TencentGlobal | [118 条](./Shadowrocket/rules/TencentGlobal/README.md) | [118 条](./QuantumultX/rules/TencentGlobal/README.md) | [118 条](./Loon/rules/TencentGlobal/README.md) | [118 条](./Stash/rules/TencentGlobal/README.md) |
-| TikTok | [56 条](./Shadowrocket/rules/TikTok/README.md) | [56 条](./QuantumultX/rules/TikTok/README.md) | [56 条](./Loon/rules/TikTok/README.md) | [54 条](./Stash/rules/TikTok/README.md) |
+| TikTok | [93 条](./Shadowrocket/rules/TikTok/README.md) | [93 条](./QuantumultX/rules/TikTok/README.md) | [93 条](./Loon/rules/TikTok/README.md) | [91 条](./Stash/rules/TikTok/README.md) |
 | X | [35 条](./Shadowrocket/rules/X/README.md) | [35 条](./QuantumultX/rules/X/README.md) | [35 条](./Loon/rules/X/README.md) | [34 条](./Stash/rules/X/README.md) |
 | XiaoHongShu | [13 条](./Shadowrocket/rules/XiaoHongShu/README.md) | [13 条](./QuantumultX/rules/XiaoHongShu/README.md) | [13 条](./Loon/rules/XiaoHongShu/README.md) | [13 条](./Stash/rules/XiaoHongShu/README.md) |
 | YouTube | [182 条](./Shadowrocket/rules/YouTube/README.md) | [182 条](./QuantumultX/rules/YouTube/README.md) | [182 条](./Loon/rules/YouTube/README.md) | [181 条](./Stash/rules/YouTube/README.md) |
@@ -98,7 +98,7 @@ image/collection_<序号>/         图标等图片资源，按样式与尺寸分
 
 本仓库的规则、模块与图标参考或整理自以下项目，感谢各位作者的分享！
 
-- **分流规则**：[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) · [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
+- **分流规则**：[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
 - **模块 / 插件 / 重写 / 覆写**：[fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Moli-X/Resources](https://github.com/Moli-X/Resources) · [BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [xxxjacc/SurgeModule](https://github.com/xxxjacc/SurgeModule) · [Maasea/sgmodule](https://github.com/Maasea/sgmodule)
 - **图标**：[Koolson/Qure](https://github.com/Koolson/Qure)
 
