@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | China |
-| 最后更新时间 | `2026-12-16` |
+| 最后更新时间 | `2026-12-21` |
 | 规则文件 | [China_Domain.list](./China_Domain.list)<br>[China_IPv4.list](./China_IPv4.list)<br>[China_IPv6.list](./China_IPv6.list) |
 
 ## 规则统计
@@ -217,8 +217,12 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 
 更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。
 
-| 来源 | 地址 |
-| --- | --- |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list><br><https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list><br><https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIpV6.list> |
-| [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/cncidr.txt> |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaIPs/ChinaIPs.list> |
+本规则主要采集 ACL4SSR、Loyalsoldier、blackmatrix7 的国内域名与 IP 段，另合并 MetaCubeX geoip 的大陆 IP 段。MetaCubeX geosite cn 与 QuixoticHeart cn.list 各有约 10 万个域名，合并后规则体积会增加数十倍。QuixoticHeart cncidr.list 多出的 IP 段多为按地理库归到国内的海外机房地址与个人 IPv6 隧道。这三份只作参考，不参与合并。
+
+| 来源 | 地址 | 备注 |
+| --- | --- | --- |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list><br><https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list> | geosite 仅参考，未采集 |
+| [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | <https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/cn.list><br><https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/cncidr.list> | 仅参考，未采集 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list><br><https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list><br><https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIpV6.list> |  |
+| [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/cncidr.txt> |  |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list><br><https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaIPs/ChinaIPs.list> |  |

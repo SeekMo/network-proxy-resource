@@ -56,12 +56,12 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，IP 段以 IANA 特殊用途地址登记表为准，不下载来源 | — |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 与 fmz200 模块的 `[Rule]` 段合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组；同时生成 BlockHttpDNS 模块，规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口 | `BROAD_NETS`（宽泛网段）/ `EXCLUDE_DOMAINS` / `EXCLUDE_NETS` |
-| China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，IP 段聚合 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
+| China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，另合并 MetaCubeX geoip 的 IP 段，IP 段聚合，MetaCubeX geosite 与 QuixoticHeart 的域名列表只列为参考 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AI 细分规则 | `build_rules_ai_split.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
 | Apple | `build_rules_apple.py` | MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与其它」，中文域名转成 Punycode，IP 段只保留 `APPLE_NETS` / `APPLE_NETS6`（RIPEstat 核对的 AS714 公告段）内的条目 | `EXCLUDE_SUFFIX` |
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「百度其它」，中文域名转成 Punycode | `EXCLUDE_SUFFIX` |
-| BiliBili | `build_rules_bilibili.py` | MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的大陆版、港澳台番剧与海外版规则合并去重，按 `GROUPS`（正则）分组，海外版域名归入「海外版」，`INTL_NETS` 内的 IP 归入「海外IP段」 | `EXCLUDE_SUFFIX` / `EXCLUDE_NETS` |
+| BiliBili | `build_rules_bilibili.py` | MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的大陆版、港澳台番剧与海外版规则合并去重，按 `GROUPS`（正则）分组，海外版域名归入「海外版」，`INTL_NETS` 内的 IP 归入「海外IP段」 | `EXCLUDE_SUFFIX` / `EXCLUDE_NETS` |
 | CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、ACL4SSR、blackmatrix7、iab0x00 合并去重，按 `GROUPS`（正则）分组，未归类的新域名进入「其它」 | `EXCLUDE_SUFFIX` |
 | DouYin | `build_rules_douyin.py` | MetaCubeX、ACL4SSR、blackmatrix7 合并去重，LM-Firefly 只取 `LM_SECTIONS` 中与抖音相关的分段，「字节跳动」通用段再按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤，扩充前已收录的保留在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组，未命中的归入「字节跳动其它」，已在 TikTok、AI 规则中的域名自动排除 | `EXCLUDE_SUFFIX` |
 | GitHub | `build_rules_github.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌、活动与其它」，`is_github()` 供 Microsoft 规则排除 GitHub 域名 | `EXCLUDE_SUFFIX` |
@@ -130,7 +130,8 @@ python3 01_basic-files/gen/gen_icon_json.py           # 生成所有图标集合
 | `description` | 规则简介，显示在 README 顶部 |
 | `groups` | 分组说明，键为规则文件中的 `# 分组名` 注释 |
 | `notes.<客户端>` | 追加到该客户端 README「注意事项」末尾的说明 |
-| `sources` | 数据来源 `[{name, usage, urls, link?, thanks?}]`：`usage` 仅作维护备注，不写入 README。非 GitHub 来源可用 `link` 指定链接。数据服务、官方 IP 段等不算参考项目的来源加 `"thanks": false`，不列进根目录「特别感谢」 |
+| `sources_note` | 写在「数据来源」表格上方的说明，可写成字符串或数组（逐句拼接），用于说明哪些来源参与合并、哪些只作参考（如 China） |
+| `sources` | 数据来源 `[{name, usage, urls, note?, link?, thanks?}]`：`usage` 仅作维护备注，不写入 README。`note` 写入「备注」列，只给仅作参考、未采集的来源填写，正常采集的来源不写。非 GitHub 来源可用 `link` 指定链接。数据服务、官方 IP 段等不算参考项目的来源加 `"thanks": false`，不列进根目录「特别感谢」 |
 | `policy` / `tag` | 使用说明示例中的策略与规则名称（Loon、QuantumultX），不写时都用规则名 |
 | `policy_fixed` | `policy` 为 `DIRECT` / `REJECT` 时默认视为固定策略。示例写内置策略、实际会换成自定义策略组时设为 `false`（如 AdBlock） |
 | `position_note` | 设为 `false` 时不输出「放在 `GEOIP,CN` 之前」的通用位置说明，由 `notes` 自行说明（如 AdBlock 应放在最前面） |

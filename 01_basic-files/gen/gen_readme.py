@@ -14,8 +14,8 @@ files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_basic-files/meta/meta_rules.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
 可选的 order（规则顺序要点，四个客户端共用）以 GitHub 红色警示块 [!CAUTION] 显示在「注意事项」最前面，
-可选的 sources（[{name, usage, urls, link}]）生成「数据来源」一节（表格只列来源与地址，
-usage 仅作维护备注，不写入 README）。
+可选的 sources（[{name, usage, urls, note, link}]）生成「数据来源」一节（表格列出来源、地址与备注，
+usage 仅作维护备注，不写入 README；note 写入「备注」列，只给仅作参考、未采集的来源填写），可选的 sources_note 写在表格上方，说明哪些来源参与合并、哪些只作参考。
 最后更新时间取规则文件头部的 `# UPDATED:`。
 
 用法：
@@ -484,11 +484,14 @@ def build(client, name, meta):
         parts += ["## 数据来源", "", f"本规则由 `01_basic-files/build-rules/build_rules_ai_split.py` 从 [{leaf(parent)}](../README.md) 规则中按分组拆分生成，"
                   f"不单独维护。数据来源见 {leaf(parent)} 规则的「数据来源」。", ""]
     elif meta.get("sources"):
-        parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
-                  "| 来源 | 地址 |", "| --- | --- |"]
+        parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", ""]
+        note = meta.get("sources_note")
+        if note:  # 说明哪些来源参与合并、哪些只作参考
+            parts += ["".join(note) if isinstance(note, list) else note, ""]
+        parts += ["| 来源 | 地址 | 备注 |", "| --- | --- | --- |"]
         for s in meta["sources"]:
             links = "<br>".join(f"<{u}>" for u in s["urls"])
-            parts.append(f"| {source_name(s)} | {links} |")
+            parts.append(f"| {source_name(s)} | {links} | {s.get('note', '')} |")
         parts.append("")
     return "\n".join(parts).rstrip("\n") + "\n", types
 

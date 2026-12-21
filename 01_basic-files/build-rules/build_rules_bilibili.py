@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的哔哩哔哩规则，生成四个客户端的 BiliBili 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的哔哩哔哩规则，生成四个客户端的 BiliBili 规则。
 
-七个来源（大陆版、港澳台番剧 HMT、海外版 bilibili.tv）全部合并到一个规则中，使用时按需要切换策略。
+八个来源（大陆版、港澳台番剧 HMT、海外版 bilibili.tv）全部合并到一个规则中，使用时按需要切换策略。
 按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「其它」分组。海外版的域名（INTL_SUFFIX、INTL_DOMAINS）
 单独分组，IP 段按 INTL_NETS 分成海外与国内两组，便于识别。
 EXCLUDE_SUFFIX 中的域名、EXCLUDE_NETS 中的 IP 不收录（写明原因）；PROCESS-NAME、USER-AGENT 不收录。
@@ -26,10 +26,11 @@ NAME = "BiliBili"
 # 来源文件名 → 原始地址（与 meta_rules.json 中 BiliBili 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_bilibili.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list",
-    "ACL4SSR_Bilibili.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list",
-    "ACL4SSR_BilibiliHMT.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list",
+    "QuixoticHeart_bilibili.list": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/bilibili.list",
     "LM-Firefly_BiliBili.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/BiliBili.list",
     "LM-Firefly_BiliBiliHMT.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/BiliBiliHMT.list",
+    "ACL4SSR_Bilibili.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list",
+    "ACL4SSR_BilibiliHMT.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list",
     "blackmatrix7_BiliBili.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list",
     "blackmatrix7_BiliBiliIntl.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBiliIntl/BiliBiliIntl.list",
 }

@@ -83,6 +83,7 @@
           "https://stat.ripe.net/data/as-overview/data.json?resource=AS62041",
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS62041"
         ],
+        "note": "用于核对 IP 段，未采集",
         "thanks": false
       }
     ],
@@ -197,6 +198,7 @@
         "urls": [
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
         ],
+        "note": "用于核对 IP 段，未采集",
         "thanks": false
       }
     ],
@@ -622,6 +624,7 @@
         "urls": [
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714"
         ],
+        "note": "用于核对 IP 段，未采集",
         "thanks": false
       }
     ],
@@ -1353,11 +1356,10 @@
         ]
       },
       {
-        "name": "ACL4SSR/ACL4SSR",
-        "usage": "Bilibili.list 为大陆版，BilibiliHMT.list 为港澳台番剧，去掉公共 DNS 与腾讯云 CDN",
+        "name": "QuixoticHeart/rule-set",
+        "usage": "大陆版域名参考，其中的 mincdn.com 是腾讯云 CDN 共用域名，不收录",
         "urls": [
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list",
-          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/bilibili.list"
         ]
       },
       {
@@ -1366,6 +1368,14 @@
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/BiliBili.list",
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/BiliBiliHMT.list"
+        ]
+      },
+      {
+        "name": "ACL4SSR/ACL4SSR",
+        "usage": "Bilibili.list 为大陆版，BilibiliHMT.list 为港澳台番剧，去掉公共 DNS 与腾讯云 CDN",
+        "urls": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list",
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
         ]
       },
       {
@@ -1513,6 +1523,7 @@
           "https://stat.ripe.net/data/whois/data.json?resource=160.79.104.0",
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358"
         ],
+        "note": "用于核对 IP 段，未采集",
         "thanks": false
       }
     ],
@@ -1585,35 +1596,40 @@
         "usage": "私有与保留 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "Loyalsoldier/surge-rules",
         "usage": "局域网域名、路由器管理域名与反向解析域名参考",
         "urls": [
           "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/private.txt"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "ACL4SSR/ACL4SSR",
         "usage": "域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "LM-Firefly/Rules",
         "usage": "RFC 保留域名、反向解析域名与 IP 段参考",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "blackmatrix7/ios_rule_script",
         "usage": "域名与 IP 段参考（同一应用各客户端内容相同，只取 Shadowrocket 版）",
         "urls": [
           "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "IANA 特殊用途地址登记表",
@@ -1622,6 +1638,7 @@
           "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
           "https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml"
         ],
+        "note": "用于核对 IP 段，未采集",
         "thanks": false
       }
     ]
@@ -1676,6 +1693,24 @@
     },
     "sources": [
       {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "geoip 的大陆 IPv4 / IPv6 段参与合并；geosite cn 约 11 万个域名，合并后规则体积会增加数十倍，只作参考",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list",
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
+        ],
+        "note": "geosite 仅参考，未采集"
+      },
+      {
+        "name": "QuixoticHeart/rule-set",
+        "usage": "cn.list 约 10 万个国内域名后缀，与 MetaCubeX geosite cn 基本重合，规模过大，只作参考；cncidr.list 比现有 IP 段多出 IPv4 305 段、IPv6 7609 段，多为按地理库归到国内的海外机房地址与 Hurricane Electric 隧道 /64，不合并，只作参考",
+        "urls": [
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/cn.list",
+          "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/cncidr.list"
+        ],
+        "note": "仅参考，未采集"
+      },
+      {
         "name": "ACL4SSR/ACL4SSR",
         "usage": "国内域名、关键词，中国大陆 IPv4 / IPv6 地址段",
         "urls": [
@@ -1700,6 +1735,10 @@
           "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaIPs/ChinaIPs.list"
         ]
       }
+    ],
+    "sources_note": [
+      "本规则主要采集 ACL4SSR、Loyalsoldier、blackmatrix7 的国内域名与 IP 段，另合并 MetaCubeX geoip 的大陆 IP 段。",
+      "MetaCubeX geosite cn 与 QuixoticHeart cn.list 各有约 10 万个域名，合并后规则体积会增加数十倍。QuixoticHeart cncidr.list 多出的 IP 段多为按地理库归到国内的海外机房地址与个人 IPv6 隧道。这三份只作参考，不参与合并。"
     ]
   },
   "Global": {
@@ -1749,28 +1788,32 @@
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geosite/proxy.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "LM-Firefly/Rules",
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "Loyalsoldier/clash-rules",
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "ACL4SSR/ACL4SSR",
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
-        ]
+        ],
+        "note": "仅参考，未采集"
       },
       {
         "name": "blackmatrix7/ios_rule_script",
@@ -1835,7 +1878,8 @@
         "usage": "仅列为参考，未合并",
         "urls": [
           "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/reject.txt"
-        ]
+        ],
+        "note": "仅参考，未采集"
       }
     ]
   },

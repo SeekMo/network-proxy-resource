@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""同步 ACL4SSR、Loyalsoldier、blackmatrix7 的国内规则，生成四个客户端的 China 规则。
+"""同步 MetaCubeX、ACL4SSR、Loyalsoldier、blackmatrix7 的国内规则，生成四个客户端的 China 规则。
+
+MetaCubeX 只取 geoip 的大陆地址段；MetaCubeX geosite cn 与 QuixoticHeart cn 的域名列表约 11 万条，
+合并后规则体积会增加数十倍；QuixoticHeart cncidr 多出的 IP 段多为海外机房地址与 Hurricane Electric 隧道 /64。
+这三份只列为参考来源（写在 meta_rules.json），不参与合并。
 
 输出（四个客户端相同的三个文件，Stash 另有 .yaml）：
   <客户端>/rules/China/China_Domain.list   国内顶级域名、关键词、国内服务域名
@@ -25,6 +29,7 @@ NAME = "China"
 
 # 来源文件名 → 原始地址（与 meta_rules.json 中 China 的 sources 保持一致）
 SOURCES = {
+    "MetaCubeX_geoip_cn.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list",
     "ACL4SSR_ChinaDomain.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
     "ACL4SSR_ChinaIp.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list",
     "ACL4SSR_ChinaIpV6.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIpV6.list",
@@ -33,7 +38,7 @@ SOURCES = {
     "blackmatrix7_China_Domain.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list",
     "blackmatrix7_ChinaIPs.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaIPs/ChinaIPs.list",
 }
-IP_SOURCES = ["ACL4SSR_ChinaIp.list", "ACL4SSR_ChinaIpV6.list", "Loyalsoldier_cncidr.txt", "blackmatrix7_ChinaIPs.list"]
+IP_SOURCES = ["MetaCubeX_geoip_cn.list", "ACL4SSR_ChinaIp.list", "ACL4SSR_ChinaIpV6.list", "Loyalsoldier_cncidr.txt", "blackmatrix7_ChinaIPs.list"]
 
 TLD = ["cn", "xn--fiqs8s", "xn--55qx5d", "xn--io0a7i"]  # .cn .中国 .公司 .网络
 SKIP_SUFFIX = {"ms"}  # 蒙特塞拉特国家域名，并非国内域名
@@ -90,7 +95,7 @@ def ip_groups(src_dir, extra_ip):
     v4, v6 = [], []
     for fname in IP_SOURCES:
         for s in src(fname, src_dir):
-            n = ip.ip_network(s.split(",")[1], strict=False)
+            n = ip.ip_network(s.split(",")[1] if "," in s else s, strict=False)  # MetaCubeX geoip 每行只有地址段
             (v4 if n.version == 4 else v6).append(n)
     cn4, cn6 = list(ip.collapse_addresses(v4)), list(ip.collapse_addresses(v6))
 

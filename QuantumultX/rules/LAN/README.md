@@ -127,11 +127,11 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 
 更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。
 
-| 来源 | 地址 |
-| --- | --- |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | <https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt> |
-| [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/private.txt> |
-| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list> |
-| [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list> |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list> |
-| IANA 特殊用途地址登记表 | <https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml><br><https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml> |
+| 来源 | 地址 | 备注 |
+| --- | --- | --- |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | <https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt> | 仅参考，未采集 |
+| [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | <https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/private.txt> | 仅参考，未采集 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | <https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list> | 仅参考，未采集 |
+| [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | <https://raw.githubusercontent.com/LM-Firefly/Rules/master/Special/Local-LAN.list> | 仅参考，未采集 |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | <https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list> | 仅参考，未采集 |
+| IANA 特殊用途地址登记表 | <https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml><br><https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml> | 用于核对 IP 段，未采集 |
