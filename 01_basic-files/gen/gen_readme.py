@@ -523,6 +523,10 @@ def children_table(client, name):
     return "\n".join(["| 规则 | 数量(条) | 包含分组 |", "| --- | --- | --- |"] + rows) if rows else ""
 
 
+# 规则列表（根目录 README 等）中固定排在最前面的规则，按使用时的先后顺序；其余按名称字母顺序（不区分大小写）
+PINNED_RULES = ["LAN", "AdBlock", "BlockHttpDNS", "China", "Global"]
+
+
 def all_rule_names():
     names = set()
     for c in CLIENTS:
@@ -530,7 +534,8 @@ def all_rule_names():
         if os.path.isdir(d):
             names.update(n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)))
     out = []
-    for n in sorted(names):
+    pinned = [n for n in PINNED_RULES if n in names]
+    for n in pinned + sorted(names - set(pinned), key=str.lower):
         out += [n] + child_names(n)
     return out
 
