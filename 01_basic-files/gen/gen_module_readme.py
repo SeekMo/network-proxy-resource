@@ -11,11 +11,11 @@
 名称、简介、更新时间、参考来源取自文件头（#!name / #!desc / #!date / #!reference，
 Stash 为 name / desc / date 与注释行 #!reference:）；条目总数、分组、MITM 域名从文件解析。
 分组取条目上方的注释，写成「# 分组名：说明」时会拆成分类与说明两列。
-01_scripts/modules_meta.json 中可选的 notes.common / notes.<客户端> 会追加到「注意事项」。
+01_basic-files/meta/meta_modules.json 中可选的 notes.common / notes.<客户端> 会追加到「注意事项」。
 
 用法：
-  python3 01_scripts/gen_module_readme.py                   # 生成所有模块
-  python3 01_scripts/gen_module_readme.py Meitu_AdBlock ... # 只生成指定模块（也可写应用目录名，如 Meitu）
+  python3 01_basic-files/gen/gen_module_readme.py                   # 生成所有模块
+  python3 01_basic-files/gen/gen_module_readme.py Meitu_AdBlock ... # 只生成指定模块（也可写应用目录名，如 Meitu）
 """
 import json
 import os
@@ -28,7 +28,7 @@ sys.dont_write_bytecode = True  # 复用 gen_readme 时不生成 __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_readme import BACKUP, MIRROR_TIP, MIRRORS, PRIMARY, ROOT, SRC  # noqa: E402
 
-META_FILE = os.path.join(ROOT, "01_scripts", "modules_meta.json")
+META_FILE = os.path.join(ROOT, "01_basic-files", "meta", "meta_modules.json")
 
 # 客户端: (目录, 扩展名, 叫法)
 KINDS = OrderedDict([

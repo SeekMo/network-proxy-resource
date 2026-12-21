@@ -10,9 +10,9 @@ IP 段只保留落在 Apple 自有 ASN（AS714）公告段内的条目，来源�
   Stash：Stash/rules/Apple/Apple_Domain.yaml/.list、Apple_IP.yaml/.list
 
 用法：
-  python3 01_scripts/build_apple_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_apple_rules.py --updated 2026-12-19
-  python3 01_scripts/build_apple_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_apple.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_apple.py --updated 2026-12-19
+  python3 01_basic-files/build-rules/build_rules_apple.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py Apple 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -22,7 +22,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args
 
 NAME = "Apple"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 Apple 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 Apple 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_apple.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
     "LM-Firefly_Apple.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Apple.list",

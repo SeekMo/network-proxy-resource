@@ -3,16 +3,16 @@
 
 三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌、活动与其它」分组。
 EXCLUDE_SUFFIX 中的域名（含子域名）不收录（写明原因）。来源中没有 IP 段。
-GitHub 从 Microsoft 规则中拆出：build_microsoft_rules.py 用本脚本的 is_github() 排除这些域名，两个规则互不重复。
+GitHub 从 Microsoft 规则中拆出：build_rules_microsoft.py 用本脚本的 is_github() 排除这些域名，两个规则互不重复。
 
 输出：
   Shadowrocket / Loon / QuantumultX：<客户端>/rules/GitHub/GitHub.list
   Stash：Stash/rules/GitHub/GitHub_Domain.yaml/.list（不含关键词）
 
 用法：
-  python3 01_scripts/build_github_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_github_rules.py --updated 2026-12-20
-  python3 01_scripts/build_github_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_github.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_github.py --updated 2026-12-20
+  python3 01_basic-files/build-rules/build_rules_github.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py GitHub 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -22,7 +22,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args
 
 NAME = "GitHub"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 GitHub 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 GitHub 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_github.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.list",
     "LM-Firefly_Github.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Github.list",

@@ -4,11 +4,11 @@
 规则与模块的条目数分别复用 gen_readme.py、gen_module_readme.py 的解析结果，
 每个单元格链接到对应客户端目录下的 README。新增或修改规则、模块后重新运行即可。
 
-「特别感谢」自动汇总：rules_meta.json 各规则的 sources（标了 "thanks": false 的不列）、
+「特别感谢」自动汇总：meta_rules.json 各规则的 sources（标了 "thanks": false 的不列）、
 各模块文件头的 #!reference，以及下方 ICON_THANKS 中的图标来源。
 
 用法：
-  python3 01_scripts/gen_root_readme.py
+  python3 01_basic-files/gen/gen_root_readme.py
 """
 import json
 import os
@@ -167,7 +167,7 @@ def main():
         "Stash/override/<应用>/           Stash 覆写 <模块名>.stoverride",
         "common-js/<应用>/                模块、插件、重写、覆写共用的 JS 脚本",
         "image/collection_<序号>/         图标等图片资源，按样式与尺寸分组（见 image/README.md）",
-        "01_scripts/                      规则文件与 README 生成脚本、元数据（见 01_scripts/README.md）",
+        "01_basic-files/                  规则文件与 README 生成脚本、元数据（见 01_basic-files/README.md）",
         "```",
         "",
         "## 说明",

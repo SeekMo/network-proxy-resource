@@ -10,9 +10,9 @@ IP 段只保留落在 Meta 自有 ASN（AS32934）公告段内的条目，来源
   Stash：Stash/rules/Meta/Meta_Domain.yaml/.list（不含关键词）、Meta_IP.yaml/.list（不含 ASN）
 
 用法：
-  python3 01_scripts/build_meta_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_meta_rules.py --updated 2026-12-18
-  python3 01_scripts/build_meta_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_meta.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_meta.py --updated 2026-12-18
+  python3 01_basic-files/build-rules/build_rules_meta.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py Meta 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -21,7 +21,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, parse_args, read
 
 NAME = "Meta"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 Meta 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 Meta 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_facebook.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/facebook.list",
     "LM-Firefly_Facebook.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Facebook.list",

@@ -4,7 +4,7 @@
 四个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组。整理时：
   - SHARED_SUFFIX 是 Google 其它服务共用的域名，留在 Google 规则，本规则只收录其中 YouTube 专用的子域名；
   - EXTRA_SUFFIX 是来源缺失、手动补充的域名；
-  - IP 段为 Google（AS15169）中 YouTube 使用的段，Google 规则不再收录（见 build_google_rules.py 的 YOUTUBE_IPS）；
+  - IP 段为 Google（AS15169）中 YouTube 使用的段，Google 规则不再收录（见 build_rules_google.py 的 YOUTUBE_IPS）；
   - USER-AGENT 不收录。
 
 输出：
@@ -12,9 +12,9 @@
   Stash：Stash/rules/YouTube/YouTube_Domain.yaml/.list（不含关键词）、YouTube_IP.yaml/.list
 
 用法：
-  python3 01_scripts/build_youtube_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_youtube_rules.py --updated 2026-12-19
-  python3 01_scripts/build_youtube_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_youtube.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_youtube.py --updated 2026-12-19
+  python3 01_basic-files/build-rules/build_rules_youtube.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py YouTube 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -24,7 +24,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, parse_args, read
 
 NAME = "YouTube"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 YouTube 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 YouTube 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_youtube.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
     "ACL4SSR_YouTube.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",

@@ -193,7 +193,7 @@
       },
       {
         "name": "RIPEstat",
-        "usage": "核对 AS32934 实际公告的 IP 段，剔除来源中混入的 AWS、IBM Cloud、Google、LINE 地址（见 build_meta_rules.py 的 META_NETS）",
+        "usage": "核对 AS32934 实际公告的 IP 段，剔除来源中混入的 AWS、IBM Cloud、Google、LINE 地址（见 build_rules_meta.py 的 META_NETS）",
         "urls": [
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
         ],
@@ -611,7 +611,7 @@
       },
       {
         "name": "RIPEstat",
-        "usage": "核对 AS714 实际公告的 IP 段，剔除来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段（见 build_apple_rules.py 的 APPLE_NETS）",
+        "usage": "核对 AS714 实际公告的 IP 段，剔除来源中混入的 Verizon、Level 3 地址与未公告的旧 Claris 段（见 build_rules_apple.py 的 APPLE_NETS）",
         "urls": [
           "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714"
         ],
@@ -951,7 +951,7 @@
       },
       {
         "name": "LM-Firefly/Rules",
-        "usage": "域名参考，只取字节跳动基础服务、抖音、火山、今日头条、西瓜视频分段，IP-CIDR、PROCESS-NAME、USER-AGENT 不收录",
+        "usage": "域名参考，只取字节跳动基础服务、抖音、火山、今日头条、西瓜视频分段（基础服务段按 LM_BASE_ALLOW / LM_BASE_DENY 过滤，扩充前已收录的写在 LM_BASE_KEEP），IP-CIDR、PROCESS-NAME、USER-AGENT 不收录",
         "urls": [
           "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/ByteDance.list"
         ]
@@ -973,28 +973,28 @@
         "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
         "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
         "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
-        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。其中字节跳动基础服务一段已扩充为字节跳动全部业务，只收录抖音系产品与字节跳动自有的 DNS、调度、CDN 域名，火山引擎云服务（也给其它公司使用）、飞书、Coze、豆包、测试环境与看不出归属的域名不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
         "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
       ],
       "Loon": [
         "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
         "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
         "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
-        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。其中字节跳动基础服务一段已扩充为字节跳动全部业务，只收录抖音系产品与字节跳动自有的 DNS、调度、CDN 域名，火山引擎云服务（也给其它公司使用）、飞书、Coze、豆包、测试环境与看不出归属的域名不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
         "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
       ],
       "QuantumultX": [
         "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
         "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
         "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
-        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。其中字节跳动基础服务一段已扩充为字节跳动全部业务，只收录抖音系产品与字节跳动自有的 DNS、调度、CDN 域名，火山引擎云服务（也给其它公司使用）、飞书、Coze、豆包、测试环境与看不出归属的域名不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
         "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。"
       ],
       "Stash": [
         "本规则与 [China](../China/README.md) 有较多重叠（`douyin.com`、`snssdk.com`、`toutiao.com` 等），希望抖音走单独策略时，本规则需要放在 China 规则之前。",
         "[AdBlock](../AdBlock/README.md) 中有本规则域名下的广告与统计子域名（如 `ad.toutiao.com`、`ads*.zijieapi.com`、`analytics.snssdk.com`），AdBlock 放在本规则之前时这部分请求会被拦截。",
         "本规则只收录抖音中国大陆版，以及抖音依赖的字节跳动国内基础服务、CDN 与调度域名、今日头条与西瓜视频的共用域名。TikTok 国际版见 [TikTok](../TikTok/README.md)，两个规则没有重叠。生成时会排除已在 TikTok、[AI](../AI/README.md) 规则中的域名。",
-        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
+        "ACL4SSR、LM-Firefly 的来源是整个字节跳动的规则。LM-Firefly 只收录字节跳动基础服务、抖音、抖音火山版、今日头条、西瓜视频这几个分段，飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。其中字节跳动基础服务一段已扩充为字节跳动全部业务，只收录抖音系产品与字节跳动自有的 DNS、调度、CDN 域名，火山引擎云服务（也给其它公司使用）、飞书、Coze、豆包、测试环境与看不出归属的域名不收录。ACL4SSR 中混入的快手域名 `gifshow.com`、`kspkg.com` 也不收录。",
         "来源中唯一的 IP `114.246.10.65/32` 属于北京联通公网段，无法核实是字节跳动的地址，不收录。",
         "来源中没有 IP 段与关键词，Stash 版本只有 `DouYin_Domain` 一个规则集，条目与其它客户端一致。"
       ]

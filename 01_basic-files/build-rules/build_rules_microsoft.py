@@ -4,27 +4,27 @@
 三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「收购、活动与其它」分组。
 EXCLUDE_SUFFIX 中的域名（含子域名）不收录，EXCLUDE_DOMAINS 只排除该条目本身（均写明原因）；
 单标签后缀只保留 Microsoft 品牌顶级域 BRAND_TLDS。
-GitHub 与 npm 已拆分为单独的 GitHub 规则，按 build_github_rules.is_github() 排除。USER-AGENT 不收录。来源中没有 IP 段。
+GitHub 与 npm 已拆分为单独的 GitHub 规则，按 build_rules_github.is_github() 排除。USER-AGENT 不收录。来源中没有 IP 段。
 
 输出：
   Shadowrocket / Loon / QuantumultX：<客户端>/rules/Microsoft/Microsoft.list
   Stash：Stash/rules/Microsoft/Microsoft_Domain.yaml/.list（不含关键词）
 
 用法：
-  python3 01_scripts/build_microsoft_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_microsoft_rules.py --updated 2026-12-20
-  python3 01_scripts/build_microsoft_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_microsoft.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_microsoft.py --updated 2026-12-20
+  python3 01_basic-files/build-rules/build_rules_microsoft.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py Microsoft 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
 import re
 
-from build_github_rules import is_github
+from build_rules_github import is_github
 from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args, read_source, write_list, write_stash
 
 NAME = "Microsoft"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 Microsoft 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 Microsoft 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_microsoft.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list",
     "LM-Firefly_Microsoft.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Microsoft.list",

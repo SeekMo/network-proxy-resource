@@ -8,8 +8,8 @@
 格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同：{"name", "description", "icons": [{"name", "url"}]}。
 
 用法：
-  python3 01_scripts/gen_icon_json.py                  # 生成所有集合
-  python3 01_scripts/gen_icon_json.py collection_01    # 只生成指定集合
+  python3 01_basic-files/gen/gen_icon_json.py                  # 生成所有集合
+  python3 01_basic-files/gen/gen_icon_json.py collection_01    # 只生成指定集合
 """
 import json
 import os

@@ -12,7 +12,7 @@ AI 规则（<客户端>/rules/AI/AI.list 等）是手工维护的原稿，作为
 文件头的 UPDATED 沿用 AI.list。
 
 用法：
-  python3 01_scripts/build_ai_split_rules.py
+  python3 01_basic-files/build-rules/build_rules_ai_split.py
 修改 AI.list 后重新运行，再运行 gen_readme.py 与 gen_root_readme.py 更新 README。
 """
 import os

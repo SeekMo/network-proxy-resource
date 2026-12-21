@@ -12,9 +12,9 @@
     其余单独成「直连服务」分组；被直连服务大段覆盖的大陆小段不再重复列出。
 
 用法：
-  python3 01_scripts/build_china_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_china_rules.py --updated 2026-12-16
-  python3 01_scripts/build_china_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_china.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_china.py --updated 2026-12-16
+  python3 01_basic-files/build-rules/build_rules_china.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py China 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -23,7 +23,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, parse_args, read
 
 NAME = "China"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 China 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 China 的 sources 保持一致）
 SOURCES = {
     "ACL4SSR_ChinaDomain.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
     "ACL4SSR_ChinaIp.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list",

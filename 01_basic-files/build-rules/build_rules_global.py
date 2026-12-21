@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """同步 blackmatrix7 的 Global 规则，生成四个客户端的 Global（国际代理）规则。
 
-只同步 blackmatrix7；MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则只列在 rules_meta.json
+只同步 blackmatrix7；MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则只列在 meta_rules.json
 的数据来源中，不参与合并。去掉被上级后缀覆盖的子域名、聚合 IP 段；USER-AGENT 不收录。
 
 输出（四个客户端相同的两个文件，Stash 另有 .yaml）：
@@ -9,9 +9,9 @@
   <客户端>/rules/Global/Global_IP.list       IPv4、IPv6 段
 
 用法：
-  python3 01_scripts/build_global_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_global_rules.py --updated 2026-12-17
-  python3 01_scripts/build_global_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_global.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_global.py --updated 2026-12-17
+  python3 01_basic-files/build-rules/build_rules_global.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py Global 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -20,7 +20,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args
 
 NAME = "Global"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 Global 的 blackmatrix7 来源保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 Global 的 blackmatrix7 来源保持一致）
 SOURCES = {
     "blackmatrix7_Global_Domain.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global_Domain.list",
     "blackmatrix7_Global.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list",

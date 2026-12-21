@@ -11,9 +11,9 @@ EXCLUDE_SUFFIX 中的域名、EXCLUDE_NETS 中的 IP 不收录（写明原因）
   Stash：Stash/rules/BiliBili/BiliBili_Domain.yaml/.list、BiliBili_IP.yaml/.list
 
 用法：
-  python3 01_scripts/build_bilibili_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_bilibili_rules.py --updated 2026-12-20
-  python3 01_scripts/build_bilibili_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_bilibili.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_bilibili.py --updated 2026-12-20
+  python3 01_basic-files/build-rules/build_rules_bilibili.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py BiliBili 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -23,7 +23,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args
 
 NAME = "BiliBili"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 BiliBili 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 BiliBili 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_bilibili.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.list",
     "ACL4SSR_Bilibili.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list",

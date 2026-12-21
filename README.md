@@ -33,7 +33,7 @@
 | BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
 | China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
 | CryptoCurrency | [396 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [396 条](./QuantumultX/rules/CryptoCurrency/README.md) | [396 条](./Loon/rules/CryptoCurrency/README.md) | [392 条](./Stash/rules/CryptoCurrency/README.md) |
-| DouYin | [266 条](./Shadowrocket/rules/DouYin/README.md) | [266 条](./QuantumultX/rules/DouYin/README.md) | [266 条](./Loon/rules/DouYin/README.md) | [266 条](./Stash/rules/DouYin/README.md) |
+| DouYin | [362 条](./Shadowrocket/rules/DouYin/README.md) | [362 条](./QuantumultX/rules/DouYin/README.md) | [362 条](./Loon/rules/DouYin/README.md) | [362 条](./Stash/rules/DouYin/README.md) |
 | GitHub | [62 条](./Shadowrocket/rules/GitHub/README.md) | [62 条](./QuantumultX/rules/GitHub/README.md) | [62 条](./Loon/rules/GitHub/README.md) | [61 条](./Stash/rules/GitHub/README.md) |
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
 | Google | [722 条](./Shadowrocket/rules/Google/README.md) | [722 条](./QuantumultX/rules/Google/README.md) | [722 条](./Loon/rules/Google/README.md) | [717 条](./Stash/rules/Google/README.md) |
@@ -84,7 +84,7 @@ Loon/plugin/<应用>/              Loon 插件 <模块名>.lpx
 Stash/override/<应用>/           Stash 覆写 <模块名>.stoverride
 common-js/<应用>/                模块、插件、重写、覆写共用的 JS 脚本
 image/collection_<序号>/         图标等图片资源，按样式与尺寸分组（见 image/README.md）
-01_scripts/                      规则文件与 README 生成脚本、元数据（见 01_scripts/README.md）
+01_basic-files/                  规则文件与 README 生成脚本、元数据（见 01_basic-files/README.md）
 ```
 
 ## 说明

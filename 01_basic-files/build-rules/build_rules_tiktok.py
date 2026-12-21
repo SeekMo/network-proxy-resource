@@ -9,16 +9,16 @@ EXCLUDE_SUFFIX 中的域名不收录（写明原因）；被其它关键词包�
   Stash：Stash/rules/TikTok/TikTok_Domain.yaml/.list（不含关键词）
 
 用法：
-  python3 01_scripts/build_tiktok_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_tiktok_rules.py --updated 2026-12-19
-  python3 01_scripts/build_tiktok_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_tiktok.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_tiktok.py --updated 2026-12-19
+  python3 01_basic-files/build-rules/build_rules_tiktok.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py TikTok 与 gen_root_readme.py 更新 README。
 """
 from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args, read_source, write_list, write_stash
 
 NAME = "TikTok"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 TikTok 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 TikTok 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_tiktok.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.list",
     "ACL4SSR_TikTok.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list",

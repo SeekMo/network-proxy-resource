@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """生成四个客户端的 LAN（本地 / 私有 / 局域网络）规则。
 
-条目为手工整理的固定列表（GROUPS），参考 rules_meta.json 中 LAN 的 sources：
+条目为手工整理的固定列表（GROUPS），参考 meta_rules.json 中 LAN 的 sources：
 Loyalsoldier、ACL4SSR、LM-Firefly、blackmatrix7 的局域网规则，IP 段以 IANA 特殊用途地址登记表中
 「不可全局路由」的地址为准。修改条目直接改 GROUPS，脚本会检查重复与被上级后缀覆盖的条目。
 
@@ -10,8 +10,8 @@ Loyalsoldier、ACL4SSR、LM-Firefly、blackmatrix7 的局域网规则，IP 段�
   Stash                             : Stash/rules/LAN/LAN_Domain.yaml / .list、LAN_IP.yaml / .list
 
 用法：
-  python3 01_scripts/build_lan_rules.py                       # UPDATED 取今天
-  python3 01_scripts/build_lan_rules.py --updated 2026-12-16
+  python3 01_basic-files/build-rules/build_rules_lan.py                       # UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_lan.py --updated 2026-12-16
 生成后运行 gen_readme.py LAN 与 gen_root_readme.py 更新 README。
 """
 from build_rules_common import covered, parse_args, write_list, write_stash

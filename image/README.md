@@ -17,4 +17,4 @@
 - 文件名用英文、首字母大写的驼峰写法，与模块的应用目录同名，如 `Meitu.png` 对应 `Meitu/Meitu_AdBlock`。
 - 同一应用有多个样式时，在名称后加 `_01`、`_02` 区分，如 `TikTok.png`、`TikTok_01.png`。
 - 新增图标时先确认其样式与尺寸是否与已有集合一致：一致就放进该集合的对应分类目录，不一致则新建 `collection_<序号>/`，编写该集合的 README.md，并在本页「集合一览」中补充一行。
-- 每个集合都提供图标订阅 JSON，新增或删除图标后运行 `python3 01_scripts/gen_icon_json.py` 重新生成。
+- 每个集合都提供图标订阅 JSON，新增或删除图标后运行 `python3 01_basic-files/gen/gen_icon_json.py` 重新生成。

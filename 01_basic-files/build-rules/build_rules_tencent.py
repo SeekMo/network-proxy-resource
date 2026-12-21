@@ -16,9 +16,9 @@ IP 段只保留落在 TENCENT_NETS（RIPEstat 核对的 AS132203 公告段）内
   Stash：Stash/rules/<规则名>/<规则名>_Domain.yaml/.list、<规则名>_IP.yaml/.list
 
 用法：
-  python3 01_scripts/build_tencent_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_tencent_rules.py --updated 2026-12-20
-  python3 01_scripts/build_tencent_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_tencent.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_tencent.py --updated 2026-12-20
+  python3 01_basic-files/build-rules/build_rules_tencent.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py Tencent TencentGlobal 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -29,7 +29,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args
 NAME = "Tencent"
 GLOBAL_NAME = "TencentGlobal"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 Tencent 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 Tencent 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_tencent.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tencent.list",
     "ACL4SSR_Tencent.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Tencent.list",

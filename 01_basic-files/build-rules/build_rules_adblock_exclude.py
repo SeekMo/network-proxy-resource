@@ -6,13 +6,13 @@
   Stash                             : Stash/rules/AdBlock/AdBlock_Domain.yaml / .list、AdBlock_IP.yaml / .list
 
 处理：两个来源合并去重，去掉 EXCLUDE_KEYWORD / EXCLUDE_SUFFIX 中会误拦正常服务的条目，
-再去掉被上级后缀覆盖的子域名、聚合 IP 段。Loyalsoldier 的 reject 规则只列在 rules_meta.json
+再去掉被上级后缀覆盖的子域名、聚合 IP 段。Loyalsoldier 的 reject 规则只列在 meta_rules.json
 的数据来源中，不参与合并。
 
 用法：
-  python3 01_scripts/build_adblock_rules_exclude.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_adblock_rules_exclude.py --updated 2026-12-17
-  python3 01_scripts/build_adblock_rules_exclude.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_adblock_exclude.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_adblock_exclude.py --updated 2026-12-17
+  python3 01_basic-files/build-rules/build_rules_adblock_exclude.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py AdBlock 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
@@ -21,7 +21,7 @@ from build_rules_common import dedupe_domains, domain_sort_key, parse_args, read
 
 NAME = "AdBlock"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 AdBlock 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 AdBlock 的 sources 保持一致）
 SOURCES = {
     "BanAD.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list",
     "Adblock.list": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Adblock/Adblock.list",

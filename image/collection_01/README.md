@@ -82,4 +82,4 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/colle
 | Stash | `icon: <链接>` |
 
 > [!NOTE]
-> 地址区分大小写，需与文件名完全一致。新增或删除图标后，运行 `python3 01_scripts/gen_icon_json.py collection_01` 重新生成订阅 JSON，并同步更新本页的统计。
+> 地址区分大小写，需与文件名完全一致。新增或删除图标后，运行 `python3 01_basic-files/gen/gen_icon_json.py collection_01` 重新生成订阅 JSON，并同步更新本页的统计。

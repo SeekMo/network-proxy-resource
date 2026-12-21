@@ -5,6 +5,9 @@ MetaCubeX、blackmatrix7 为抖音专用规则，全部收录；ACL4SSR、LM-Fir
   - ACL4SSR 全部收录，去掉混入的快手域名（EXCLUDE_SUFFIX）。
   - LM-Firefly 按文件中的 `## >>` 产品分段，只收录 LM_SECTIONS 中与抖音相关的分段（字节跳动基础服务、抖音、
     火山版、今日头条、西瓜视频）；飞书、Lark、TikTok、CapCut、剪映、番茄小说、巨量引擎等其它产品不收录。
+    开头的「字节跳动」通用段已扩成字节跳动全部业务，只收录 LM_BASE_ALLOW 命中、LM_BASE_DENY 未命中的域名
+    （抖音系产品与字节跳动自有的 DNS、调度、CDN），火山引擎、飞书、Coze、测试环境与看不出归属的域名不收录。
+    通用段扩充前已收录的域名写在 LM_BASE_KEEP，继续保留。
 已在 TikTok、AI 规则中的海外服务（EXCLUDE_SUFFIX）不收录，避免与 TikTok 国际版混用。
 按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「字节跳动其它」分组。中文域名转成 Punycode。
 来源中唯一的 IP（114.246.10.65/32）属于北京联通公网段，无法核实归属，不收录；PROCESS-NAME、USER-AGENT 不收录。
@@ -14,18 +17,18 @@ MetaCubeX、blackmatrix7 为抖音专用规则，全部收录；ACL4SSR、LM-Fir
   Stash：Stash/rules/DouYin/DouYin_Domain.yaml/.list
 
 用法：
-  python3 01_scripts/build_douyin_rules.py                       # 在线下载来源，UPDATED 取今天
-  python3 01_scripts/build_douyin_rules.py --updated 2026-12-20
-  python3 01_scripts/build_douyin_rules.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
+  python3 01_basic-files/build-rules/build_rules_douyin.py                       # 在线下载来源，UPDATED 取今天
+  python3 01_basic-files/build-rules/build_rules_douyin.py --updated 2026-12-20
+  python3 01_basic-files/build-rules/build_rules_douyin.py --src <目录>           # 用已下载的来源文件（文件名同 SOURCES 的键）
 生成后运行 gen_readme.py DouYin 与 gen_root_readme.py 更新 README。
 """
 import re
 
-from build_rules_common import dedupe_domains, domain_sort_key, only, parse_args, read_source, write_list, write_stash
+from build_rules_common import ROOT, dedupe_domains, domain_sort_key, only, parse_args, read_source, write_list, write_stash
 
 NAME = "DouYin"
 
-# 来源文件名 → 原始地址（与 rules_meta.json 中 DouYin 的 sources 保持一致）
+# 来源文件名 → 原始地址（与 meta_rules.json 中 DouYin 的 sources 保持一致）
 SOURCES = {
     "MetaCubeX_douyin.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/douyin.list",
     "ACL4SSR_ByteDance.list": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list",
@@ -35,6 +38,31 @@ SOURCES = {
 
 # LM-Firefly ByteDance.list 中收录的分段（`## > 字节跳动` 为文件开头的字节跳动基础服务段）
 LM_SECTIONS = {"字节跳动", "抖音", "抖音火山版", "火山网", "今日头条", "西瓜视频"}
+
+# LM-Firefly「字节跳动」通用段的过滤：先命中 LM_BASE_ALLOW，再排除命中 LM_BASE_DENY 的域名
+LM_BASE = "字节跳动"
+LM_BASE_ALLOW = re.compile(
+    r"douyin|aweme|amemv|toutiao|xigua|huoshan|hotsoon|dou\.top"     # 抖音、今日头条、西瓜视频、抖音火山版
+    r"|jokecommunity|neihan|ttjisu|wtturl"                            # 今日头条系（内涵段子、头条极速版、短链）
+    r"|byte|zijie|snssdk|pstatp|bdgslb|toscdn"                        # 字节跳动自有的 DNS、调度、CDN 与接口
+    r"|ugapk|ugh5|ugsdk|ugurl|zlinkurl|feelgood"                      # 字节跳动增长与下载、短链、问卷 SDK
+)
+LM_BASE_DENY = re.compile(
+    r"volc|byteplus|vcloud|bytehouse"                                 # 火山引擎、BytePlus 云服务（也给其它公司使用）
+    r"|lark|feishu|coze|doubao"                                       # 飞书 / Lark、Coze / 豆包
+    r"|test|boe|-pre\b|staging|sandbox|beta|preview|pressure|restore|ppe\b"  # 测试、预发布环境
+    r"|intl|oversea|game|edu"                                         # 海外、游戏、教育业务
+)
+
+# 通用段扩充前（上游 2026-10 版本）已收录的字节跳动域名，名字不符合 LM_BASE_ALLOW，继续保留
+LM_BASE_KEEP = {
+    "aigcarena.com", "artistrylab.net", "bdactivity.com", "capturetheflag.fun", "cdn-build.com", "cdn-build.net",
+    "cdndns1.com", "cdndns2.com", "goofy-edge.cn", "hijackorg.net", "icphoto.cn", "jiyi.biz", "jiyi.top",
+    "jstti.com", "jtamac.com", "knightedge.com", "lingovalley-cdn.cn", "oortgslb.com", "pacmantwo.com",
+    "qwconnect.top", "samasty.com", "semi.design", "tekkenthree.com", "tetrisone.com", "tiquality.cn",
+    "tiquality.com.cn", "tiquality.中国", "varchserverqa.com", "vireala.com", "vireala.net", "visactor.com",
+    "yhgfb-cn-static.com", "youdianyisi.com", "yueantech.com.cn", "zilrms.com", "ziyrta.com", "zjgslb.com",
+}
 
 # 不收录的域名（含其子域名）
 EXCLUDE_SUFFIX = {
@@ -66,7 +94,7 @@ def norm(d):
 def other_suffixes():
     """TikTok、AI 规则中的域名，DouYin 不重复收录。"""
     from pathlib import Path
-    root = Path(__file__).resolve().parent.parent
+    root = Path(ROOT)
     out = set()
     for f in [TIKTOK_LIST] + AI_LISTS:
         for line in (root / f).read_text().splitlines():
@@ -93,6 +121,10 @@ def lm_lines(lines):
         if s.startswith("## "):
             section = s.lstrip("#> ").strip()
         elif not s.startswith("#") and section in LM_SECTIONS:
+            if section == LM_BASE:
+                d = s.split(",")[1].strip().lower()
+                if d not in LM_BASE_KEEP and (not LM_BASE_ALLOW.search(d) or LM_BASE_DENY.search(d)):
+                    continue
             yield s
 
 

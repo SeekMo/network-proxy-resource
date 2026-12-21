@@ -5,13 +5,13 @@
   Shadowrocket / Loon / QuantumultX : <规则名>.list
   Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
                                       <规则名>_IP.yaml / .list（behavior: ipcidr）
-一个规则目录拆成多个规则文件时（如 China 的 China_Domain / China_IPv4 / China_IPv6），在 rules_meta.json 的
+一个规则目录拆成多个规则文件时（如 China 的 China_Domain / China_IPv4 / China_IPv6），在 meta_rules.json 的
 files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "China_Domain", "tag": "国内直连域名"}, ...]；
 四个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
 细分规则放在上级规则目录下（如 AI 的 <客户端>/rules/AI/OpenAI/），规则名写成 AI/OpenAI，文件名、标题与示例策略用最后一段
 （OpenAI）；上级规则的 README 会列出细分规则，细分规则的 README 指向上级规则的数据来源。
 
-规则统计直接从规则文件解析；规则描述、分类说明来自 01_scripts/rules_meta.json，
+规则统计直接从规则文件解析；规则描述、分类说明来自 01_basic-files/meta/meta_rules.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
 可选的 order（规则顺序要点，四个客户端共用）以 GitHub 红色警示块 [!CAUTION] 显示在「注意事项」最前面，
 可选的 sources（[{name, usage, urls, link}]）生成「数据来源」一节（表格只列来源与地址，
@@ -19,8 +19,8 @@ usage 仅作维护备注，不写入 README）。
 最后更新时间取规则文件头部的 `# UPDATED:`。
 
 用法：
-  python3 01_scripts/gen_readme.py              # 生成所有规则
-  python3 01_scripts/gen_readme.py AI ...       # 只生成指定规则
+  python3 01_basic-files/gen/gen_readme.py              # 生成所有规则
+  python3 01_basic-files/gen/gen_readme.py AI ...       # 只生成指定规则
 """
 import json
 import os
@@ -28,8 +28,8 @@ import re
 import sys
 from collections import Counter, OrderedDict
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-META_FILE = os.path.join(ROOT, "01_scripts", "rules_meta.json")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本文件在 01_basic-files/gen/）
+META_FILE = os.path.join(ROOT, "01_basic-files", "meta", "meta_rules.json")
 
 REPO, BRANCH = "SeekMo/network-proxy-resource", "main"
 ICON = "{ICON-URL}"
@@ -189,7 +189,7 @@ BUILTIN_POLICIES = {"DIRECT", "REJECT"}
 
 
 def policy_of(name, meta):
-    """返回 (策略, 规则名称, 是否固定策略)：策略与规则名称取 rules_meta.json 的 policy / tag，未写时都用规则名作示例；
+    """返回 (策略, 规则名称, 是否固定策略)：策略与规则名称取 meta_rules.json 的 policy / tag，未写时都用规则名作示例；
     policy 为 DIRECT 等内置策略时视为固定策略（如 LAN、China），否则视为示例策略组（如 Global 的 PROXY）；
     可用 policy_fixed 覆盖（如 AdBlock 示例写 REJECT，但实际会换成「广告拦截」等策略组，设为 false）。
     position_note 为 false 时不输出「建议放在 GEOIP,CN 之前」的通用位置说明（由 notes 自行说明）。"""
@@ -225,7 +225,7 @@ def common_notes(name, rf, us, fixed, policy):
 
 
 def companion_tip(meta):
-    """rules_meta.json 的 companions（如 AI/Common）：在使用说明末尾提示建议配合使用的规则，不写进示例，避免复制时重复引用。"""
+    """meta_rules.json 的 companions（如 AI/Common）：在使用说明末尾提示建议配合使用的规则，不写进示例，避免复制时重复引用。"""
     comps = meta.get("companions", [])
     if not comps:
         return ""
@@ -481,7 +481,7 @@ def build(client, name, meta):
             parts += ["</details>", ""]
 
     if parent:
-        parts += ["## 数据来源", "", f"本规则由 `01_scripts/build_ai_split_rules.py` 从 [{leaf(parent)}](../README.md) 规则中按分组拆分生成，"
+        parts += ["## 数据来源", "", f"本规则由 `01_basic-files/build-rules/build_rules_ai_split.py` 从 [{leaf(parent)}](../README.md) 规则中按分组拆分生成，"
                   f"不单独维护。数据来源见 {leaf(parent)} 规则的「数据来源」。", ""]
     elif meta.get("sources"):
         parts += ["## 数据来源", "", "更新本规则时，按下表重新检索各来源，合并去重后再核对 IP 段归属。", "",
@@ -546,7 +546,7 @@ def main(argv):
     for name in names:
         meta = metas.get(name, {})
         if not meta:
-            print(f"[提示] {name}：rules_meta.json 中没有该规则的描述，README 将不含简介和分类说明")
+            print(f"[提示] {name}：meta_rules.json 中没有该规则的描述，README 将不含简介和分类说明")
         done = 0
         for client in CLIENTS:
             res = build(client, name, meta)
