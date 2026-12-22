@@ -110,13 +110,14 @@ rules:
 > **规则顺序**
 >
 > - [AdBlock](../AdBlock/README.md)、[AI](../AI/README.md) 规则放在本规则之前。
-> - 本规则放在 [Global](../Global/README.md) 规则之前。
+> - 本规则放在 [IPGeo](../IPGeo/README.md)、[Global](../Global/README.md) 规则之前。
 
 - 域名与 IP 两个规则集需要**配合使用**，`behavior` 必须与文件类型一致，不能写成 `classical`。
 - `talkatone-domain` 建议放在 `talkatone-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `Talkatone` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 本规则的大部分条目也包含在 [Global](../Global/README.md) 中，希望 Talkatone 走单独线路时，本规则需要放在 Global 规则之前。
 - 来源除 Talkatone 自身域名外，还收录了 App 内广告与归因统计（InMobi、Kochava、MobileFuse 等）与 IP 定位 `ip-api.com`。这些第三方服务也被其它 App 使用，其它 App 的这部分请求同样会走本规则的策略。Talkatone 会根据出口 IP 判断所在地区，这些请求与 Talkatone 自身请求走同一节点，出口 IP 才会一致。
+- [IPGeo](../IPGeo/README.md) 中也有 `ip-api.com`，本规则需要放在 IPGeo 规则之前，否则 Talkatone 的地区检测会走 IPGeo 的策略，出口 IP 可能与 Talkatone 自身请求不一致。
 - [AdBlock](../AdBlock/README.md) 中也有 `inmobi.com`、`kochava.com`、`inner-active.mobi`，AdBlock 放在本规则之前时这部分请求会被拦截。如遇 Talkatone 无法正常使用，可暂时停用 AdBlock 排查。
 - 来源中的 `cohere.com` 是 AI 公司 Cohere 的域名，已收录在 [AI/Others](../AI/Others/README.md) 中，本规则不收录。
 - 来源中的 `crashlytics.com`（Google Firebase 的崩溃统计 SDK）与 `tenor.com`（Google 旗下的 GIF 服务）被众多 App 共用，已收录在 [Google](../Google/README.md) 规则，本规则不收录。Talkatone 发送动图时访问的 Tenor 走 Google 规则的策略。

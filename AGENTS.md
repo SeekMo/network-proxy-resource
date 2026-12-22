@@ -150,7 +150,7 @@ python3 01_basic-files/gen/gen_icon_json.py collection_01    # 只生成指定�
 
 ## 规则文件生成
 
-LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu、BiliBili、CryptoCurrency、DouYin、GitHub、Google、Meta、Microsoft、PayPal、Porn、Talkatone、Tencent、TencentGlobal、TikTok、X、XiaoHongShu 与 YouTube 的规则文件由脚本生成（脚本都在 `01_basic-files/build-rules/` 下），不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
+LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu、BiliBili、CryptoCurrency、DouYin、GitHub、Google、IPGeo、Meta、Microsoft、PayPal、Porn、Talkatone、Tencent、TencentGlobal、TikTok、X、XiaoHongShu 与 YouTube 的规则文件由脚本生成（脚本都在 `01_basic-files/build-rules/` 下），不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
 
 | 规则 | 脚本 | 数据 |
 | --- | --- | --- |
@@ -167,6 +167,7 @@ LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu�
 | DouYin | `build_rules_douyin.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7 全部合并，LM-Firefly 只收录 `LM_SECTIONS` 中与抖音相关的分段（整份是字节跳动全部产品），其中「字节跳动」通用段按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤（不收火山引擎、飞书、Coze、测试环境），扩充前已收录的域名写在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组；排除名单 `EXCLUDE_SUFFIX`（混入的快手域名），并自动排除已在 TikTok、AI 规则中的域名，TikTok 或 AI 规则变动后重新生成 |
 | GitHub | `build_rules_github.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI/Microsoft 中的 Copilot 域名）；`is_github()` 同时供 Microsoft 规则排除 GitHub 域名，修改时两个规则一起重新生成 |
 | Google | `build_rules_google.py` | MetaCubeX、QuixoticHeart（只取域名，`DOMAIN_ONLY`）、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 全部合并，按 `GROUPS` 分组；不含 YouTube 的域名与 IP 段（`YOUTUBE_DOMAINS` / `YOUTUBE_IPS`），单标签后缀只保留 Google 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_DOMAINS` |
+| IPGeo | `build_rules_ipgeo.py` | 只同步 MetaCubeX（geosite category-ip-geo-detect），全部收录，按 `GROUPS`（正则）分组，不使用 .cn 的国内站点写在 `CN_SITES` |
 | Meta | `build_rules_meta.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS` 分组，排除名单 `EXCLUDE_SUFFIX`，补充名单 `EXTRA_SUFFIX`；IP 段只保留 `META_NETS`（RIPEstat 核对的 AS32934 公告段）内的条目 |
 | Microsoft | `build_rules_microsoft.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组；单标签后缀只保留 Microsoft 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_SUFFIX`（Akamai 共用域名与不属于 Microsoft 的第三方服务）、`EXCLUDE_DOMAINS`（已在 AI/Microsoft 中的 Copilot 域名）；GitHub 与 npm 按 `build_rules_github.is_github()` 排除，由 GitHub 规则提供 |
 | PayPal | `build_rules_paypal.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，中文域名转成 Punycode |

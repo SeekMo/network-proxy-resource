@@ -30,6 +30,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | [build_rules_douyin.py](./build-rules/build_rules_douyin.py) | 规则文件生成 | 生成 DouYin 规则 |
 | [build_rules_github.py](./build-rules/build_rules_github.py) | 规则文件生成 | 生成 GitHub 规则 |
 | [build_rules_google.py](./build-rules/build_rules_google.py) | 规则文件生成 | 生成 Google 规则（不含 YouTube） |
+| [build_rules_ipgeo.py](./build-rules/build_rules_ipgeo.py) | 规则文件生成 | 生成 IPGeo（IP 归属地检测）规则 |
 | [build_rules_meta.py](./build-rules/build_rules_meta.py) | 规则文件生成 | 生成 Meta 规则 |
 | [build_rules_microsoft.py](./build-rules/build_rules_microsoft.py) | 规则文件生成 | 生成 Microsoft 规则 |
 | [build_rules_paypal.py](./build-rules/build_rules_paypal.py) | 规则文件生成 | 生成 PayPal 规则 |
@@ -55,7 +56,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | --- | --- | --- | --- |
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，IP 段以 IANA 特殊用途地址登记表为准，不下载来源 | — |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly 合并去重，Loyalsoldier 仅列为参考 | `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
-| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 与 fmz200 模块的 `[Rule]` 段合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组；同时生成 BlockHttpDNS 模块，规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口 | `BROAD_NETS`（宽泛网段）/ `EXCLUDE_DOMAINS` / `EXCLUDE_NETS` |
+| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 与 fmz200 模块的 `[Rule]` 段合并去重，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在一组，同时生成 BlockHttpDNS 模块，规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口 | `BROAD_NETS`（宽泛网段）/ `EXCLUDE_DOMAINS` / `EXCLUDE_NETS` |
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，另合并 MetaCubeX geoip 的 IP 段，IP 段聚合，MetaCubeX geosite 与 QuixoticHeart 的域名列表只列为参考 | `SKIP_SUFFIX` / `SKIP_KEYWORD` |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7，其它来源仅列为参考 | — |
 | AI 细分规则 | `build_rules_ai_split.py` | 读取手工维护的 AI 规则，按 `VENDORS` 拆分到 OpenAI、Anthropic、Google、xAI、Meta、Microsoft、Apple，「通用依赖」拆到 Common，其余分组归入 Others，不下载来源，也没有参数 | — |
@@ -66,6 +67,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | DouYin | `build_rules_douyin.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7 合并去重，LM-Firefly 只取 `LM_SECTIONS` 中与抖音相关的分段，「字节跳动」通用段再按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤，扩充前已收录的保留在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组，未命中的归入「字节跳动其它」，已在 TikTok、AI 规则中的域名自动排除 | `EXCLUDE_SUFFIX` |
 | GitHub | `build_rules_github.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌、活动与其它」，`is_github()` 供 Microsoft 规则排除 GitHub 域名 | `EXCLUDE_SUFFIX` |
 | Google | `build_rules_google.py` | MetaCubeX、QuixoticHeart（只取域名）、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 合并去重，按 `GROUPS` 分组，YouTube 域名留给 YouTube 规则，单标签后缀只保留 `BRAND_TLDS` | `YOUTUBE_DOMAINS` / `YOUTUBE_IPS` / `EXCLUDE_DOMAINS` |
+| IPGeo | `build_rules_ipgeo.py` | 只同步 MetaCubeX，全部收录，按 `GROUPS`（正则）分组，国内站点按 `.cn` 与 `CN_SITES` 识别，未命中的归入「IP 查询与归属地」 | — |
 | Meta | `build_rules_meta.py` | MetaCubeX、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS` 分组，未归类的域名进入「品牌保护与拼写变体」，来源缺失的域名补在 `EXTRA_SUFFIX`，IP 段只保留 `META_NETS`（RIPEstat 核对的 AS32934 公告段）内的条目 | `EXCLUDE_SUFFIX` |
 | Microsoft | `build_rules_microsoft.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「收购、活动与其它」，单标签后缀只保留品牌顶级域 `BRAND_TLDS`，GitHub 域名按 `build_rules_github.is_github()` 排除 | `EXCLUDE_SUFFIX` / `EXCLUDE_DOMAINS` |
 | PayPal | `build_rules_paypal.py` | MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 合并去重，按 `GROUPS`（正则）分组，未命中的归入「品牌保护与拼写变体」，中文域名转成 Punycode | — |

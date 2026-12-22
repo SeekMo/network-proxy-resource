@@ -39,6 +39,7 @@
 | DouYin | [362 条](./Shadowrocket/rules/DouYin/README.md) | [362 条](./QuantumultX/rules/DouYin/README.md) | [362 条](./Loon/rules/DouYin/README.md) | [362 条](./Stash/rules/DouYin/README.md) |
 | GitHub | [62 条](./Shadowrocket/rules/GitHub/README.md) | [62 条](./QuantumultX/rules/GitHub/README.md) | [62 条](./Loon/rules/GitHub/README.md) | [61 条](./Stash/rules/GitHub/README.md) |
 | Google | [724 条](./Shadowrocket/rules/Google/README.md) | [724 条](./QuantumultX/rules/Google/README.md) | [724 条](./Loon/rules/Google/README.md) | [719 条](./Stash/rules/Google/README.md) |
+| IPGeo | [1705 条](./Shadowrocket/rules/IPGeo/README.md) | [1705 条](./QuantumultX/rules/IPGeo/README.md) | [1705 条](./Loon/rules/IPGeo/README.md) | [1705 条](./Stash/rules/IPGeo/README.md) |
 | Meta | [566 条](./Shadowrocket/rules/Meta/README.md) | [566 条](./QuantumultX/rules/Meta/README.md) | [566 条](./Loon/rules/Meta/README.md) | [563 条](./Stash/rules/Meta/README.md) |
 | Microsoft | [711 条](./Shadowrocket/rules/Microsoft/README.md) | [711 条](./QuantumultX/rules/Microsoft/README.md) | [711 条](./Loon/rules/Microsoft/README.md) | [707 条](./Stash/rules/Microsoft/README.md) |
 | PayPal | [247 条](./Shadowrocket/rules/PayPal/README.md) | [247 条](./QuantumultX/rules/PayPal/README.md) | [247 条](./Loon/rules/PayPal/README.md) | [246 条](./Stash/rules/PayPal/README.md) |
