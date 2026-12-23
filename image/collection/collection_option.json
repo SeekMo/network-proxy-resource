@@ -1,0 +1,38 @@
+{
+  "name": "collection - 选项",
+  "description": "选项图标",
+  "icons": [
+    {
+      "name": "BoxSetting.mini",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSetting.mini.png"
+    },
+    {
+      "name": "BoxSetting",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSetting.png"
+    },
+    {
+      "name": "BoxSwitcher.mini",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSwitcher.mini.png"
+    },
+    {
+      "name": "BoxSwitcher",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSwitcher.png"
+    },
+    {
+      "name": "FaceID_Black",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/FaceID_Black.png"
+    },
+    {
+      "name": "FaceID_Grey",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/FaceID_Grey.png"
+    },
+    {
+      "name": "GitHub_bf",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/GitHub_bf.png"
+    },
+    {
+      "name": "GitToCDN",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/GitToCDN.png"
+    }
+  ]
+}

@@ -24,7 +24,10 @@ ORDER = ["Shadowrocket", "QuantumultX", "Loon", "Stash"]
 assert sorted(ORDER) == sorted(CLIENTS) == sorted(KINDS)
 
 # image/ 下各图标集合的来源（集合没有元数据文件，在此登记）
-ICON_THANKS = ["[Koolson/Qure](https://github.com/Koolson/Qure)"]
+ICON_THANKS = [
+    "[Koolson/Qure](https://github.com/Koolson/Qure)",
+    "[BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules)",
+]
 
 DISCLAIMER = [
     "- 本仓库的规则、模块、脚本与图标仅供学习研究与个人使用，不保证其合法性、准确性、完整性与有效性，请自行判断是否使用。",

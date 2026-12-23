@@ -101,7 +101,7 @@ image/<集合>/<风格>/             图标等图片资源，按来源与风格�
 
 - **分流规则**：[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) · [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) · [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) · [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) · [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · ddgksf2013 · [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) · [Moli-X/Tool](https://github.com/Moli-X/Tool) · [jnlaoshu/MySelf](https://github.com/jnlaoshu/MySelf) · [Semporia/Loon](https://github.com/Semporia/Loon)
 - **模块 / 插件 / 重写 / 覆写**：[fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) · [Moli-X/Resources](https://github.com/Moli-X/Resources) · [BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules) · [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) · [xxxjacc/SurgeModule](https://github.com/xxxjacc/SurgeModule) · [Maasea/sgmodule](https://github.com/Maasea/sgmodule)
-- **图标**：[Koolson/Qure](https://github.com/Koolson/Qure)
+- **图标**：[Koolson/Qure](https://github.com/Koolson/Qure) · [BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules)
 
 ## 免责声明
 

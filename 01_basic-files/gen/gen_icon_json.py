@@ -4,6 +4,7 @@
 每种风格在自己的目录下生成（以 Qure 集合的 color 风格为例）：
   Qure_color_all.json          该风格的全部图标
   Qure_color_<分类>.json       每个分类目录一份（如 app、option、region、website）
+不分风格的集合（分类目录直接放在 image/<集合>/ 下，如 collection）在集合目录下生成 <集合>_all.json 与 <集合>_<分类>.json。
 分类目录下的子目录（如 region/map）并入所属分类；没有图标的分类目录不生成文件；全集中同名图标只保留一个。
 重新生成时，图标已全部移除的分类会删除对应的旧 JSON。
 格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同：{"name", "description", "icons": [{"name", "url"}]}。
@@ -49,10 +50,15 @@ def subdirs(path):
     return sorted(d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d)))
 
 
-def build(coll, style):
-    base = os.path.join(IMAGE, coll, style)
-    prefix = f"{coll}_{style}"
-    title = f"{coll} {STYLES.get(style, style)}"
+def is_flat(coll):
+    """集合目录下直接是分类目录（app、option 等）时，表示该集合不分风格。"""
+    return any(d in LABELS for d in subdirs(os.path.join(IMAGE, coll)))
+
+
+def build(coll, style=""):
+    base = os.path.join(IMAGE, coll, style) if style else os.path.join(IMAGE, coll)
+    prefix = f"{coll}_{style}" if style else coll
+    title = f"{coll} {STYLES.get(style, style)}" if style else coll
     total, made = [], {f"{prefix}_all.json"}
     for cat in subdirs(base):
         icons = icons_in(os.path.join(base, cat))
@@ -65,7 +71,7 @@ def build(coll, style):
     seen, merged = set(), []
     for it in total:  # 不同分类下出现同名图标时，全集中只保留第一个，并提示检查是否重复存放
         if it["name"] in seen:
-            print(f"[提示] {coll}/{style}：图标名 {it['name']} 重复，全集只保留第一个（{it['url']} 未收录）")
+            print(f"[提示] {os.path.relpath(base, IMAGE)}：图标名 {it['name']} 重复，全集只保留第一个（{it['url']} 未收录）")
             continue
         seen.add(it["name"])
         merged.append(it)
@@ -81,6 +87,12 @@ def main(argv):
         coll, _, style = target.strip("/").partition("/")
         if not os.path.isdir(os.path.join(IMAGE, coll, style)):
             print(f"[跳过] image/{target}/：目录不存在")
+            continue
+        if is_flat(coll):
+            if style:
+                print(f"[跳过] image/{target}/：{coll} 不分风格，请只写集合名")
+            else:
+                build(coll)
             continue
         for st in [style] if style else subdirs(os.path.join(IMAGE, coll)):
             build(coll, st)

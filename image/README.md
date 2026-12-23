@@ -2,7 +2,7 @@
 
 > **图片资源**
 >
-> 存放本仓库模块、插件、重写、覆写及客户端配置中引用的图标。按来源分为不同集合，每个集合一个目录，集合内再按风格分目录存放，即 `image/<集合>/<风格>/<分类>/`。
+> 存放本仓库模块、插件、重写、覆写及客户端配置中引用的图标。按来源分为不同集合，每个集合一个目录，集合内再按风格分目录存放，即 `image/<集合>/<风格>/<分类>/`。不分风格的集合省略风格这一层，即 `image/<集合>/<分类>/`。
 
 ## 集合一览
 
@@ -11,6 +11,7 @@
 | 集合 | 来源 | 风格 |
 | --- | --- | --- |
 | <img src="./Qure/Qure.png" alt="Qure" width="24" height="24"> [Qure](./Qure/README.md) | [Koolson/Qure](https://github.com/Koolson/Qure) | 彩色、深灰色、白色、浅灰色 |
+| <img src="./collection/other/Sticker.png" alt="collection" width="24" height="24"> [collection](./collection/README.md) | [BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules/tree/main/Icons/AppIcons) | App 原版彩色图标，不分风格 |
 
 ## 命名约定
 
