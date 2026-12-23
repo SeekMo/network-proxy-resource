@@ -443,6 +443,10 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/WiFi.png"
     },
     {
+      "name": "VIP",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/other/VIP.png"
+    },
+    {
       "name": "Argentina",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/region/Argentina.png"
     },

@@ -10,39 +10,41 @@
 
 ## 集合信息
 
-| 目录 | 来源 | 风格 | 尺寸 | 数量(个) |
-| --- | --- | --- | --- | --- |
-| [color/](./color/) | [IconSet/Color](https://github.com/Koolson/Qure/tree/master/IconSet/Color) | 彩色，本仓库默认使用 | 144 × 144 | 148 |
-| [dark/](./dark/) | [IconSet/Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark) | 深灰色，适合浅色背景 | 108 × 108 | 93 |
-| [iconSet/](./iconSet/) | [IconSet](https://github.com/Koolson/Qure/tree/master/IconSet) | 白色，适合深色背景 | 108 × 108 | 95 |
-| [mini/](./mini/) | [IconSet/mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini) | 浅灰色，四周留白较多 | 144 × 144 | 101 |
+| 目录                   | 来源                                                                       | 风格                 | 尺寸      | 数量(个) |
+| ---------------------- | -------------------------------------------------------------------------- | -------------------- | --------- | -------- |
+| [color/](./color/)     | [IconSet/Color](https://github.com/Koolson/Qure/tree/master/IconSet/Color) | 彩色，本仓库默认使用 | 144 × 144 | 149      |
+| [dark/](./dark/)       | [IconSet/Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark)   | 深灰色，适合浅色背景 | 108 × 108 | 149      |
+| [iconSet/](./iconSet/) | [IconSet](https://github.com/Koolson/Qure/tree/master/IconSet)             | 白色，适合深色背景   | 108 × 108 | 149      |
+| [mini/](./mini/)       | [IconSet/mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini)   | 浅灰色，四周留白较多 | 144 × 144 | 149      |
 
-以 `color/` 为基准，其它三种风格只收录 `color/` 中有对应图标的部分，分类与文件名完全一致。切换风格时，把地址中的 `color` 换成 `dark`、`iconSet` 或 `mini` 即可。
+四种风格的图标数量、分类与文件名完全一致。切换风格时，把地址中的 `color` 换成 `dark`、`iconSet` 或 `mini` 即可。
 
 > [!NOTE]
-> 上游的 Dark、IconSet、mini 没有提供全部图标，如 `ChatGPT`、`Claude`、`Gemini`、`GitHub`、`CryptoCurrency` 只有彩色版本，切换前请先确认对应目录中有该图标。
+> 上游的 Dark、IconSet、mini 没有提供全部图标。缺少的部分（dark 55 个、iconSet 53 个、mini 47 个，如 `ChatGPT`、`Claude`、`Gemini`、`GitHub`、`Windows11`）由本仓库根据 `color/` 中的图标，按上游的配色、尺寸与留白转换生成，并非上游原图。仅靠颜色区分的款式转换后外观相同，如 `CryptoCurrency` 与 `CryptoCurrency_01`。
 
 ## 分类统计
 
-| 目录 | color | dark | iconSet | mini | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| `app/` | 76 | 44 | 44 | 48 | 应用与服务图标，如 YouTube、Telegram、Netflix |
-| `option/` | 34 | 29 | 31 | 31 | 策略组与功能图标，如 Proxy、Direct、Reject、AdBlock、Auto |
-| `region/` | 25 | 17 | 17 | 18 | 国家与地区旗帜，如 HongKong、Japan、UnitedStates |
-| `region/map/` | 6 | 2 | 2 | 3 | 地图图标，如 ChinaMap、UnitedStatesMap |
-| `website/` | 7 | 1 | 1 | 1 | 网站类图标，如 CryptoCurrency、Pornhub |
+| 目录          | color | dark | iconSet | mini | 说明                                                      |
+| ------------- | ----- | ---- | ------- | ---- | --------------------------------------------------------- |
+| `app/`        | 76    | 76   | 76      | 76   | 应用与服务图标，如 YouTube、Telegram、Netflix             |
+| `option/`     | 34    | 34   | 34      | 34   | 策略组与功能图标，如 Proxy、Direct、Reject、AdBlock、Auto |
+| `other/`      | 1     | 1    | 1       | 1    | 未归入其它分类的图标，如 VIP                              |
+| `region/`     | 25    | 25   | 25      | 25   | 国家与地区旗帜，如 HongKong、Japan、UnitedStates          |
+| `region/map/` | 6     | 6    | 6       | 6    | 地图图标，如 ChinaMap、UnitedStatesMap                    |
+| `website/`    | 7     | 7    | 7       | 7    | 网站类图标，如 CryptoCurrency                             |
 
 ## 图标订阅
 
 每种风格的订阅文件放在各自的目录下，括号内为图标数。
 
-| 内容 | color | dark | iconSet | mini |
-| --- | --- | --- | --- | --- |
-| 全部图标 | [Qure_color_all.json](./color/Qure_color_all.json)（148） | [Qure_dark_all.json](./dark/Qure_dark_all.json)（93） | [Qure_iconSet_all.json](./iconSet/Qure_iconSet_all.json)（95） | [Qure_mini_all.json](./mini/Qure_mini_all.json)（101） |
-| 应用与服务 | [Qure_color_app.json](./color/Qure_color_app.json)（76） | [Qure_dark_app.json](./dark/Qure_dark_app.json)（44） | [Qure_iconSet_app.json](./iconSet/Qure_iconSet_app.json)（44） | [Qure_mini_app.json](./mini/Qure_mini_app.json)（48） |
-| 策略组与功能 | [Qure_color_option.json](./color/Qure_color_option.json)（34） | [Qure_dark_option.json](./dark/Qure_dark_option.json)（29） | [Qure_iconSet_option.json](./iconSet/Qure_iconSet_option.json)（31） | [Qure_mini_option.json](./mini/Qure_mini_option.json)（31） |
-| 国家与地区 | [Qure_color_region.json](./color/Qure_color_region.json)（31） | [Qure_dark_region.json](./dark/Qure_dark_region.json)（19） | [Qure_iconSet_region.json](./iconSet/Qure_iconSet_region.json)（19） | [Qure_mini_region.json](./mini/Qure_mini_region.json)（21） |
-| 网站类 | [Qure_color_website.json](./color/Qure_color_website.json)（7） | [Qure_dark_website.json](./dark/Qure_dark_website.json)（1） | [Qure_iconSet_website.json](./iconSet/Qure_iconSet_website.json)（1） | [Qure_mini_website.json](./mini/Qure_mini_website.json)（1） |
+| 内容         | color                                                           | dark                                                         | iconSet                                                               | mini                                                         |
+| ------------ | --------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 全部图标     | [Qure_color_all.json](./color/Qure_color_all.json)（149）       | [Qure_dark_all.json](./dark/Qure_dark_all.json)（149）       | [Qure_iconSet_all.json](./iconSet/Qure_iconSet_all.json)（149）       | [Qure_mini_all.json](./mini/Qure_mini_all.json)（149）       |
+| 应用与服务   | [Qure_color_app.json](./color/Qure_color_app.json)（76）        | [Qure_dark_app.json](./dark/Qure_dark_app.json)（76）        | [Qure_iconSet_app.json](./iconSet/Qure_iconSet_app.json)（76）        | [Qure_mini_app.json](./mini/Qure_mini_app.json)（76）        |
+| 策略组与功能 | [Qure_color_option.json](./color/Qure_color_option.json)（34）  | [Qure_dark_option.json](./dark/Qure_dark_option.json)（34）  | [Qure_iconSet_option.json](./iconSet/Qure_iconSet_option.json)（34）  | [Qure_mini_option.json](./mini/Qure_mini_option.json)（34）  |
+| 其它         | [Qure_color_other.json](./color/Qure_color_other.json)（1）     | [Qure_dark_other.json](./dark/Qure_dark_other.json)（1）     | [Qure_iconSet_other.json](./iconSet/Qure_iconSet_other.json)（1）     | [Qure_mini_other.json](./mini/Qure_mini_other.json)（1）     |
+| 国家与地区   | [Qure_color_region.json](./color/Qure_color_region.json)（31）  | [Qure_dark_region.json](./dark/Qure_dark_region.json)（31）  | [Qure_iconSet_region.json](./iconSet/Qure_iconSet_region.json)（31）  | [Qure_mini_region.json](./mini/Qure_mini_region.json)（31）  |
+| 网站类       | [Qure_color_website.json](./color/Qure_color_website.json)（7） | [Qure_dark_website.json](./dark/Qure_dark_website.json)（7） | [Qure_iconSet_website.json](./iconSet/Qure_iconSet_website.json)（7） | [Qure_mini_website.json](./mini/Qure_mini_website.json)（7） |
 
 `region` 订阅包含 `region/map/` 中的地图图标。JSON 格式如下：
 
@@ -100,12 +102,12 @@ https://cdn.jsdelivr.net/gh/SeekMo/network-proxy-resource@main/image/Qure/color/
 https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/app/YouTube.png
 ```
 
-| 客户端 | 写法 |
-| --- | --- |
-| Shadowrocket | `#!icon=<链接>` |
-| QuantumultX | 重写资源中写 `#!icon=<链接>`，添加引用时写 `img-url = <链接>` |
-| Loon | `#!icon = <链接>` |
-| Stash | `icon: <链接>` |
+| 客户端       | 写法                                                          |
+| ------------ | ------------------------------------------------------------- |
+| Shadowrocket | `#!icon=<链接>`                                               |
+| QuantumultX  | 重写资源中写 `#!icon=<链接>`，添加引用时写 `img-url = <链接>` |
+| Loon         | `#!icon = <链接>`                                             |
+| Stash        | `icon: <链接>`                                                |
 
 > [!NOTE]
 > 地址区分大小写，需与文件名完全一致。新增或删除图标后，运行 `python3 01_basic-files/gen/gen_icon_json.py Qure` 重新生成订阅 JSON，并同步更新本页的数量。

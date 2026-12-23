@@ -1,0 +1,10 @@
+{
+  "name": "Qure 彩色 - 其它",
+  "description": "其它图标",
+  "icons": [
+    {
+      "name": "VIP",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/other/VIP.png"
+    }
+  ]
+}

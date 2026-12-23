@@ -147,7 +147,7 @@ python3 01_basic-files/gen/gen_icon_json.py Qure          # 只生成指定集�
 python3 01_basic-files/gen/gen_icon_json.py Qure/color    # 只生成指定集合的某种风格
 ```
 
-每种风格生成全集 `<集合>_<风格>_all.json` 与每个分类目录一份 `<集合>_<风格>_<分类>.json`，放在 `image/<集合>/<风格>/` 下（子目录并入所属分类，如 `region/map` 并入 region），格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同。Qure 集合以 color 为基准：dark、iconSet、mini 只收录 color 中有同名图标的部分，分类与文件名和 color 完全一致，切换风格时只需替换路径中的风格目录名。新增或删除图标后重新运行，并同步更新该集合 README 中的数量（新图标先缩放到该风格的统一尺寸，如 Qure 的 color 为 144 × 144）。`image/README.md`「集合一览」每个集合只列一行，写主仓库地址与风格，不列各风格目录和数量。
+每种风格生成全集 `<集合>_<风格>_all.json` 与每个分类目录一份 `<集合>_<风格>_<分类>.json`，放在 `image/<集合>/<风格>/` 下（子目录并入所属分类，如 `region/map` 并入 region），格式与 Koolson/Qure、luestr/IconResource 的图标订阅相同。Qure 集合以 color 为基准：四种风格的分类与文件名完全一致，切换风格时只需替换路径中的风格目录名。在 color 中新增图标时，其它三种风格同步补齐：上游有原图的用原图，没有的按统一规格转换（图形缩到 color 的约 0.677 倍并居中，用透明度表现明暗，白色细节镂空。dark 为 108 × 108、黑色 50% 不透明，iconSet 为 108 × 108、纯白，mini 为 144 × 144、`rgb(133,144,169)` 90% 不透明）。新增或删除图标后重新运行，并同步更新该集合 README 中的数量（新图标先缩放到该风格的统一尺寸，如 Qure 的 color 为 144 × 144）。`image/README.md`「集合一览」每个集合只列一行，写主仓库地址与风格，不列各风格目录和数量。
 
 ## 规则文件生成
 

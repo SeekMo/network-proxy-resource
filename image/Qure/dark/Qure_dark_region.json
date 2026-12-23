@@ -3,6 +3,18 @@
   "description": "地区图标",
   "icons": [
     {
+      "name": "Argentina",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Argentina.png"
+    },
+    {
+      "name": "Australia",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Australia.png"
+    },
+    {
+      "name": "Brazil",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Brazil.png"
+    },
+    {
       "name": "Canada",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Canada.png"
     },
@@ -11,8 +23,20 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/China.png"
     },
     {
+      "name": "Egypt",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Egypt.png"
+    },
+    {
       "name": "EuropeanUnion",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/EuropeanUnion.png"
+    },
+    {
+      "name": "Finland",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Finland.png"
+    },
+    {
+      "name": "France",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/France.png"
     },
     {
       "name": "Germany",
@@ -21,6 +45,10 @@
     {
       "name": "HongKong",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/HongKong.png"
+    },
+    {
+      "name": "India",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/India.png"
     },
     {
       "name": "Japan",
@@ -63,6 +91,10 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Turkey.png"
     },
     {
+      "name": "Ukraine",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/Ukraine.png"
+    },
+    {
       "name": "UnitedNations",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/UnitedNations.png"
     },
@@ -71,12 +103,28 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/UnitedStates.png"
     },
     {
+      "name": "AsiaMap",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/AsiaMap.png"
+    },
+    {
       "name": "ChinaMap",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/ChinaMap.png"
     },
     {
+      "name": "EuropeMap",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/EuropeMap.png"
+    },
+    {
+      "name": "LatinAmericaMap",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/LatinAmericaMap.png"
+    },
+    {
       "name": "UnitedStatesMap",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/UnitedStatesMap.png"
+    },
+    {
+      "name": "WorldMap",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/dark/region/map/WorldMap.png"
     }
   ]
 }

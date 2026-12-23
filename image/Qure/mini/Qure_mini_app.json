@@ -15,6 +15,10 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppleMusic.png"
     },
     {
+      "name": "AppleProxy",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppleProxy.png"
+    },
+    {
       "name": "AppleTV",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppleTV.png"
     },
@@ -27,12 +31,44 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppStore.png"
     },
     {
+      "name": "AppStoreAPI",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppStoreAPI.png"
+    },
+    {
+      "name": "AppStoreDownload",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/AppStoreDownload.png"
+    },
+    {
       "name": "Bilibili",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Bilibili.png"
     },
     {
+      "name": "Bing",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Bing.png"
+    },
+    {
+      "name": "Bitcloud",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Bitcloud.png"
+    },
+    {
+      "name": "ChatGPT",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/ChatGPT.png"
+    },
+    {
+      "name": "ChatGPT_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/ChatGPT_01.png"
+    },
+    {
+      "name": "Claude",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Claude.png"
+    },
+    {
       "name": "Cloudflare",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Cloudflare.png"
+    },
+    {
+      "name": "Copilot",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Copilot.png"
     },
     {
       "name": "Discovery+",
@@ -41,6 +77,10 @@
     {
       "name": "Disney+",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Disney+.png"
+    },
+    {
+      "name": "Disney",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Disney.png"
     },
     {
       "name": "Domestic",
@@ -57,6 +97,18 @@
     {
       "name": "Facebook",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Facebook.png"
+    },
+    {
+      "name": "Gaode",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Gaode.png"
+    },
+    {
+      "name": "Gemini",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Gemini.png"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/GitHub.png"
     },
     {
       "name": "Global",
@@ -79,6 +131,14 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/GoogleSearch.png"
     },
     {
+      "name": "GoogleVoice",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/GoogleVoice.png"
+    },
+    {
+      "name": "Grok",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Grok.png"
+    },
+    {
       "name": "HBO",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/HBO.png"
     },
@@ -91,12 +151,36 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/iCloud.png"
     },
     {
+      "name": "Infuse",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Infuse.png"
+    },
+    {
       "name": "Instagram",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Instagram.png"
     },
     {
       "name": "iQIYI",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/iQIYI.png"
+    },
+    {
+      "name": "Kugou",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Kugou.png"
+    },
+    {
+      "name": "Kuwo",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Kuwo.png"
+    },
+    {
+      "name": "Line",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Line.png"
+    },
+    {
+      "name": "Meitu",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Meitu.png"
+    },
+    {
+      "name": "Meitu_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Meitu_01.png"
     },
     {
       "name": "Microsoft",
@@ -139,6 +223,10 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/QQ.png"
     },
     {
+      "name": "QQMusic",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/QQMusic.png"
+    },
+    {
       "name": "QuantumultX",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/QuantumultX.png"
     },
@@ -167,12 +255,32 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TestFlight.png"
     },
     {
+      "name": "TestFlight_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TestFlight_01.png"
+    },
+    {
+      "name": "TestFlight_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TestFlight_02.png"
+    },
+    {
       "name": "TikTok",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TikTok.png"
     },
     {
+      "name": "TikTok_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TikTok_01.png"
+    },
+    {
+      "name": "TikTok_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TikTok_02.png"
+    },
+    {
       "name": "Twitter",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Twitter.png"
+    },
+    {
+      "name": "TwitterX",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/TwitterX.png"
     },
     {
       "name": "WeChat",
@@ -185,6 +293,10 @@
     {
       "name": "Windows",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Windows.png"
+    },
+    {
+      "name": "Windows11",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/app/Windows11.png"
     },
     {
       "name": "YouTube",

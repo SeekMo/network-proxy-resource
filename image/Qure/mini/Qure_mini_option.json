@@ -47,6 +47,10 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/Final.png"
     },
     {
+      "name": "Final_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/Final_01.png"
+    },
+    {
       "name": "ForeignMedia",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/ForeignMedia.png"
     },
@@ -109,6 +113,14 @@
     {
       "name": "Static_1",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/Static_1.png"
+    },
+    {
+      "name": "Steam",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/Steam.png"
+    },
+    {
+      "name": "Streaming!CN",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/mini/option/Streaming!CN.png"
     },
     {
       "name": "Streaming",
