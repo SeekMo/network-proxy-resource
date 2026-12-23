@@ -1,7 +1,7 @@
 #!name=美图秀秀去广告
 #!desc=拦截美图秀秀的自建广告平台 AdUI、穿山甲与阿里汇川广告 SDK 及统计上报。只拦截广告域名，不拦截 meitu.com 主域，无需 MITM。
 #!date=2026-12-11
-#!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection_01/app/Meitu.png
+#!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/app/Meitu.png
 #!homepage=https://github.com/SeekMo/network-proxy-resource
 #!reference=https://github.com/xxxjacc/SurgeModule/blob/main/MeiTu-AdBlock.sgmodule
 

@@ -1,6 +1,6 @@
 #!name = YouTube去广告
 #!desc = 移除 YouTube 视频贴片广告、首页与搜索信息流广告、Shorts 广告及 Premium 推广入口。只去广告，不解锁后台播放、画中画等会员功能。需要 MITM，并屏蔽 YouTube 的 QUIC。
-#!icon = https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection_01/app/YouTube.png
+#!icon = https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/app/YouTube.png
 #!homepage = https://github.com/SeekMo/network-proxy-resource
 #!reference = https://github.com/Maasea/sgmodule
 #!date = 2026-12-11

@@ -1,0 +1,142 @@
+{
+  "name": "Qure 彩色 - 选项",
+  "description": "选项图标",
+  "icons": [
+    {
+      "name": "AdBlock",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/AdBlock.png"
+    },
+    {
+      "name": "Advertising",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Advertising.png"
+    },
+    {
+      "name": "AdWhite",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/AdWhite.png"
+    },
+    {
+      "name": "Airport",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Airport.png"
+    },
+    {
+      "name": "Area",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Area.png"
+    },
+    {
+      "name": "Auto",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Auto.png"
+    },
+    {
+      "name": "Available",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Available.png"
+    },
+    {
+      "name": "Direct",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Direct.png"
+    },
+    {
+      "name": "Download",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Download.png"
+    },
+    {
+      "name": "Filter",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Filter.png"
+    },
+    {
+      "name": "Final",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Final.png"
+    },
+    {
+      "name": "Final_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Final_01.png"
+    },
+    {
+      "name": "ForeignMedia",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/ForeignMedia.png"
+    },
+    {
+      "name": "HKMTMedia",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/HKMTMedia.png"
+    },
+    {
+      "name": "Lab",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Lab.png"
+    },
+    {
+      "name": "Lambda",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Lambda.png"
+    },
+    {
+      "name": "Lock",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Lock.png"
+    },
+    {
+      "name": "Loop",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Loop.png"
+    },
+    {
+      "name": "Proxy",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Proxy.png"
+    },
+    {
+      "name": "Reject",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Reject.png"
+    },
+    {
+      "name": "RoundRobin",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/RoundRobin.png"
+    },
+    {
+      "name": "RoundRobin_01",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/RoundRobin_01.png"
+    },
+    {
+      "name": "Server",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png"
+    },
+    {
+      "name": "SSID",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSID.png"
+    },
+    {
+      "name": "SSID_1",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSID_1.png"
+    },
+    {
+      "name": "SSL",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSL.png"
+    },
+    {
+      "name": "Static",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Static.png"
+    },
+    {
+      "name": "Static_1",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Static_1.png"
+    },
+    {
+      "name": "Steam",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Steam.png"
+    },
+    {
+      "name": "Streaming!CN",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Streaming!CN.png"
+    },
+    {
+      "name": "Streaming",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Streaming.png"
+    },
+    {
+      "name": "StreamingCN",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/StreamingCN.png"
+    },
+    {
+      "name": "StreamingSE",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/StreamingSE.png"
+    },
+    {
+      "name": "WiFi",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/WiFi.png"
+    }
+  ]
+}

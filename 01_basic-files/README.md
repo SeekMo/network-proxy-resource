@@ -44,7 +44,7 @@ meta/          元数据 meta_rules.json、meta_modules.json
 | [gen_readme.py](./gen/gen_readme.py) | README 生成 | 生成各规则目录 `<客户端>/rules/<规则名>/` 下的 README.md |
 | [gen_module_readme.py](./gen/gen_module_readme.py) | README 生成 | 生成各模块、插件、重写、覆写目录下的 README.md |
 | [gen_root_readme.py](./gen/gen_root_readme.py) | README 生成 | 生成仓库根目录的 README.md，汇总规则与模块，并整理「特别感谢」 |
-| [gen_icon_json.py](./gen/gen_icon_json.py) | 订阅生成 | 生成 `image/collection_<序号>/` 下的图标订阅 JSON |
+| [gen_icon_json.py](./gen/gen_icon_json.py) | 订阅生成 | 生成 `image/<集合>/<风格>/` 下的图标订阅 JSON |
 | [meta_rules.json](./meta/meta_rules.json) | 元数据 | 分流规则的简介、分组说明、注意事项、使用说明示例与数据来源 |
 | [meta_modules.json](./meta/meta_modules.json) | 元数据 | 模块、插件、重写、覆写额外的注意事项 |
 
@@ -114,12 +114,13 @@ python3 01_basic-files/gen/gen_readme.py AI           # 只生成指定规则
 python3 01_basic-files/gen/gen_module_readme.py       # 生成所有模块的 README
 python3 01_basic-files/gen/gen_root_readme.py         # 生成根目录 README
 python3 01_basic-files/gen/gen_icon_json.py           # 生成所有图标集合的订阅 JSON
+python3 01_basic-files/gen/gen_icon_json.py Qure/dark # 只生成指定集合的某种风格
 ```
 
 - 规则统计、分类统计、最后更新时间从规则文件解析。简介、分组说明、注意事项、数据来源取自 `meta_rules.json`。
 - 模块的名称、简介、图标、更新时间、参考来源取自文件头。额外的注意事项取自 `meta_modules.json`。
 - 根目录 README 复用规则与模块 README 的解析结果，新增、删除或修改规则与模块后都要重新运行。
-- 新增或删除图标后运行 `gen_icon_json.py`，并同步更新该集合 README 与 `image/README.md` 中的数量。
+- 新增或删除图标后运行 `gen_icon_json.py`，并同步更新该集合 README 中的数量。
 
 ## 元数据
 

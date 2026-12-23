@@ -124,7 +124,7 @@ def build_groups(src_dir):
 MODULE_TITLE = "HTTPDNS拦截"
 MODULE_DESC = ("拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），"
                "让 App 改用系统 DNS，域名解析交由代理客户端处理。支付宝调度接口等少数 HTTPS 接口需要 MITM。")
-ICON = "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection_01/option/Server.png"
+ICON = "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png"
 HOMEPAGE = "https://github.com/SeekMo/network-proxy-resource"
 CATEGORY = "DNS"
 # 各客户端参考的模块（文件头只能写一个 #!reference，按客户端各列一个）

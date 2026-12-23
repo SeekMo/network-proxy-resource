@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | HTTPDNS拦截 |
-| 图标 | <img src="../../../image/collection_01/option/Server.png" alt="HTTPDNS拦截" width="48" height="48"> |
+| 图标 | <img src="../../../image/Qure/color/option/Server.png" alt="HTTPDNS拦截" width="48" height="48"> |
 | 最后更新时间 | `2026-12-21` |
 | 需要 MITM | 是 |
 | 参考来源 | [VirgilClyne/GetSomeFries · HTTPDNS.Block.stoverride](https://github.com/VirgilClyne/GetSomeFries/blob/main/stoverride/HTTPDNS.Block.stoverride) |
