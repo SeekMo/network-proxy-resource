@@ -8,15 +8,16 @@
 
 | 来源 | 风格 | 尺寸 | 格式 | 数量(个) |
 | --- | --- | --- | --- | --- |
-| [Icons/AppIcons](https://github.com/BOBOLAOSHIV587/Rules/tree/main/Icons/AppIcons) | App 原版彩色图标，多数带圆角底板 | 256 × 256 | PNG | 364 |
+| [Icons/AppIcons](https://github.com/BOBOLAOSHIV587/Rules/tree/main/Icons/AppIcons) | App 原版彩色图标，多数带圆角底板 | 256 × 256 | PNG | 363 |
+| 本仓库自制 | 彩色渐变，透明背景 | 256 × 256 | PNG | 6 |
 
 ## 分类统计
 
 | 目录 | 数量(个) | 说明 | 图标订阅 |
 | --- | --- | --- | --- |
-| 全部图标 | 364 | 以下所有分类 | [collection_all.json](./collection_all.json) |
-| [app/](./app/) | 344 | 应用与服务图标，如 Spotify、DeepSeek、Shadowrocket、运营商 | [collection_app.json](./collection_app.json) |
-| [option/](./option/) | 8 | 功能图标，如 BoxSetting、FaceID_Black、GitToCDN | [collection_option.json](./collection_option.json) |
+| 全部图标 | 369 | 以下所有分类 | [collection_all.json](./collection_all.json) |
+| [app/](./app/) | 343 | 应用与服务图标，如 Spotify、DeepSeek、Shadowrocket、运营商 | [collection_app.json](./collection_app.json) |
+| [option/](./option/) | 14 | 功能图标，如 BoxSetting、FaceID_Black、GitToCDN、BankA_Gold | [collection_option.json](./collection_option.json) |
 | [website/](./website/) | 9 | 网站类图标，如 Wikipedia、Scamalytics | [collection_website.json](./collection_website.json) |
 | [other/](./other/) | 3 | 未归入其它分类的图标，如 Sticker、Limbo | [collection_other.json](./collection_other.json) |
 
@@ -52,5 +53,6 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/colle
 ## 来源与版权
 
 - 图标来自 [BOBOLAOSHIV587/Rules](https://github.com/BOBOLAOSHIV587/Rules)，该仓库采用 [MIT 许可](https://github.com/BOBOLAOSHIV587/Rules/blob/main/LICENSE)，Copyright (c) 2025 波波老师V587。
-- 与上游相比，本仓库重新分类，去掉了重复图标，将部分文件名中的 `-01` 改为 `_01`，并统一为 256 × 256 的 PNG。
-- 图标版权归原作者及对应品牌所有，本仓库仅收集整理，供学习交流与个人使用，请勿用于商业用途。
+- 与上游相比，本仓库重新分类，去掉了重复图标，同一应用有多个样式时统一从 `_01` 开始编号，并统一为 256 × 256 的 PNG。
+- `option/` 中的 6 个银行图标由本仓库自制，不是上游原图：`BankA` 为三根立柱的银行建筑，`BankB` 在立柱中间加入「¥」，`_Gold`、`_Red`、`_Blue` 依次为金色、红色、蓝色。
+- 其余图标版权归原作者及对应品牌所有，本仓库仅收集整理，供学习交流与个人使用，请勿用于商业用途。

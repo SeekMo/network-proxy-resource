@@ -3,12 +3,12 @@
   "description": "其它图标",
   "icons": [
     {
-      "name": "Limbo",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo.png"
-    },
-    {
       "name": "Limbo_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo_01.png"
+    },
+    {
+      "name": "Limbo_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo_02.png"
     },
     {
       "name": "Sticker",

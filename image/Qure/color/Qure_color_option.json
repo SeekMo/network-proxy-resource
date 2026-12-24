@@ -43,12 +43,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Filter.png"
     },
     {
-      "name": "Final",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Final.png"
-    },
-    {
       "name": "Final_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Final_01.png"
+    },
+    {
+      "name": "Final_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Final_02.png"
     },
     {
       "name": "ForeignMedia",
@@ -83,36 +83,36 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Reject.png"
     },
     {
-      "name": "RoundRobin",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/RoundRobin.png"
-    },
-    {
       "name": "RoundRobin_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/RoundRobin_01.png"
+    },
+    {
+      "name": "RoundRobin_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/RoundRobin_02.png"
     },
     {
       "name": "Server",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png"
     },
     {
-      "name": "SSID",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSID.png"
-    },
-    {
       "name": "SSID_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSID_01.png"
+    },
+    {
+      "name": "SSID_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSID_02.png"
     },
     {
       "name": "SSL",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/SSL.png"
     },
     {
-      "name": "Static",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Static.png"
-    },
-    {
       "name": "Static_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Static_01.png"
+    },
+    {
+      "name": "Static_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Static_02.png"
     },
     {
       "name": "Steam",

@@ -3,6 +3,30 @@
   "description": "选项图标",
   "icons": [
     {
+      "name": "BankA_Blue",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Blue.png"
+    },
+    {
+      "name": "BankA_Gold",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Gold.png"
+    },
+    {
+      "name": "BankA_Red",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Red.png"
+    },
+    {
+      "name": "BankB_Blue",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Blue.png"
+    },
+    {
+      "name": "BankB_Gold",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Gold.png"
+    },
+    {
+      "name": "BankB_Red",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Red.png"
+    },
+    {
       "name": "BoxSetting.mini",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSetting.mini.png"
     },

@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | 美图秀秀去广告 |
-| 图标 | <img src="../../../image/Qure/color/app/Meitu.png" alt="美图秀秀去广告" width="48" height="48"> |
+| 图标 | <img src="../../../image/Qure/color/app/Meitu_01.png" alt="美图秀秀去广告" width="48" height="48"> |
 | 最后更新时间 | `2026-12-11` |
 | 需要 MITM | 否 |
 | 参考来源 | [xxxjacc/SurgeModule · MeiTu-AdBlock.sgmodule](https://github.com/xxxjacc/SurgeModule/blob/main/MeiTu-AdBlock.sgmodule) |

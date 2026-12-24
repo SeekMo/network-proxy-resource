@@ -12,21 +12,21 @@
 
 | 目录                   | 来源                                                                       | 风格                 | 尺寸      | 数量(个) |
 | ---------------------- | -------------------------------------------------------------------------- | -------------------- | --------- | -------- |
-| [color/](./color/)     | [IconSet/Color](https://github.com/Koolson/Qure/tree/master/IconSet/Color) | 彩色，本仓库默认使用 | 144 × 144 | 149      |
-| [dark/](./dark/)       | [IconSet/Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark)   | 深灰色，适合浅色背景 | 108 × 108 | 149      |
-| [iconSet/](./iconSet/) | [IconSet](https://github.com/Koolson/Qure/tree/master/IconSet)             | 白色，适合深色背景   | 108 × 108 | 149      |
-| [mini/](./mini/)       | [IconSet/mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini)   | 浅灰色，四周留白较多 | 144 × 144 | 149      |
+| [color/](./color/)     | [IconSet/Color](https://github.com/Koolson/Qure/tree/master/IconSet/Color) | 彩色，本仓库默认使用 | 144 × 144 | 148      |
+| [dark/](./dark/)       | [IconSet/Dark](https://github.com/Koolson/Qure/tree/master/IconSet/Dark)   | 深灰色，适合浅色背景 | 108 × 108 | 148      |
+| [iconSet/](./iconSet/) | [IconSet](https://github.com/Koolson/Qure/tree/master/IconSet)             | 白色，适合深色背景   | 108 × 108 | 148      |
+| [mini/](./mini/)       | [IconSet/mini](https://github.com/Koolson/Qure/tree/master/IconSet/mini)   | 浅灰色，四周留白较多 | 144 × 144 | 148      |
 
 四种风格的图标数量、分类与文件名完全一致。切换风格时，把地址中的 `color` 换成 `dark`、`iconSet` 或 `mini` 即可。
 
 > [!NOTE]
-> 上游的 Dark、IconSet、mini 没有提供全部图标。缺少的部分（dark 55 个、iconSet 53 个、mini 47 个，如 `ChatGPT`、`Claude`、`Gemini`、`GitHub`、`Windows11`）由本仓库根据 `color/` 中的图标，按上游的配色、尺寸与留白转换生成，并非上游原图。仅靠颜色区分的款式转换后外观相同，如 `CryptoCurrency` 与 `CryptoCurrency_01`。
+> 上游的 Dark、IconSet、mini 没有提供全部图标。缺少的部分（dark 54 个、iconSet 52 个、mini 46 个，如 `ChatGPT_01`、`Claude`、`Gemini`、`GitHub`、`Windows11`）由本仓库根据 `color/` 中的图标，按上游的配色、尺寸与留白转换生成，并非上游原图。仅靠颜色区分的款式转换后外观相同，如 `CryptoCurrency_01` 与 `CryptoCurrency_02`。
 
 ## 分类统计
 
 | 目录          | color | dark | iconSet | mini | 说明                                                      |
 | ------------- | ----- | ---- | ------- | ---- | --------------------------------------------------------- |
-| `app/`        | 76    | 76   | 76      | 76   | 应用与服务图标，如 YouTube、Telegram、Netflix             |
+| `app/`        | 75    | 75   | 75      | 75   | 应用与服务图标，如 YouTube、Telegram、Netflix             |
 | `option/`     | 34    | 34   | 34      | 34   | 策略组与功能图标，如 Proxy、Direct、Reject、AdBlock、Auto |
 | `other/`      | 1     | 1    | 1       | 1    | 未归入其它分类的图标，如 VIP                              |
 | `region/`     | 25    | 25   | 25      | 25   | 国家与地区旗帜，如 HongKong、Japan、UnitedStates          |
@@ -39,8 +39,8 @@
 
 | 内容         | color                                                           | dark                                                         | iconSet                                                               | mini                                                         |
 | ------------ | --------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 全部图标     | [Qure_color_all.json](./color/Qure_color_all.json)（149）       | [Qure_dark_all.json](./dark/Qure_dark_all.json)（149）       | [Qure_iconSet_all.json](./iconSet/Qure_iconSet_all.json)（149）       | [Qure_mini_all.json](./mini/Qure_mini_all.json)（149）       |
-| 应用与服务   | [Qure_color_app.json](./color/Qure_color_app.json)（76）        | [Qure_dark_app.json](./dark/Qure_dark_app.json)（76）        | [Qure_iconSet_app.json](./iconSet/Qure_iconSet_app.json)（76）        | [Qure_mini_app.json](./mini/Qure_mini_app.json)（76）        |
+| 全部图标     | [Qure_color_all.json](./color/Qure_color_all.json)（148）       | [Qure_dark_all.json](./dark/Qure_dark_all.json)（148）       | [Qure_iconSet_all.json](./iconSet/Qure_iconSet_all.json)（148）       | [Qure_mini_all.json](./mini/Qure_mini_all.json)（148）       |
+| 应用与服务   | [Qure_color_app.json](./color/Qure_color_app.json)（75）        | [Qure_dark_app.json](./dark/Qure_dark_app.json)（75）        | [Qure_iconSet_app.json](./iconSet/Qure_iconSet_app.json)（75）        | [Qure_mini_app.json](./mini/Qure_mini_app.json)（75）        |
 | 策略组与功能 | [Qure_color_option.json](./color/Qure_color_option.json)（34）  | [Qure_dark_option.json](./dark/Qure_dark_option.json)（34）  | [Qure_iconSet_option.json](./iconSet/Qure_iconSet_option.json)（34）  | [Qure_mini_option.json](./mini/Qure_mini_option.json)（34）  |
 | 其它         | [Qure_color_other.json](./color/Qure_color_other.json)（1）     | [Qure_dark_other.json](./dark/Qure_dark_other.json)（1）     | [Qure_iconSet_other.json](./iconSet/Qure_iconSet_other.json)（1）     | [Qure_mini_other.json](./mini/Qure_mini_other.json)（1）     |
 | 国家与地区   | [Qure_color_region.json](./color/Qure_color_region.json)（31）  | [Qure_dark_region.json](./dark/Qure_dark_region.json)（31）  | [Qure_iconSet_region.json](./iconSet/Qure_iconSet_region.json)（31）  | [Qure_mini_region.json](./mini/Qure_mini_region.json)（31）  |

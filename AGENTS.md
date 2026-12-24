@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/common-js/<
 
 ## 模块 / 插件 / 重写 / 覆写
 
-BlockHttpDNS 模块由 `build_rules_blockhttpdns.py` 与 BlockHttpDNS 规则一起生成，改脚本后重新运行，不要手动编辑；其余模块手工编写。模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `Meitu`），与 `common-js/` 下的目录、`image/Qure/color/app/` 下的图标文件名一致（如 `Meitu.png`）；文件名为模块名（英文、`_` 连接，如 `Meitu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
+BlockHttpDNS 模块由 `build_rules_blockhttpdns.py` 与 BlockHttpDNS 规则一起生成，改脚本后重新运行，不要手动编辑；其余模块手工编写。模块按应用分组：目录用应用名（英文、首字母大写的驼峰写法，如 `Meitu`），与 `common-js/` 下的目录、`image/Qure/color/app/` 下的图标文件名一致（如 `YouTube.png`，有多个样式的带编号，如 `Meitu_01.png`）；文件名为模块名（英文、`_` 连接，如 `Meitu_AdBlock`），四个客户端相同，条目保持一致。一个应用目录目前只放一个模块（每个目录只有一份 README）。各客户端写成自己的原生格式，不依赖 Script-Hub 之类的转换工具：
 
 | 客户端       | 后缀          | 文件头                                         | 写法                                                                                                          |
 | ------------ | ------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ BlockHttpDNS 模块由 `build_rules_blockhttpdns.py` 与 BlockHttpDNS 规则一�
   - Stash 官方只支持 `.stoverride` 一种覆写格式。
   - 后缀与 `01_basic-files/gen/gen_module_readme.py` 中的 `KINDS` 保持一致；修改后缀时同步修改 `KINDS` 与 `gen_root_readme.py` 的目录结构文案，并重新生成 README。改名会让已发布的旧链接失效。
 - Loon 插件用新语法：重写写成 `request if ${url} ~= /正则/i then reject(200)`，脚本写成 `response if ${url} ~= /正则/i then script("<链接>") with tag="...", requires_body=true, binary_body_mode=true`。不写旧语法，文件头也不加 `#!loon_version`。
-- 图标统一引用 `image/` 下的图片，App 图标优先用 `image/Qure/color/app/<应用>.png`；没有合适的图标时再按 `image/README.md` 的约定补充，不在其它目录另存图标。Shadowrocket 写 `#!icon=<链接>`，Loon 写 `#!icon = <链接>`，Stash 写 YAML 键 `icon: <链接>`（与 `name` / `desc` / `category` 同属展示字段，不参与配置合并；`category` 与 Loon 的 `#!tag` 写成同一分类，如 `去广告`），QuantumultX 写 `#!icon=<链接>`；QuantumultX 本身不读取该字段，由 README 生成脚本填入使用说明的 `img-url`。
+- 图标统一引用 `image/` 下的图片，App 图标优先用 `image/Qure/color/app/<应用>.png`（同一应用有多个样式时全部带编号，从 `_01` 开始，如 `Meitu_01.png`、`Meitu_02.png`）；没有合适的图标时再按 `image/README.md` 的约定补充，不在其它目录另存图标。Shadowrocket 写 `#!icon=<链接>`，Loon 写 `#!icon = <链接>`，Stash 写 YAML 键 `icon: <链接>`（与 `name` / `desc` / `category` 同属展示字段，不参与配置合并；`category` 与 Loon 的 `#!tag` 写成同一分类，如 `去广告`），QuantumultX 写 `#!icon=<链接>`；QuantumultX 本身不读取该字段，由 README 生成脚本填入使用说明的 `img-url`。
 - 参考了他人的资源时，在文件头加自定义字段 `#!reference=<链接>` 注明来源（Loon 写 `#!reference = `）。Stash 写成注释行 `#!reference: <链接>`，不要写成 YAML 键，否则会被合并进用户配置。
 - 只收录用于去广告、去追踪、调试等用途的内容，不做解锁会员、绕过付费之类的破解脚本。
 - 拦截优先用域名规则（无需 MITM）；只有必须按路径区分时才用 URL 重写，且不要 MITM 被其它 App 共用的域名。

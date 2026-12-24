@@ -47,12 +47,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Apowersoft.png"
     },
     {
-      "name": "Apple",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Apple.png"
-    },
-    {
       "name": "Apple_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Apple_01.png"
+    },
+    {
+      "name": "Apple_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Apple_02.png"
     },
     {
       "name": "AppleiTranslate",
@@ -119,12 +119,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/BeautyPlus.png"
     },
     {
-      "name": "Bilibili",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Bilibili.png"
-    },
-    {
       "name": "Bilibili_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Bilibili_01.png"
+    },
+    {
+      "name": "Bilibili_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Bilibili_02.png"
     },
     {
       "name": "BoDianMusic",
@@ -471,10 +471,6 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/InitiumMedia.png"
     },
     {
-      "name": "Instagram",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Instagram.png"
-    },
-    {
       "name": "Instagram_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Instagram_01.png"
     },
@@ -703,12 +699,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Netflix.png"
     },
     {
-      "name": "Nicegram",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Nicegram.png"
-    },
-    {
       "name": "Nicegram_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Nicegram_01.png"
+    },
+    {
+      "name": "Nicegram_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Nicegram_02.png"
     },
     {
       "name": "Notability",
@@ -871,10 +867,6 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Quantumult.png"
     },
     {
-      "name": "QuantumultX",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/QuantumultX.png"
-    },
-    {
       "name": "QuantumultX_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/QuantumultX_01.png"
     },
@@ -885,6 +877,10 @@
     {
       "name": "QuantumultX_03",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/QuantumultX_03.png"
+    },
+    {
+      "name": "QuantumultX_04",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/QuantumultX_04.png"
     },
     {
       "name": "Quark",
@@ -1075,12 +1071,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Teak.png"
     },
     {
-      "name": "Telegram",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Telegram.png"
-    },
-    {
       "name": "Telegram_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Telegram_01.png"
+    },
+    {
+      "name": "Telegram_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Telegram_02.png"
     },
     {
       "name": "TencentSports",
@@ -1267,12 +1263,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/WYWNDS.png"
     },
     {
-      "name": "X",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/X.png"
-    },
-    {
       "name": "X_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/X_01.png"
+    },
+    {
+      "name": "X_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/X_02.png"
     },
     {
       "name": "XiaoYi",
@@ -1379,6 +1375,30 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/app/Zoomable.png"
     },
     {
+      "name": "BankA_Blue",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Blue.png"
+    },
+    {
+      "name": "BankA_Gold",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Gold.png"
+    },
+    {
+      "name": "BankA_Red",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankA_Red.png"
+    },
+    {
+      "name": "BankB_Blue",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Blue.png"
+    },
+    {
+      "name": "BankB_Gold",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Gold.png"
+    },
+    {
+      "name": "BankB_Red",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BankB_Red.png"
+    },
+    {
       "name": "BoxSetting.mini",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/BoxSetting.mini.png"
     },
@@ -1411,12 +1431,12 @@
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/option/GitToCDN.png"
     },
     {
-      "name": "Limbo",
-      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo.png"
-    },
-    {
       "name": "Limbo_01",
       "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo_01.png"
+    },
+    {
+      "name": "Limbo_02",
+      "url": "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/collection/other/Limbo_02.png"
     },
     {
       "name": "Sticker",
