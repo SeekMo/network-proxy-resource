@@ -49,6 +49,7 @@ RULE-SET,https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Sh
 > [!CAUTION]
 > **规则顺序**
 >
+> - 本规则放在 [FinanceCN](../FinanceCN/README.md) 规则之前。
 > - 本规则放在 [Global](../Global/README.md) 规则之前。
 
 - 策略组 `PayPal` 为示例名称，按实际配置替换为你自己的策略组。

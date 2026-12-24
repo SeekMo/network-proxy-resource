@@ -1,0 +1,41 @@
+# NAME: FinanceCN
+# UPDATED: 2026-12-24
+# DOMAIN-SUFFIX: 31
+# TOTAL: 31
+
+# 国内支付与证券
+DOMAIN-SUFFIX,1qianbao.com
+DOMAIN-SUFFIX,cibfintech.com
+DOMAIN-SUFFIX,citics.com
+# Visa
+DOMAIN-SUFFIX,financialsoccer.com.cn
+DOMAIN-SUFFIX,practicalmoneyskills.com.cn
+DOMAIN-SUFFIX,visa.com.cn
+DOMAIN-SUFFIX,visaplatinum.com.cn
+DOMAIN-SUFFIX,practicalmoneyskills.cn
+DOMAIN-SUFFIX,visa.cn
+DOMAIN-SUFFIX,visainfinite.cn
+DOMAIN-SUFFIX,visapay.cn
+DOMAIN-SUFFIX,visaplatinum.cn
+# Mastercard
+DOMAIN-SUFFIX,mastercard.com.cn
+DOMAIN-SUFFIX,priceless.com.cn
+DOMAIN-SUFFIX,pricelessbeijing.com.cn
+DOMAIN-SUFFIX,mastercard.cn
+DOMAIN-SUFFIX,pricelessbeijing.cn
+# PayPal 中国
+DOMAIN-SUFFIX,anfutong.cn
+DOMAIN-SUFFIX,beibao.cn
+DOMAIN-SUFFIX,anfutong.com.cn
+DOMAIN-SUFFIX,beibao.com.cn
+DOMAIN-SUFFIX,paypal.com.cn
+DOMAIN-SUFFIX,paypalhere.com.cn
+DOMAIN-SUFFIX,paypal.net.cn
+DOMAIN-SUFFIX,xoom.net.cn
+DOMAIN-SUFFIX,paypal.org.cn
+DOMAIN-SUFFIX,paypalcommunity.cn
+DOMAIN-SUFFIX,paypalhere.cn
+DOMAIN-SUFFIX,xn--bnq297cix3a.cn
+# 其它
+DOMAIN-SUFFIX,ifastps.com.cn
+DOMAIN-SUFFIX,travelex.com.cn

@@ -151,21 +151,23 @@ python3 01_basic-files/gen/gen_icon_json.py Qure/color    # 只生成指定集�
 
 ## 规则文件生成
 
-LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu、BiliBili、CryptoCurrency、DouYin、GitHub、Google、IPGeo、Meta、Microsoft、PayPal、Porn、Talkatone、Tencent、TencentGlobal、TikTok、X、XiaoHongShu 与 YouTube 的规则文件由脚本生成（脚本都在 `01_basic-files/build-rules/` 下），不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
+LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu、BankCN、BiliBili、CryptoCurrency、DouYin、FinanceCN、GitHub、Google、IPGeo、Meta、Microsoft、PayPal、Porn、Talkatone、Tencent、TencentGlobal、TikTok、X、XiaoHongShu 与 YouTube 的规则文件由脚本生成（脚本都在 `01_basic-files/build-rules/` 下），不要手动编辑；修改条目或排除名单都改脚本，再重新生成（AI 细分规则改 AI 规则本身后重新拆分）：
 
 | 规则 | 脚本 | 数据 |
 | --- | --- | --- |
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，不下载来源 |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
 | BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 全部合并，fmz200 的 Surge 模块只取 `[Rule]` 段的域名与 IP，your98k 的 Stash 覆写只取 `rules` 段（含关键词），`EXTRA_SUFFIX` 手工补充腾讯云域名，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在「HTTPDNS 服务器 IP」；排除名单 `BROAD_NETS`（QuixoticHeart 放宽的腾讯云网段，改用 VirgilClyne 的精确地址）、`EXCLUDE_DOMAINS`（P2P 穿透服务、无法确认用途或只需按路径拦截的域名）、`EXCLUDE_NETS`（笔误或无法确认用途的 IP）；策略固定为 `REJECT`，放在 LAN、AdBlock 之后、AI 之前；同时生成四个客户端的 BlockHttpDNS 模块（规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口与 `MITM`），模块文件不要手动编辑 |
-| China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7，另合并 MetaCubeX geoip 的 IP 段（MetaCubeX geosite 与 QuixoticHeart 的域名列表规模过大，只列为参考），排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD` |
+| China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7，另合并 MetaCubeX geoip 的 IP 段（MetaCubeX geosite 与 QuixoticHeart 的域名列表规模过大，只列为参考），排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD`，并自动排除已在 BankCN 中的域名（`EXCLUDE_LISTS`），更新 BankCN 后要重新生成 China |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7 |
 | AI 细分规则 | `build_rules_ai_split.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |
 | Apple | `build_rules_apple.py` | MetaCubeX、QuixoticHeart、LM-Firefly、Loyalsoldier 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已归 Google 的 Crashlytics、不属于 Apple 的 DigiCert 与 Cloudflare 域名）；中文域名转成 Punycode，IP 段只保留 `APPLE_NETS` / `APPLE_NETS6`（RIPEstat 核对的 AS714 公告段）内的条目 |
 | Baidu | `build_rules_baidu.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已独立运营或出售的作业帮、太和音乐、悠洋游戏）；中文域名转成 Punycode |
+| BankCN | `build_rules_bankcn.py` | 只同步 MetaCubeX（geosite category-bank-cn），全部收录，按 `GROUPS`（正则）分组，来源缺失的银行域名核实归属后补在 `EXTRA_SUFFIX`（注释中列有不要补充的域名） |
 | BiliBili | `build_rules_bilibili.py` | MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的大陆版、港澳台番剧与海外版规则全部合并，按 `GROUPS`（正则）分组，海外版域名（`INTL_SUFFIX` / `INTL_DOMAINS`）与海外 IP（`INTL_NETS`）单独分组；排除名单 `EXCLUDE_SUFFIX`（腾讯云共用 CDN、第三方站点）、`EXCLUDE_NETS`（公共 DNS 与阿里云 HTTPDNS） |
 | CryptoCurrency | `build_rules_crypto.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7、iab0x00 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（非加密货币专用的通用服务） |
 | DouYin | `build_rules_douyin.py` | MetaCubeX、QuixoticHeart、ACL4SSR、blackmatrix7 全部合并，LM-Firefly 只收录 `LM_SECTIONS` 中与抖音相关的分段（整份是字节跳动全部产品），其中「字节跳动」通用段按 `LM_BASE_ALLOW` / `LM_BASE_DENY` 过滤（不收火山引擎、飞书、Coze、测试环境），扩充前已收录的域名写在 `LM_BASE_KEEP`，按 `GROUPS`（正则）分组；排除名单 `EXCLUDE_SUFFIX`（混入的快手域名），并自动排除已在 TikTok、AI 规则中的域名，TikTok 或 AI 规则变动后重新生成 |
+| FinanceCN | `build_rules_financecn.py` | 只同步 MetaCubeX（geosite category-finance@cn），全部收录，按 `GROUPS`（正则）分组，来源缺失的支付、证券域名核实归属后补在 `EXTRA_SUFFIX` |
 | GitHub | `build_rules_github.py` | MetaCubeX、LM-Firefly、blackmatrix7 全部合并，按 `GROUPS`（正则）分组，排除名单 `EXCLUDE_SUFFIX`（已在 AI/Microsoft 中的 Copilot 域名）；`is_github()` 同时供 Microsoft 规则排除 GitHub 域名，修改时两个规则一起重新生成 |
 | Google | `build_rules_google.py` | MetaCubeX、QuixoticHeart（只取域名，`DOMAIN_ONLY`）、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 全部合并，按 `GROUPS` 分组；不含 YouTube 的域名与 IP 段（`YOUTUBE_DOMAINS` / `YOUTUBE_IPS`），单标签后缀只保留 Google 品牌顶级域 `BRAND_TLDS`，排除名单 `EXCLUDE_DOMAINS` |
 | IPGeo | `build_rules_ipgeo.py` | 只同步 MetaCubeX（geosite category-ip-geo-detect），全部收录，按 `GROUPS`（正则）分组，不使用 .cn 的国内站点写在 `CN_SITES` |

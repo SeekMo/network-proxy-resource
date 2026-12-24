@@ -1,0 +1,166 @@
+# NAME: BankCN
+# UPDATED: 2026-12-24
+# HOST-SUFFIX: 149
+# TOTAL: 149
+# POLICY: BankCN（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 工商银行
+HOST-SUFFIX,95588.com.cn,BankCN
+HOST-SUFFIX,dccnet.com.cn,BankCN
+HOST-SUFFIX,icbc.com.cn,BankCN
+HOST-SUFFIX,icbccs.com.cn,BankCN
+HOST-SUFFIX,icbccstz.com.cn,BankCN
+HOST-SUFFIX,icbcmanila.com.cn,BankCN
+HOST-SUFFIX,95588.com,BankCN
+HOST-SUFFIX,icbcina.com,BankCN
+HOST-SUFFIX,icbcstandard.com,BankCN
+HOST-SUFFIX,icbcstandardbank.com,BankCN
+HOST-SUFFIX,icbcstandardresources.com,BankCN
+HOST-SUFFIX,icbcstandardsecurities.com,BankCN
+HOST-SUFFIX,icbc,BankCN
+# 中国银行
+HOST-SUFFIX,boccfc.cc,BankCN
+HOST-SUFFIX,boc.cn,BankCN
+HOST-SUFFIX,boccfc.cn,BankCN
+HOST-SUFFIX,bocichina.cn,BankCN
+HOST-SUFFIX,bocifunds.cn,BankCN
+HOST-SUFFIX,bocichina.com.cn,BankCN
+HOST-SUFFIX,bocifunds.com.cn,BankCN
+HOST-SUFFIX,bocservices.com.cn,BankCN
+HOST-SUFFIX,bank-of-china.com,BankCN
+HOST-SUFFIX,bankofchina.com,BankCN
+HOST-SUFFIX,bocamchina.com,BankCN
+HOST-SUFFIX,bocaviation.com,BankCN
+HOST-SUFFIX,bocfullertonbank.com,BankCN
+HOST-SUFFIX,bocgi.com,BankCN
+HOST-SUFFIX,bocgins.com,BankCN
+HOST-SUFFIX,bocichina.com,BankCN
+HOST-SUFFIX,bocifunds.com,BankCN
+HOST-SUFFIX,bocigroup.com,BankCN
+HOST-SUFFIX,bocim.com,BankCN
+# 建设银行
+HOST-SUFFIX,ccb.cn,BankCN
+HOST-SUFFIX,ccbfund.cn,BankCN
+HOST-SUFFIX,ccbfutures.cn,BankCN
+HOST-SUFFIX,ccb.com.cn,BankCN
+HOST-SUFFIX,ccb-life.com.cn,BankCN
+HOST-SUFFIX,ccbfund.com.cn,BankCN
+HOST-SUFFIX,ccblife-test.com.cn,BankCN
+HOST-SUFFIX,ccbtrust.com.cn,BankCN
+HOST-SUFFIX,ccb.com,BankCN
+HOST-SUFFIX,ccbcos.com,BankCN
+HOST-SUFFIX,ccbfund.com,BankCN
+HOST-SUFFIX,ccbfutures.com,BankCN
+HOST-SUFFIX,ccbleasing.com,BankCN
+HOST-SUFFIX,ccbxt.com,BankCN
+# 招商银行
+HOST-SUFFIX,cmbchina.biz,BankCN
+HOST-SUFFIX,cmf.biz,BankCN
+HOST-SUFFIX,8008205555.cn,BankCN
+HOST-SUFFIX,cmbchina.cn,BankCN
+HOST-SUFFIX,cmbimg.cn,BankCN
+HOST-SUFFIX,cmbt.cn,BankCN
+HOST-SUFFIX,cmburl.cn,BankCN
+HOST-SUFFIX,cmfunds.cn,BankCN
+HOST-SUFFIX,8008205555.com,BankCN
+HOST-SUFFIX,cignacmb.com,BankCN
+HOST-SUFFIX,cignacmb-ipmi.com,BankCN
+HOST-SUFFIX,cignacmbamc.com,BankCN
+HOST-SUFFIX,cmb-leasing.com,BankCN
+HOST-SUFFIX,cmbchina.com,BankCN
+HOST-SUFFIX,cmbimg.com,BankCN
+HOST-SUFFIX,cmbuat.com,BankCN
+HOST-SUFFIX,cmfchina.com,BankCN
+HOST-SUFFIX,test-cignacmb.com,BankCN
+HOST-SUFFIX,cmf.ltd,BankCN
+# 中信集团
+HOST-SUFFIX,citic,BankCN
+HOST-SUFFIX,citic-prudential.com.cn,BankCN
+HOST-SUFFIX,citicprufunds.com.cn,BankCN
+HOST-SUFFIX,cfc108.com,BankCN
+HOST-SUFFIX,chinaamc.com,BankCN
+HOST-SUFFIX,citicbank.com,BankCN
+HOST-SUFFIX,citiccapital.com,BankCN
+HOST-SUFFIX,citiciam.com,BankCN
+HOST-SUFFIX,citicifh.com,BankCN
+HOST-SUFFIX,citicsf.com,BankCN
+HOST-SUFFIX,clsa.com,BankCN
+HOST-SUFFIX,csc108.com,BankCN
+HOST-SUFFIX,ecitic.com,BankCN
+HOST-SUFFIX,joying.com,BankCN
+HOST-SUFFIX,xn--fiq64b,BankCN
+# 其它全国性银行
+HOST-SUFFIX,bankcomm.cn,BankCN
+HOST-SUFFIX,cgbchina.com.cn,BankCN
+HOST-SUFFIX,cib.com.cn,BankCN
+HOST-SUFFIX,cmbc.com.cn,BankCN
+HOST-SUFFIX,hxb.com.cn,BankCN
+HOST-SUFFIX,spdb.com.cn,BankCN
+HOST-SUFFIX,95508.com,BankCN
+HOST-SUFFIX,abchina.com,BankCN
+HOST-SUFFIX,bankcomm.com,BankCN
+HOST-SUFFIX,cebbank.com,BankCN
+HOST-SUFFIX,czbank.com,BankCN
+HOST-SUFFIX,psbc.com,BankCN
+# 城商行与农商行
+HOST-SUFFIX,bosc.cn,BankCN
+HOST-SUFFIX,bankofbeijing.com.cn,BankCN
+HOST-SUFFIX,bocd.com.cn,BankCN
+HOST-SUFFIX,bsb.com.cn,BankCN
+HOST-SUFFIX,njcb.com.cn,BankCN
+HOST-SUFFIX,bankofshanghai.com,BankCN
+HOST-SUFFIX,bjrcb.com,BankCN
+HOST-SUFFIX,cdrcb.com,BankCN
+HOST-SUFFIX,cdrcbank.com,BankCN
+HOST-SUFFIX,cqcbank.com,BankCN
+HOST-SUFFIX,cqrcb.com,BankCN
+HOST-SUFFIX,grcbank.com,BankCN
+HOST-SUFFIX,qdccb.com,BankCN
+HOST-SUFFIX,srcb.com,BankCN
+HOST-SUFFIX,whccb.com,BankCN
+# 民营与互联网银行
+HOST-SUFFIX,onebank.com.cn,BankCN
+HOST-SUFFIX,kshbank.cn,BankCN
+HOST-SUFFIX,ms-bank.cn,BankCN
+HOST-SUFFIX,mybank.cn,BankCN
+HOST-SUFFIX,wegobank.cn,BankCN
+HOST-SUFFIX,aibank.com,BankCN
+HOST-SUFFIX,csxbank.com,BankCN
+HOST-SUFFIX,fbank.com,BankCN
+HOST-SUFFIX,kcbebank.com,BankCN
+HOST-SUFFIX,newupbank.com,BankCN
+HOST-SUFFIX,shrbank.com,BankCN
+HOST-SUFFIX,suningbank.com,BankCN
+HOST-SUFFIX,wbweilicai.com,BankCN
+HOST-SUFFIX,webank.com,BankCN
+HOST-SUFFIX,wxsbank.com,BankCN
+HOST-SUFFIX,xa-bank.com,BankCN
+HOST-SUFFIX,xwbank.com,BankCN
+HOST-SUFFIX,yillionbank.com,BankCN
+HOST-SUFFIX,ymbank.com,BankCN
+HOST-SUFFIX,z-bank.com,BankCN
+HOST-SUFFIX,zgcbank.com,BankCN
+HOST-SUFFIX,tctpwebankcdn.net,BankCN
+HOST-SUFFIX,webankcdn.net,BankCN
+# 外资银行
+HOST-SUFFIX,citibank.com.cn,BankCN
+HOST-SUFFIX,hsbc.com.cn,BankCN
+HOST-SUFFIX,hsbcinsurance.com.cn,BankCN
+HOST-SUFFIX,hsbcqh.com.cn,BankCN
+# 银联与支付清算
+HOST-SUFFIX,chinaunionpay.com.cn,BankCN
+HOST-SUFFIX,cup.com.cn,BankCN
+HOST-SUFFIX,cup62.cn,BankCN
+HOST-SUFFIX,unionpayintl.cn,BankCN
+HOST-SUFFIX,95516.com,BankCN
+HOST-SUFFIX,chinapay.com,BankCN
+HOST-SUFFIX,chinaums.com,BankCN
+HOST-SUFFIX,chinaunionpay.com,BankCN
+HOST-SUFFIX,unionpay.com,BankCN
+HOST-SUFFIX,unionpayintl.com,BankCN
+HOST-SUFFIX,unionpaysecure.com,BankCN
+HOST-SUFFIX,95516.net,BankCN
+HOST-SUFFIX,chinaunionpay.net,BankCN
+HOST-SUFFIX,unionpay.net,BankCN
+# 其它
+HOST-SUFFIX,ibangbank.com,BankCN

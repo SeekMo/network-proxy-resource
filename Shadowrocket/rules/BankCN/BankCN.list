@@ -1,0 +1,165 @@
+# NAME: BankCN
+# UPDATED: 2026-12-24
+# DOMAIN-SUFFIX: 149
+# TOTAL: 149
+
+# 工商银行
+DOMAIN-SUFFIX,95588.com.cn
+DOMAIN-SUFFIX,dccnet.com.cn
+DOMAIN-SUFFIX,icbc.com.cn
+DOMAIN-SUFFIX,icbccs.com.cn
+DOMAIN-SUFFIX,icbccstz.com.cn
+DOMAIN-SUFFIX,icbcmanila.com.cn
+DOMAIN-SUFFIX,95588.com
+DOMAIN-SUFFIX,icbcina.com
+DOMAIN-SUFFIX,icbcstandard.com
+DOMAIN-SUFFIX,icbcstandardbank.com
+DOMAIN-SUFFIX,icbcstandardresources.com
+DOMAIN-SUFFIX,icbcstandardsecurities.com
+DOMAIN-SUFFIX,icbc
+# 中国银行
+DOMAIN-SUFFIX,boccfc.cc
+DOMAIN-SUFFIX,boc.cn
+DOMAIN-SUFFIX,boccfc.cn
+DOMAIN-SUFFIX,bocichina.cn
+DOMAIN-SUFFIX,bocifunds.cn
+DOMAIN-SUFFIX,bocichina.com.cn
+DOMAIN-SUFFIX,bocifunds.com.cn
+DOMAIN-SUFFIX,bocservices.com.cn
+DOMAIN-SUFFIX,bank-of-china.com
+DOMAIN-SUFFIX,bankofchina.com
+DOMAIN-SUFFIX,bocamchina.com
+DOMAIN-SUFFIX,bocaviation.com
+DOMAIN-SUFFIX,bocfullertonbank.com
+DOMAIN-SUFFIX,bocgi.com
+DOMAIN-SUFFIX,bocgins.com
+DOMAIN-SUFFIX,bocichina.com
+DOMAIN-SUFFIX,bocifunds.com
+DOMAIN-SUFFIX,bocigroup.com
+DOMAIN-SUFFIX,bocim.com
+# 建设银行
+DOMAIN-SUFFIX,ccb.cn
+DOMAIN-SUFFIX,ccbfund.cn
+DOMAIN-SUFFIX,ccbfutures.cn
+DOMAIN-SUFFIX,ccb.com.cn
+DOMAIN-SUFFIX,ccb-life.com.cn
+DOMAIN-SUFFIX,ccbfund.com.cn
+DOMAIN-SUFFIX,ccblife-test.com.cn
+DOMAIN-SUFFIX,ccbtrust.com.cn
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,ccbcos.com
+DOMAIN-SUFFIX,ccbfund.com
+DOMAIN-SUFFIX,ccbfutures.com
+DOMAIN-SUFFIX,ccbleasing.com
+DOMAIN-SUFFIX,ccbxt.com
+# 招商银行
+DOMAIN-SUFFIX,cmbchina.biz
+DOMAIN-SUFFIX,cmf.biz
+DOMAIN-SUFFIX,8008205555.cn
+DOMAIN-SUFFIX,cmbchina.cn
+DOMAIN-SUFFIX,cmbimg.cn
+DOMAIN-SUFFIX,cmbt.cn
+DOMAIN-SUFFIX,cmburl.cn
+DOMAIN-SUFFIX,cmfunds.cn
+DOMAIN-SUFFIX,8008205555.com
+DOMAIN-SUFFIX,cignacmb.com
+DOMAIN-SUFFIX,cignacmb-ipmi.com
+DOMAIN-SUFFIX,cignacmbamc.com
+DOMAIN-SUFFIX,cmb-leasing.com
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,cmbimg.com
+DOMAIN-SUFFIX,cmbuat.com
+DOMAIN-SUFFIX,cmfchina.com
+DOMAIN-SUFFIX,test-cignacmb.com
+DOMAIN-SUFFIX,cmf.ltd
+# 中信集团
+DOMAIN-SUFFIX,citic
+DOMAIN-SUFFIX,citic-prudential.com.cn
+DOMAIN-SUFFIX,citicprufunds.com.cn
+DOMAIN-SUFFIX,cfc108.com
+DOMAIN-SUFFIX,chinaamc.com
+DOMAIN-SUFFIX,citicbank.com
+DOMAIN-SUFFIX,citiccapital.com
+DOMAIN-SUFFIX,citiciam.com
+DOMAIN-SUFFIX,citicifh.com
+DOMAIN-SUFFIX,citicsf.com
+DOMAIN-SUFFIX,clsa.com
+DOMAIN-SUFFIX,csc108.com
+DOMAIN-SUFFIX,ecitic.com
+DOMAIN-SUFFIX,joying.com
+DOMAIN-SUFFIX,xn--fiq64b
+# 其它全国性银行
+DOMAIN-SUFFIX,bankcomm.cn
+DOMAIN-SUFFIX,cgbchina.com.cn
+DOMAIN-SUFFIX,cib.com.cn
+DOMAIN-SUFFIX,cmbc.com.cn
+DOMAIN-SUFFIX,hxb.com.cn
+DOMAIN-SUFFIX,spdb.com.cn
+DOMAIN-SUFFIX,95508.com
+DOMAIN-SUFFIX,abchina.com
+DOMAIN-SUFFIX,bankcomm.com
+DOMAIN-SUFFIX,cebbank.com
+DOMAIN-SUFFIX,czbank.com
+DOMAIN-SUFFIX,psbc.com
+# 城商行与农商行
+DOMAIN-SUFFIX,bosc.cn
+DOMAIN-SUFFIX,bankofbeijing.com.cn
+DOMAIN-SUFFIX,bocd.com.cn
+DOMAIN-SUFFIX,bsb.com.cn
+DOMAIN-SUFFIX,njcb.com.cn
+DOMAIN-SUFFIX,bankofshanghai.com
+DOMAIN-SUFFIX,bjrcb.com
+DOMAIN-SUFFIX,cdrcb.com
+DOMAIN-SUFFIX,cdrcbank.com
+DOMAIN-SUFFIX,cqcbank.com
+DOMAIN-SUFFIX,cqrcb.com
+DOMAIN-SUFFIX,grcbank.com
+DOMAIN-SUFFIX,qdccb.com
+DOMAIN-SUFFIX,srcb.com
+DOMAIN-SUFFIX,whccb.com
+# 民营与互联网银行
+DOMAIN-SUFFIX,onebank.com.cn
+DOMAIN-SUFFIX,kshbank.cn
+DOMAIN-SUFFIX,ms-bank.cn
+DOMAIN-SUFFIX,mybank.cn
+DOMAIN-SUFFIX,wegobank.cn
+DOMAIN-SUFFIX,aibank.com
+DOMAIN-SUFFIX,csxbank.com
+DOMAIN-SUFFIX,fbank.com
+DOMAIN-SUFFIX,kcbebank.com
+DOMAIN-SUFFIX,newupbank.com
+DOMAIN-SUFFIX,shrbank.com
+DOMAIN-SUFFIX,suningbank.com
+DOMAIN-SUFFIX,wbweilicai.com
+DOMAIN-SUFFIX,webank.com
+DOMAIN-SUFFIX,wxsbank.com
+DOMAIN-SUFFIX,xa-bank.com
+DOMAIN-SUFFIX,xwbank.com
+DOMAIN-SUFFIX,yillionbank.com
+DOMAIN-SUFFIX,ymbank.com
+DOMAIN-SUFFIX,z-bank.com
+DOMAIN-SUFFIX,zgcbank.com
+DOMAIN-SUFFIX,tctpwebankcdn.net
+DOMAIN-SUFFIX,webankcdn.net
+# 外资银行
+DOMAIN-SUFFIX,citibank.com.cn
+DOMAIN-SUFFIX,hsbc.com.cn
+DOMAIN-SUFFIX,hsbcinsurance.com.cn
+DOMAIN-SUFFIX,hsbcqh.com.cn
+# 银联与支付清算
+DOMAIN-SUFFIX,chinaunionpay.com.cn
+DOMAIN-SUFFIX,cup.com.cn
+DOMAIN-SUFFIX,cup62.cn
+DOMAIN-SUFFIX,unionpayintl.cn
+DOMAIN-SUFFIX,95516.com
+DOMAIN-SUFFIX,chinapay.com
+DOMAIN-SUFFIX,chinaums.com
+DOMAIN-SUFFIX,chinaunionpay.com
+DOMAIN-SUFFIX,unionpay.com
+DOMAIN-SUFFIX,unionpayintl.com
+DOMAIN-SUFFIX,unionpaysecure.com
+DOMAIN-SUFFIX,95516.net
+DOMAIN-SUFFIX,chinaunionpay.net
+DOMAIN-SUFFIX,unionpay.net
+# 其它
+DOMAIN-SUFFIX,ibangbank.com

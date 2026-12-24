@@ -60,6 +60,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 > [!CAUTION]
 > **规则顺序**
 >
+> - 本规则放在 [FinanceCN](../FinanceCN/README.md) 规则之前。
 > - 本规则放在 [Global](../Global/README.md) 规则之前。
 
 - QuantumultX 远程分流规则要求每行带策略名，本文件统一使用 `PayPal`，引用时请务必通过 `force-policy` 指定实际策略组。

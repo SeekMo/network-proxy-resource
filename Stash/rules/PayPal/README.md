@@ -94,6 +94,7 @@ rules:
 > [!CAUTION]
 > **规则顺序**
 >
+> - 本规则放在 [FinanceCN](../FinanceCN/README.md) 规则之前。
 > - 本规则放在 [Global](../Global/README.md) 规则之前。
 
 - `behavior` 必须与文件类型一致，不能写成 `classical`。

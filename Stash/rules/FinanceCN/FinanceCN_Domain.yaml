@@ -1,0 +1,44 @@
+# NAME: FinanceCN
+# UPDATED: 2026-12-24
+# BEHAVIOR: domain
+# FORMAT: yaml
+# DOMAIN-SUFFIX: 31
+# TOTAL: 31
+
+payload:
+  # 国内支付与证券
+  - '+.1qianbao.com'
+  - '+.cibfintech.com'
+  - '+.citics.com'
+  # Visa
+  - '+.financialsoccer.com.cn'
+  - '+.practicalmoneyskills.com.cn'
+  - '+.visa.com.cn'
+  - '+.visaplatinum.com.cn'
+  - '+.practicalmoneyskills.cn'
+  - '+.visa.cn'
+  - '+.visainfinite.cn'
+  - '+.visapay.cn'
+  - '+.visaplatinum.cn'
+  # Mastercard
+  - '+.mastercard.com.cn'
+  - '+.priceless.com.cn'
+  - '+.pricelessbeijing.com.cn'
+  - '+.mastercard.cn'
+  - '+.pricelessbeijing.cn'
+  # PayPal 中国
+  - '+.anfutong.cn'
+  - '+.beibao.cn'
+  - '+.anfutong.com.cn'
+  - '+.beibao.com.cn'
+  - '+.paypal.com.cn'
+  - '+.paypalhere.com.cn'
+  - '+.paypal.net.cn'
+  - '+.xoom.net.cn'
+  - '+.paypal.org.cn'
+  - '+.paypalcommunity.cn'
+  - '+.paypalhere.cn'
+  - '+.xn--bnq297cix3a.cn'
+  # 其它
+  - '+.ifastps.com.cn'
+  - '+.travelex.com.cn'

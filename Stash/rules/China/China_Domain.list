@@ -1,10 +1,10 @@
 # NAME: China_Domain
-# UPDATED: 2026-12-21
+# UPDATED: 2026-12-24
 # BEHAVIOR: domain
 # FORMAT: text
 # DOMAIN: 26
-# DOMAIN-SUFFIX: 3781
-# TOTAL: 3807
+# DOMAIN-SUFFIX: 3705
+# TOTAL: 3731
 
 # 中国顶级域名
 +.cn
@@ -25,8 +25,6 @@ ip.istatmenus.app
 +.icbc.com.au
 +.apollo.auto
 +.icbc.be
-+.cmbchina.biz
-+.cmf.biz
 +.zdnscloud.biz
 +.zhenguanyu.biz
 +.didiaustralia.blog
@@ -35,7 +33,6 @@ ip.istatmenus.app
 +.3456.cc
 +.bilibili.cc
 +.bkclouds.cc
-+.boccfc.cc
 +.chaoxing.cc
 +.fresh-ideas.cc
 +.heavenlywind.cc
@@ -291,7 +288,6 @@ ip.istatmenus.app
 +.7po.com
 +.7x24cc.com
 +.7xdown.com
-+.8008205555.com
 +.818ps.com
 +.8264.com
 +.84399.com
@@ -305,10 +301,7 @@ ip.istatmenus.app
 +.91danji.com
 +.91yunxiao.com
 +.95095.com
-+.95508.com
-+.95516.com
 +.9553.com
-+.95588.com
 +.9718.com
 +.97973.com
 +.99166.com
@@ -323,7 +316,6 @@ ip.istatmenus.app
 +.aaplimg.com
 +.aardio.com
 +.abc-ca.com
-+.abchina.com
 +.abercrombie.com
 +.abhouses.com
 +.acadn.com
@@ -482,9 +474,6 @@ cdn.angruo.com
 +.baltamatica.com
 +.bamenzhushou.com
 +.bangongziyuan.com
-+.bank-of-china.com
-+.bankcomm.com
-+.bankofchina.com
 +.banmaaike.com
 +.baofeng.com
 +.baomitu.com
@@ -555,16 +544,7 @@ cdn.angruo.com
 +.bmj.com
 +.bobbns.com
 +.bobo.com
-+.bocamchina.com
-+.bocaviation.com
-+.bocfullertonbank.com
-+.bocgi.com
-+.bocgins.com
 +.bochk.com
-+.bocichina.com
-+.bocifunds.com
-+.bocigroup.com
-+.bocim.com
 +.jiasu.bohe.com
 +.bohejiasuqi.com
 +.bojianger.com
@@ -615,13 +595,7 @@ cdn.angruo.com
 +.cankaoxiaoxi.com
 +.cardbaobao.com
 +.carnoc.com
-+.ccb.com
-+.ccbcos.com
-+.ccbfund.com
-+.ccbfutures.com
-+.ccbleasing.com
 +.ccbseoul.com
-+.ccbxt.com
 +.ccgslb.com
 +.ccnew.com
 +.cctalk.com
@@ -685,7 +659,6 @@ cdn.angruo.com
 +.cdntip.com
 +.cdntips.com
 +.ceair.com
-+.cebbank.com
 +.ceblease.com
 +.cecdc.com
 +.cecport.com
@@ -715,7 +688,6 @@ cdn.angruo.com
 +.china.com
 +.china-chair.com
 +.china-nengyuan.com
-+.chinaamc.com
 +.chinabooktrading.com
 +.chinacache.com
 +.chinachugui.com
@@ -731,14 +703,12 @@ cdn.angruo.com
 +.chinamobileltd.com
 +.chinanetcenter.com
 +.chinanews.com
-+.chinapay.com
 +.chinaso.com
 +.chinasspp.com
 +.chinatelecom-h.com
 +.chinatelecomglobal.com
 +.chinaunicom.com
 +.chinaunicomglobal.com
-+.chinaunionpay.com
 +.chinauos.com
 +.chinaweiyu.com
 +.chinawutong.com
@@ -758,15 +728,7 @@ cdn.angruo.com
 +.chunboimg.com
 +.cicc.com
 +.ciccwm.com
-+.cignacmb.com
-+.cignacmb-ipmi.com
-+.cignacmbamc.com
 +.cindasc.com
-+.citicbank.com
-+.citiccapital.com
-+.citiciam.com
-+.citicifh.com
-+.citicsf.com
 +.city8.com
 +.ciweimao.com
 +.cjol.com
@@ -858,15 +820,9 @@ dl.steam.clngaa.com
 +.cloudyuxi.com
 +.cloudzhongshan.com
 +.cloudzhuhai.com
-+.clsa.com
-+.cmb-leasing.com
-+.cmbchina.com
-+.cmbimg.com
-+.cmbuat.com
 +.cmbwinglungbank.com
 +.cmcm.com
 +.cmcmcdn.com
-+.cmfchina.com
 +.cmfu.com
 +.cmpassport.com
 +.qq.cn.com
@@ -915,12 +871,10 @@ dl.steam.clngaa.com
 +.cryuantafund.com
 +.csair.com
 +.csbew.com
-+.csc108.com
 +.csdn.com
 +.csfounder.com
 +.csmjzs.com
 +.csto.com
-+.csxbank.com
 +.ctexcel.com
 +.ctfile.com
 +.ctfund.com
@@ -1087,7 +1041,6 @@ dl.steam.clngaa.com
 +.ebscohost.com
 +.ebtrust.com
 st.dl.eccdnx.com
-+.ecitic.com
 +.ecjobhome.com
 +.ecloud-gdu.com
 +.ecombdapi.com
@@ -1128,7 +1081,6 @@ st.dl.eccdnx.com
 +.fanqienovel.com
 +.fanxian.com
 +.fastcdn.com
-+.fbank.com
 +.fdcyun.com
 +.feidee.com
 +.feihuo.com
@@ -1456,7 +1408,6 @@ st.dl.eccdnx.com
 +.icbc-uk.com
 +.icbc-us.com
 +.icbcasia.com
-+.icbcina.com
 +.icbcindia.com
 +.icbcit.com
 +.icbclondon.com
@@ -1464,10 +1415,6 @@ st.dl.eccdnx.com
 +.icbcnz.com
 +.icbcpanama.com
 +.icbcpl.com
-+.icbcstandard.com
-+.icbcstandardbank.com
-+.icbcstandardresources.com
-+.icbcstandardsecurities.com
 +.icbcswiss.com
 +.icbcthai.com
 +.icbkfs.com
@@ -1708,7 +1655,6 @@ download.jetbrains.com
 +.kaopu001.com
 +.karger.com
 +.kaspersky-labs.com
-+.kcbebank.com
 +.keboyunxiao.com
 +.keepcdn.com
 +.keepfrds.com
@@ -2091,7 +2037,6 @@ ntservicepack.microsoft.com
 +.netease-inc.com
 +.newbandeng.com
 +.newcoder.com
-+.newupbank.com
 +.nextstudios.com
 +.nffund.com
 +.nfoservers.com
@@ -2205,7 +2150,6 @@ xz.pphimalayanrt.com
 +.prestodb-china.com
 +.proquest.com
 +.proximabeta.com
-+.psbc.com
 +.pstatp.com
 +.pterclub.com
 +.pubghelper.com
@@ -2398,7 +2342,6 @@ xz.pphimalayanrt.com
 +.shmetro.com
 +.shoujihuifu.com
 +.shouyoubus.com
-+.shrbank.com
 +.shuidichou.com
 +.shuidihuzhu.com
 +.shumensy.com
@@ -2489,7 +2432,6 @@ analytics.strava.com
 +.sumkoo.com
 +.sun0769.com
 +.suning.com
-+.suningbank.com
 +.suningcloud.com
 +.suningestate.com
 +.suningholdings.com
@@ -2594,7 +2536,6 @@ analytics.strava.com
 +.tendbcluster.com
 +.tenpay.com
 +.tenxcloud.com
-+.test-cignacmb.com
 +.testwaf.com
 +.texasholdemcup.com
 +.tfzq.com
@@ -2722,9 +2663,6 @@ steampipe.steamcontent.tnkjmec.com
 +.umsns.com
 +.umtrack.com
 +.uning.com
-+.unionpay.com
-+.unionpayintl.com
-+.unionpaysecure.com
 +.uniontech.com
 +.unrealengine.com
 +.uoko.com
@@ -2794,7 +2732,6 @@ steampipe.steamcontent.tnkjmec.com
 +.we4399.com
 +.weand.com
 +.weather.com
-+.webank.com
 +.webgame163.com
 +.webofknowledge.com
 +.webqxs.com
@@ -2823,7 +2760,6 @@ steampipe.steamcontent.tnkjmec.com
 +.wework-studio.com
 +.whalecloud.com
 +.whatismyip.com
-+.whccb.com
 +.whlovehome.com
 +.wicresoft.com
 +.wiley.com
@@ -2867,11 +2803,9 @@ wmsjsteam.com
 +.wumii.com
 +.wuming.com
 +.wuximediaglobal.com
-+.wxsbank.com
 +.wxzq.com
 +.wywyx.com
 +.x315.com
-+.xa-bank.com
 +.xafc.com
 +.xbiao.com
 +.xbox.com
@@ -2945,7 +2879,6 @@ wmsjsteam.com
 +.xunfeixxj.com
 +.xunlei.com
 +.xunyou.com
-+.xwbank.com
 +.xxtmail.com
 +.xycdn.com
 +.xycloud.com
@@ -2981,7 +2914,6 @@ wmsjsteam.com
 +.yiigle.com
 +.yikaochacha.com
 +.yikexue.com
-+.yillionbank.com
 +.yingjia360.com
 +.yingjiesheng.com
 +.yinxiang.com
@@ -2998,7 +2930,6 @@ wmsjsteam.com
 +.yjbys.com
 +.ykimg.com
 +.ykzq.com
-+.ymbank.com
 +.ynet.com
 +.ynhr.com
 +.yo9.com
@@ -3065,7 +2996,6 @@ www.yxssp.com
 +.yystatic.com
 +.yytcdn.com
 +.yzyxgame.com
-+.z-bank.com
 +.z28j.com
 +.zaifan.com
 +.zampdsp.com
@@ -3077,7 +3007,6 @@ www.yxssp.com
 +.zdmimg.com
 +.zdnscloud.com
 +.zealer.com
-+.zgcbank.com
 +.zgjsks.com
 +.zglxw.com
 +.zgzcw.com
@@ -3258,7 +3187,6 @@ www.yxssp.com
 +.agconnect.link
 +.haowu.link
 +.tawk.link
-+.cmf.ltd
 +.me1.ltd
 +.icbc.lu
 +.500d.me
@@ -3316,7 +3244,6 @@ origin-a.akamaihd.ne
 +.5054399.net
 +.5gzm.net
 +.71acg.net
-+.95516.net
 +.962.net
 +.acctdns.net
 +.acplay.net
@@ -3367,7 +3294,6 @@ st.dl.bscstorage.net
 +.chinapp.net
 +.chinapubmed.net
 +.chinatranslation.net
-+.chinaunionpay.net
 +.chinaunix.net
 +.chinaz.net
 +.cibntv.net
@@ -3568,7 +3494,6 @@ st.dl.bscstorage.net
 +.ugslb2.net
 +.umajor.net
 +.unaming.net
-+.unionpay.net
 +.uonline-sh.net
 +.upcdn.net
 +.upe.net
@@ -3579,7 +3504,6 @@ st.dl.bscstorage.net
 +.veeqi.net
 +.videocc.net
 +.vipmro.net
-+.webankcdn.net
 +.weiphone.net
 +.wenku8.net
 +.win8.net

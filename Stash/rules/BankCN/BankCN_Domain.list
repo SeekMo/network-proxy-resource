@@ -1,0 +1,167 @@
+# NAME: BankCN
+# UPDATED: 2026-12-24
+# BEHAVIOR: domain
+# FORMAT: text
+# DOMAIN-SUFFIX: 149
+# TOTAL: 149
+
+# 工商银行
++.95588.com.cn
++.dccnet.com.cn
++.icbc.com.cn
++.icbccs.com.cn
++.icbccstz.com.cn
++.icbcmanila.com.cn
++.95588.com
++.icbcina.com
++.icbcstandard.com
++.icbcstandardbank.com
++.icbcstandardresources.com
++.icbcstandardsecurities.com
++.icbc
+# 中国银行
++.boccfc.cc
++.boc.cn
++.boccfc.cn
++.bocichina.cn
++.bocifunds.cn
++.bocichina.com.cn
++.bocifunds.com.cn
++.bocservices.com.cn
++.bank-of-china.com
++.bankofchina.com
++.bocamchina.com
++.bocaviation.com
++.bocfullertonbank.com
++.bocgi.com
++.bocgins.com
++.bocichina.com
++.bocifunds.com
++.bocigroup.com
++.bocim.com
+# 建设银行
++.ccb.cn
++.ccbfund.cn
++.ccbfutures.cn
++.ccb.com.cn
++.ccb-life.com.cn
++.ccbfund.com.cn
++.ccblife-test.com.cn
++.ccbtrust.com.cn
++.ccb.com
++.ccbcos.com
++.ccbfund.com
++.ccbfutures.com
++.ccbleasing.com
++.ccbxt.com
+# 招商银行
++.cmbchina.biz
++.cmf.biz
++.8008205555.cn
++.cmbchina.cn
++.cmbimg.cn
++.cmbt.cn
++.cmburl.cn
++.cmfunds.cn
++.8008205555.com
++.cignacmb.com
++.cignacmb-ipmi.com
++.cignacmbamc.com
++.cmb-leasing.com
++.cmbchina.com
++.cmbimg.com
++.cmbuat.com
++.cmfchina.com
++.test-cignacmb.com
++.cmf.ltd
+# 中信集团
++.citic
++.citic-prudential.com.cn
++.citicprufunds.com.cn
++.cfc108.com
++.chinaamc.com
++.citicbank.com
++.citiccapital.com
++.citiciam.com
++.citicifh.com
++.citicsf.com
++.clsa.com
++.csc108.com
++.ecitic.com
++.joying.com
++.xn--fiq64b
+# 其它全国性银行
++.bankcomm.cn
++.cgbchina.com.cn
++.cib.com.cn
++.cmbc.com.cn
++.hxb.com.cn
++.spdb.com.cn
++.95508.com
++.abchina.com
++.bankcomm.com
++.cebbank.com
++.czbank.com
++.psbc.com
+# 城商行与农商行
++.bosc.cn
++.bankofbeijing.com.cn
++.bocd.com.cn
++.bsb.com.cn
++.njcb.com.cn
++.bankofshanghai.com
++.bjrcb.com
++.cdrcb.com
++.cdrcbank.com
++.cqcbank.com
++.cqrcb.com
++.grcbank.com
++.qdccb.com
++.srcb.com
++.whccb.com
+# 民营与互联网银行
++.onebank.com.cn
++.kshbank.cn
++.ms-bank.cn
++.mybank.cn
++.wegobank.cn
++.aibank.com
++.csxbank.com
++.fbank.com
++.kcbebank.com
++.newupbank.com
++.shrbank.com
++.suningbank.com
++.wbweilicai.com
++.webank.com
++.wxsbank.com
++.xa-bank.com
++.xwbank.com
++.yillionbank.com
++.ymbank.com
++.z-bank.com
++.zgcbank.com
++.tctpwebankcdn.net
++.webankcdn.net
+# 外资银行
++.citibank.com.cn
++.hsbc.com.cn
++.hsbcinsurance.com.cn
++.hsbcqh.com.cn
+# 银联与支付清算
++.chinaunionpay.com.cn
++.cup.com.cn
++.cup62.cn
++.unionpayintl.cn
++.95516.com
++.chinapay.com
++.chinaums.com
++.chinaunionpay.com
++.unionpay.com
++.unionpayintl.com
++.unionpaysecure.com
++.95516.net
++.chinaunionpay.net
++.unionpay.net
+# 其它
++.ibangbank.com

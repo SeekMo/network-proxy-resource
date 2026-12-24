@@ -20,7 +20,7 @@
 | LAN | [161 条](./Shadowrocket/rules/LAN/README.md) | [161 条](./QuantumultX/rules/LAN/README.md) | [161 条](./Loon/rules/LAN/README.md) | [161 条](./Stash/rules/LAN/README.md) |
 | AdBlock | [53460 条](./Shadowrocket/rules/AdBlock/README.md) | [53460 条](./QuantumultX/rules/AdBlock/README.md) | [53460 条](./Loon/rules/AdBlock/README.md) | [53432 条](./Stash/rules/AdBlock/README.md) |
 | BlockHttpDNS | [163 条](./Shadowrocket/rules/BlockHttpDNS/README.md) | [163 条](./QuantumultX/rules/BlockHttpDNS/README.md) | [163 条](./Loon/rules/BlockHttpDNS/README.md) | [161 条](./Stash/rules/BlockHttpDNS/README.md) |
-| China | [15665 条](./Shadowrocket/rules/China/README.md) | [15665 条](./QuantumultX/rules/China/README.md) | [15665 条](./Loon/rules/China/README.md) | [15646 条](./Stash/rules/China/README.md) |
+| China | [15589 条](./Shadowrocket/rules/China/README.md) | [15589 条](./QuantumultX/rules/China/README.md) | [15589 条](./Loon/rules/China/README.md) | [15570 条](./Stash/rules/China/README.md) |
 | Global | [29681 条](./Shadowrocket/rules/Global/README.md) | [29681 条](./QuantumultX/rules/Global/README.md) | [29681 条](./Loon/rules/Global/README.md) | [29645 条](./Stash/rules/Global/README.md) |
 | AI | [311 条](./Shadowrocket/rules/AI/README.md) | [311 条](./QuantumultX/rules/AI/README.md) | [311 条](./Loon/rules/AI/README.md) | [305 条](./Stash/rules/AI/README.md) |
 | AI/OpenAI | [30 条](./Shadowrocket/rules/AI/OpenAI/README.md) | [30 条](./QuantumultX/rules/AI/OpenAI/README.md) | [30 条](./Loon/rules/AI/OpenAI/README.md) | [28 条](./Stash/rules/AI/OpenAI/README.md) |
@@ -34,9 +34,11 @@
 | AI/Common | [32 条](./Shadowrocket/rules/AI/Common/README.md) | [32 条](./QuantumultX/rules/AI/Common/README.md) | [32 条](./Loon/rules/AI/Common/README.md) | [32 条](./Stash/rules/AI/Common/README.md) |
 | Apple | [1565 条](./Shadowrocket/rules/Apple/README.md) | [1565 条](./QuantumultX/rules/Apple/README.md) | [1565 条](./Loon/rules/Apple/README.md) | [1565 条](./Stash/rules/Apple/README.md) |
 | Baidu | [274 条](./Shadowrocket/rules/Baidu/README.md) | [274 条](./QuantumultX/rules/Baidu/README.md) | [274 条](./Loon/rules/Baidu/README.md) | [274 条](./Stash/rules/Baidu/README.md) |
+| BankCN | [149 条](./Shadowrocket/rules/BankCN/README.md) | [149 条](./QuantumultX/rules/BankCN/README.md) | [149 条](./Loon/rules/BankCN/README.md) | [149 条](./Stash/rules/BankCN/README.md) |
 | BiliBili | [131 条](./Shadowrocket/rules/BiliBili/README.md) | [131 条](./QuantumultX/rules/BiliBili/README.md) | [131 条](./Loon/rules/BiliBili/README.md) | [131 条](./Stash/rules/BiliBili/README.md) |
 | CryptoCurrency | [419 条](./Shadowrocket/rules/CryptoCurrency/README.md) | [419 条](./QuantumultX/rules/CryptoCurrency/README.md) | [419 条](./Loon/rules/CryptoCurrency/README.md) | [415 条](./Stash/rules/CryptoCurrency/README.md) |
 | DouYin | [362 条](./Shadowrocket/rules/DouYin/README.md) | [362 条](./QuantumultX/rules/DouYin/README.md) | [362 条](./Loon/rules/DouYin/README.md) | [362 条](./Stash/rules/DouYin/README.md) |
+| FinanceCN | [31 条](./Shadowrocket/rules/FinanceCN/README.md) | [31 条](./QuantumultX/rules/FinanceCN/README.md) | [31 条](./Loon/rules/FinanceCN/README.md) | [31 条](./Stash/rules/FinanceCN/README.md) |
 | GitHub | [62 条](./Shadowrocket/rules/GitHub/README.md) | [62 条](./QuantumultX/rules/GitHub/README.md) | [62 条](./Loon/rules/GitHub/README.md) | [61 条](./Stash/rules/GitHub/README.md) |
 | Google | [724 条](./Shadowrocket/rules/Google/README.md) | [724 条](./QuantumultX/rules/Google/README.md) | [724 条](./Loon/rules/Google/README.md) | [719 条](./Stash/rules/Google/README.md) |
 | IPGeo | [1705 条](./Shadowrocket/rules/IPGeo/README.md) | [1705 条](./QuantumultX/rules/IPGeo/README.md) | [1705 条](./Loon/rules/IPGeo/README.md) | [1705 条](./Stash/rules/IPGeo/README.md) |

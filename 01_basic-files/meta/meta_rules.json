@@ -908,6 +908,7 @@
       }
     ],
     "order": [
+      "本规则放在 [FinanceCN](../FinanceCN/README.md) 规则之前。",
       "本规则放在 [Global](../Global/README.md) 规则之前。"
     ],
     "notes": {
@@ -1800,6 +1801,114 @@
       }
     ]
   },
+  "BankCN": {
+    "description": "国内银行直连规则，覆盖工商银行、中国银行、建设银行、招商银行、中信等全国性银行，部分城商行、农商行与民营银行，外资银行的中国站点，以及银联、银联商务等支付清算机构。同步自 MetaCubeX，并补充来源缺失的 9 家银行域名。",
+    "policy": "DIRECT",
+    "groups": {
+      "工商银行": "工商银行、工银瑞信基金与工银标准银行等子公司",
+      "中国银行": "中国银行、中银国际、中银基金、中银航空租赁与中银富登等子公司",
+      "建设银行": "建设银行、建信基金、建信期货、建信信托与建信人寿等子公司",
+      "招商银行": "招商银行、掌上生活静态资源、招商基金、招商信诺与招银金融租赁",
+      "中信集团": "中信银行、中信建投证券与期货、中信里昂、华夏基金等中信系机构，以及 .citic、.中信 顶级域名",
+      "其它全国性银行": "农业银行、交通银行、邮储银行、浦发银行、光大银行、华夏银行、民生银行、广发银行、兴业银行、浙商银行等",
+      "城商行与农商行": "北京银行、上海银行、南京银行、成都银行、青岛银行、重庆银行，以及北京、上海、广州、成都、重庆的农商银行等",
+      "民营与互联网银行": "微众银行、网商银行、百信银行、新网银行、苏宁银行等",
+      "外资银行": "汇丰、花旗的中国大陆站点",
+      "银联与支付清算": "中国银联、银联国际、银联商务与 ChinaPay",
+      "其它": "未归类的银行域名"
+    },
+    "order": [
+      "[AdBlock](../AdBlock/README.md) 规则放在本规则之前。",
+      "本规则放在 [Global](../Global/README.md)、[China](../China/README.md) 规则之前。"
+    ],
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "geosite category-bank-cn，全部收录",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "本规则用于让国内银行 App 与网银直连，使用真实的国内 IP 访问，避免因境外或异地 IP 触发风控。它不能隐藏正在使用 VPN 的状态，部分银行 App 仍可能提示检测到代理。",
+        "本规则有 53 条 `.cn` 域名已被 [China](../China/README.md) 的 `.cn` 后缀覆盖，其余 96 条（如 `cmbchina.com`、`abchina.com`、`unionpay.com`、`czbank.com`）只有本规则收录，China 规则不再重复收录，使用 China 规则时必须同时引用本规则。",
+        "[AdBlock](../AdBlock/README.md) 中有 `log.cmbchina.com`、`ccclub.cmbchina.com` 两个招商银行子域名，AdBlock 放在本规则之前时这部分请求会被拦截。[Global](../Global/README.md) 中有 `ru.ccb.com`（建设银行俄罗斯站点），本规则在前时该站点直连。",
+        "来源也收录了部分境外子公司的域名，如中信里昂 `clsa.com`、工银标准银行 `icbcstandard.com`、中银航空租赁 `bocaviation.com`，同样按直连处理。",
+        "`aibank.com`、`bankofshanghai.com`、`bjrcb.com`、`cqcbank.com`、`cqrcb.com`、`czbank.com`、`grcbank.com`、`qdccb.com`、`srcb.com` 来源中没有，是按网站证书或官网逐个核实后补充的。"
+      ],
+      "Loon": [
+        "本规则用于让国内银行 App 与网银直连，使用真实的国内 IP 访问，避免因境外或异地 IP 触发风控。它不能隐藏正在使用 VPN 的状态，部分银行 App 仍可能提示检测到代理。",
+        "本规则有 53 条 `.cn` 域名已被 [China](../China/README.md) 的 `.cn` 后缀覆盖，其余 96 条（如 `cmbchina.com`、`abchina.com`、`unionpay.com`、`czbank.com`）只有本规则收录，China 规则不再重复收录，使用 China 规则时必须同时引用本规则。",
+        "[AdBlock](../AdBlock/README.md) 中有 `log.cmbchina.com`、`ccclub.cmbchina.com` 两个招商银行子域名，AdBlock 放在本规则之前时这部分请求会被拦截。[Global](../Global/README.md) 中有 `ru.ccb.com`（建设银行俄罗斯站点），本规则在前时该站点直连。",
+        "来源也收录了部分境外子公司的域名，如中信里昂 `clsa.com`、工银标准银行 `icbcstandard.com`、中银航空租赁 `bocaviation.com`，同样按直连处理。",
+        "`aibank.com`、`bankofshanghai.com`、`bjrcb.com`、`cqcbank.com`、`cqrcb.com`、`czbank.com`、`grcbank.com`、`qdccb.com`、`srcb.com` 来源中没有，是按网站证书或官网逐个核实后补充的。"
+      ],
+      "QuantumultX": [
+        "本规则用于让国内银行 App 与网银直连，使用真实的国内 IP 访问，避免因境外或异地 IP 触发风控。它不能隐藏正在使用 VPN 的状态，部分银行 App 仍可能提示检测到代理。",
+        "本规则有 53 条 `.cn` 域名已被 [China](../China/README.md) 的 `.cn` 后缀覆盖，其余 96 条（如 `cmbchina.com`、`abchina.com`、`unionpay.com`、`czbank.com`）只有本规则收录，China 规则不再重复收录，使用 China 规则时必须同时引用本规则。",
+        "[AdBlock](../AdBlock/README.md) 中有 `log.cmbchina.com`、`ccclub.cmbchina.com` 两个招商银行子域名，AdBlock 放在本规则之前时这部分请求会被拦截。[Global](../Global/README.md) 中有 `ru.ccb.com`（建设银行俄罗斯站点），本规则在前时该站点直连。",
+        "来源也收录了部分境外子公司的域名，如中信里昂 `clsa.com`、工银标准银行 `icbcstandard.com`、中银航空租赁 `bocaviation.com`，同样按直连处理。",
+        "`aibank.com`、`bankofshanghai.com`、`bjrcb.com`、`cqcbank.com`、`cqrcb.com`、`czbank.com`、`grcbank.com`、`qdccb.com`、`srcb.com` 来源中没有，是按网站证书或官网逐个核实后补充的。"
+      ],
+      "Stash": [
+        "本规则用于让国内银行 App 与网银直连，使用真实的国内 IP 访问，避免因境外或异地 IP 触发风控。它不能隐藏正在使用 VPN 的状态，部分银行 App 仍可能提示检测到代理。",
+        "本规则有 53 条 `.cn` 域名已被 [China](../China/README.md) 的 `.cn` 后缀覆盖，其余 96 条（如 `cmbchina.com`、`abchina.com`、`unionpay.com`、`czbank.com`）只有本规则收录，China 规则不再重复收录，使用 China 规则时必须同时引用本规则。",
+        "[AdBlock](../AdBlock/README.md) 中有 `log.cmbchina.com`、`ccclub.cmbchina.com` 两个招商银行子域名，AdBlock 放在本规则之前时这部分请求会被拦截。[Global](../Global/README.md) 中有 `ru.ccb.com`（建设银行俄罗斯站点），本规则在前时该站点直连。",
+        "来源也收录了部分境外子公司的域名，如中信里昂 `clsa.com`、工银标准银行 `icbcstandard.com`、中银航空租赁 `bocaviation.com`，同样按直连处理。",
+        "`aibank.com`、`bankofshanghai.com`、`bjrcb.com`、`cqcbank.com`、`cqrcb.com`、`czbank.com`、`grcbank.com`、`qdccb.com`、`srcb.com` 来源中没有，是按网站证书或官网逐个核实后补充的。",
+        "来源中没有 IP 段与关键词，Stash 版本只有 `BankCN_Domain` 一个规则集，条目与其它客户端一致。"
+      ]
+    }
+  },
+  "FinanceCN": {
+    "description": "国内金融直连规则，覆盖 Visa、Mastercard、PayPal（贝宝、安付通）、通济隆等境外支付机构面向中国大陆的站点，以及平安壹钱包、兴业数金、中信证券。同步自 MetaCubeX，并补充来源缺失的 3 个国内支付与证券域名，国内银行与银联由 BankCN 规则提供。",
+    "policy": "DIRECT",
+    "groups": {
+      "国内支付与证券": "平安壹钱包、兴业数金与中信证券",
+      "Visa": "Visa 中国站点与理财教育网站",
+      "Mastercard": "Mastercard（万事达卡）中国站点与 Priceless 活动网站",
+      "PayPal 中国": "PayPal 面向中国大陆的 .cn 域名、贝宝（beibao）、安付通（anfutong）与 Xoom",
+      "其它": "通济隆（Travelex）与 iFAST 的中国站点"
+    },
+    "order": [
+      "[PayPal](../PayPal/README.md) 规则放在本规则之前。",
+      "本规则放在 [China](../China/README.md) 规则之前。"
+    ],
+    "sources": [
+      {
+        "name": "MetaCubeX/meta-rules-dat",
+        "usage": "geosite category-finance@cn，全部收录",
+        "urls": [
+          "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-finance%40cn.list"
+        ]
+      }
+    ],
+    "notes": {
+      "Shadowrocket": [
+        "来源中的 28 条都是 `.cn` 域名，已被 [China](../China/README.md) 的 `.cn` 后缀覆盖。补充的 `1qianbao.com`、`cibfintech.com`、`citics.com` 三条只有本规则收录，是按网站证书逐个核实的。",
+        "「PayPal 中国」分组的 12 条也包含在 [PayPal](../PayPal/README.md) 规则中。PayPal 对出口 IP 变化较敏感，PayPal 规则放在本规则之前时，这部分域名与 PayPal 其它域名走同一条线路，避免一部分直连、一部分走代理。",
+        "本规则不含国内银行与银联（见 [BankCN](../BankCN/README.md)），也不含支付宝、微信支付与大部分证券公司，这些域名多数已由 [China](../China/README.md)、[Tencent](../Tencent/README.md) 规则覆盖。"
+      ],
+      "Loon": [
+        "来源中的 28 条都是 `.cn` 域名，已被 [China](../China/README.md) 的 `.cn` 后缀覆盖。补充的 `1qianbao.com`、`cibfintech.com`、`citics.com` 三条只有本规则收录，是按网站证书逐个核实的。",
+        "「PayPal 中国」分组的 12 条也包含在 [PayPal](../PayPal/README.md) 规则中。PayPal 对出口 IP 变化较敏感，PayPal 规则放在本规则之前时，这部分域名与 PayPal 其它域名走同一条线路，避免一部分直连、一部分走代理。",
+        "本规则不含国内银行与银联（见 [BankCN](../BankCN/README.md)），也不含支付宝、微信支付与大部分证券公司，这些域名多数已由 [China](../China/README.md)、[Tencent](../Tencent/README.md) 规则覆盖。"
+      ],
+      "QuantumultX": [
+        "来源中的 28 条都是 `.cn` 域名，已被 [China](../China/README.md) 的 `.cn` 后缀覆盖。补充的 `1qianbao.com`、`cibfintech.com`、`citics.com` 三条只有本规则收录，是按网站证书逐个核实的。",
+        "「PayPal 中国」分组的 12 条也包含在 [PayPal](../PayPal/README.md) 规则中。PayPal 对出口 IP 变化较敏感，PayPal 规则放在本规则之前时，这部分域名与 PayPal 其它域名走同一条线路，避免一部分直连、一部分走代理。",
+        "本规则不含国内银行与银联（见 [BankCN](../BankCN/README.md)），也不含支付宝、微信支付与大部分证券公司，这些域名多数已由 [China](../China/README.md)、[Tencent](../Tencent/README.md) 规则覆盖。"
+      ],
+      "Stash": [
+        "来源中的 28 条都是 `.cn` 域名，已被 [China](../China/README.md) 的 `.cn` 后缀覆盖。补充的 `1qianbao.com`、`cibfintech.com`、`citics.com` 三条只有本规则收录，是按网站证书逐个核实的。",
+        "「PayPal 中国」分组的 12 条也包含在 [PayPal](../PayPal/README.md) 规则中。PayPal 对出口 IP 变化较敏感，PayPal 规则放在本规则之前时，这部分域名与 PayPal 其它域名走同一条线路，避免一部分直连、一部分走代理。",
+        "本规则不含国内银行与银联（见 [BankCN](../BankCN/README.md)），也不含支付宝、微信支付与大部分证券公司，这些域名多数已由 [China](../China/README.md)、[Tencent](../Tencent/README.md) 规则覆盖。",
+        "来源中没有 IP 段与关键词，Stash 版本只有 `FinanceCN_Domain` 一个规则集，条目与其它客户端一致。"
+      ]
+    }
+  },
   "China": {
     "description": "中国大陆直连规则，拆为域名（China_Domain）、IPv4（China_IPv4）、IPv6（China_IPv6）三个文件，可按需引用。域名覆盖国内顶级域名、常见服务关键词与国内常用网站，IP 段为中国大陆 IPv4 / IPv6 地址段。由 ACL4SSR、Loyalsoldier、blackmatrix7 的规则合并去重，IP 段聚合后去除重叠。",
     "policy": "DIRECT",
@@ -1827,25 +1936,30 @@
       "直连服务 IPv6": "TeamViewer 等服务需要直连的 IPv6 段"
     },
     "order": [
+      "[BankCN](../BankCN/README.md) 规则放在本规则之前。",
       "本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。"
     ],
     "notes": {
       "Shadowrocket": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
-        "IP 规则带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。"
+        "IP 规则带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。",
+        "国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。"
       ],
       "QuantumultX": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
-        "QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `China_IPv4` / `China_IPv6`。"
+        "QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `China_IPv4` / `China_IPv6`。",
+        "国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。"
       ],
       "Loon": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
-        "IP 规则带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。"
+        "IP 规则带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。",
+        "国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。"
       ],
       "Stash": [
         "本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。",
         "Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`China_Domain` 中的「关键词」分组只出现在其它三个客户端。",
-        "IP 规则集在 `RULE-SET` 行带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。"
+        "IP 规则集在 `RULE-SET` 行带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。",
+        "国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。"
       ]
     },
     "sources": [

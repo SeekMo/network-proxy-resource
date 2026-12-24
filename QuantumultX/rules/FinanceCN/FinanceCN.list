@@ -1,0 +1,42 @@
+# NAME: FinanceCN
+# UPDATED: 2026-12-24
+# HOST-SUFFIX: 31
+# TOTAL: 31
+# POLICY: FinanceCN（在 filter_remote 中可用 force-policy 指定实际策略）
+
+# 国内支付与证券
+HOST-SUFFIX,1qianbao.com,FinanceCN
+HOST-SUFFIX,cibfintech.com,FinanceCN
+HOST-SUFFIX,citics.com,FinanceCN
+# Visa
+HOST-SUFFIX,financialsoccer.com.cn,FinanceCN
+HOST-SUFFIX,practicalmoneyskills.com.cn,FinanceCN
+HOST-SUFFIX,visa.com.cn,FinanceCN
+HOST-SUFFIX,visaplatinum.com.cn,FinanceCN
+HOST-SUFFIX,practicalmoneyskills.cn,FinanceCN
+HOST-SUFFIX,visa.cn,FinanceCN
+HOST-SUFFIX,visainfinite.cn,FinanceCN
+HOST-SUFFIX,visapay.cn,FinanceCN
+HOST-SUFFIX,visaplatinum.cn,FinanceCN
+# Mastercard
+HOST-SUFFIX,mastercard.com.cn,FinanceCN
+HOST-SUFFIX,priceless.com.cn,FinanceCN
+HOST-SUFFIX,pricelessbeijing.com.cn,FinanceCN
+HOST-SUFFIX,mastercard.cn,FinanceCN
+HOST-SUFFIX,pricelessbeijing.cn,FinanceCN
+# PayPal 中国
+HOST-SUFFIX,anfutong.cn,FinanceCN
+HOST-SUFFIX,beibao.cn,FinanceCN
+HOST-SUFFIX,anfutong.com.cn,FinanceCN
+HOST-SUFFIX,beibao.com.cn,FinanceCN
+HOST-SUFFIX,paypal.com.cn,FinanceCN
+HOST-SUFFIX,paypalhere.com.cn,FinanceCN
+HOST-SUFFIX,paypal.net.cn,FinanceCN
+HOST-SUFFIX,xoom.net.cn,FinanceCN
+HOST-SUFFIX,paypal.org.cn,FinanceCN
+HOST-SUFFIX,paypalcommunity.cn,FinanceCN
+HOST-SUFFIX,paypalhere.cn,FinanceCN
+HOST-SUFFIX,xn--bnq297cix3a.cn,FinanceCN
+# 其它
+HOST-SUFFIX,ifastps.com.cn,FinanceCN
+HOST-SUFFIX,travelex.com.cn,FinanceCN

@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | China |
-| 最后更新时间 | `2026-12-21` |
+| 最后更新时间 | `2026-12-24` |
 | 规则文件 | [China_Domain.list](./China_Domain.list)<br>[China_IPv4.list](./China_IPv4.list)<br>[China_IPv6.list](./China_IPv6.list) |
 
 ## 规则统计
@@ -15,11 +15,11 @@
 | 类型 | 数量(条) |
 | --- | --- |
 | HOST | 26 |
-| HOST-SUFFIX | 3781 |
+| HOST-SUFFIX | 3705 |
 | HOST-KEYWORD | 19 |
 | IP-CIDR | 7515 |
 | IP6-CIDR | 4324 |
-| TOTAL | 15665 |
+| TOTAL | 15589 |
 
 ### 分类统计
 
@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | 中国顶级域名 | 4 | `.cn`、`.中国`、`.公司`、`.网络` 国内顶级域名 |
 | 关键词 | 19 | 阿里、百度、京东、哔哩哔哩、小米等国内服务的域名关键词 |
-| 国内服务 | 3803 | 国内常用网站与服务的域名，以及在国内有直连节点的境外服务域名 |
+| 国内服务 | 3727 | 国内常用网站与服务的域名，以及在国内有直连节点的境外服务域名 |
 | 中国大陆 IPv4 | 7510 | 中国大陆 IPv4 地址段，ACL4SSR（17mon/china_ip_list）、Loyalsoldier、blackmatrix7 合并后聚合 |
 | 直连服务 IPv4 | 5 | 腾讯、TeamViewer 等服务需要直连的 IPv4 段，大部分不在中国大陆地址段内，已包含的大陆小段不再重复列出 |
 | 中国大陆 IPv6 | 4320 | 中国大陆 IPv6 地址段，ACL4SSR、Loyalsoldier、blackmatrix7 合并后聚合 |
@@ -62,6 +62,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 > [!CAUTION]
 > **规则顺序**
 >
+> - [BankCN](../BankCN/README.md) 规则放在本规则之前。
 > - 本规则放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
 
 - QuantumultX 远程分流规则要求每行带策略名，各规则文件统一使用 `China`，引用时请务必通过 `force-policy` 指定为 `DIRECT`。
@@ -69,6 +70,7 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/QuantumultX
 - QuantumultX 的规则语法不支持 `no-resolve` 参数（[官方示例配置](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)中 IP 规则只支持 `force-cellular`、`multi-interface`、`via-interface` 等附加参数），因此规则文件中的 IP 类规则不带 `no-resolve`。
 - 本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。
 - QuantumultX 的 IP 规则不带 `no-resolve`，未命中域名规则的请求会解析出真实 IP，再匹配 `China_IPv4` / `China_IPv6`。
+- 国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。
 
 ## 规则链接
 

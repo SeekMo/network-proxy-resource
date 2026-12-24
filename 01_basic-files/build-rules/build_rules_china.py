@@ -12,6 +12,8 @@ MetaCubeX 只取 geoip 的大陆地址段；MetaCubeX geosite cn 与 QuixoticHea
 
 处理：
   - 域名：合并后去掉被上级后缀覆盖的条目，排除 SKIP_SUFFIX / SKIP_KEYWORD；USER-AGENT 不收录。
+    已在 BankCN 规则中的域名自动排除（EXCLUDE_LISTS），由该规则提供；.cn 等顶级域名后缀保留。
+    更新 BankCN 后需要重新生成 China。FinanceCN 不排除，两者允许重叠。
   - IP：各来源的大陆地址段合并聚合；域名列表里附带的服务 IP 去掉私有地址与已被大陆地址段覆盖的，
     其余单独成「直连服务」分组；被直连服务大段覆盖的大陆小段不再重复列出。
 
@@ -22,8 +24,9 @@ MetaCubeX 只取 geoip 的大陆地址段；MetaCubeX geosite cn 与 QuixoticHea
 生成后运行 gen_readme.py China 与 gen_root_readme.py 更新 README。
 """
 import ipaddress as ip
+import os
 
-from build_rules_common import dedupe_domains, domain_sort_key, parse_args, read_source, write_list, write_stash
+from build_rules_common import ROOT, covered, dedupe_domains, domain_sort_key, parse_args, read_source, write_list, write_stash
 
 NAME = "China"
 
@@ -43,10 +46,21 @@ IP_SOURCES = ["MetaCubeX_geoip_cn.list", "ACL4SSR_ChinaIp.list", "ACL4SSR_ChinaI
 TLD = ["cn", "xn--fiqs8s", "xn--55qx5d", "xn--io0a7i"]  # .cn .中国 .公司 .网络
 SKIP_SUFFIX = {"ms"}  # 蒙特塞拉特国家域名，并非国内域名
 SKIP_KEYWORD = {"microsoft", "officecdn", "beplay", ".tmall.com"}  # 非国内服务 / 博彩 / 已由 tmall.com 后缀覆盖
+# 已单独成规则的国内域名，China 不重复收录（四个客户端条目一致，只读 Shadowrocket 版）
+EXCLUDE_LISTS = ["Shadowrocket/rules/BankCN/BankCN.list"]
 
 
 def src(fname, src_dir):
     return read_source(fname, SOURCES[fname], src_dir)
+
+
+def excluded_suffixes():
+    """EXCLUDE_LISTS 所列规则中的域名后缀。"""
+    out = set()
+    for f in EXCLUDE_LISTS:
+        with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
+            out |= {s.strip().split(",")[1] for s in fh if s.startswith("DOMAIN-SUFFIX,")}
+    return out
 
 
 def domain_groups(src_dir):
@@ -79,6 +93,10 @@ def domain_groups(src_dir):
     suffix -= SKIP_SUFFIX
     keyword = [k for k in dict.fromkeys(keyword) if k not in SKIP_KEYWORD]
     suffix, exact = dedupe_domains(suffix, exact)
+    excluded = excluded_suffixes()
+    dup = {d for d in suffix | exact if d in excluded or covered(d, excluded)}
+    print(f"[跳过] 已在 BankCN 中的域名 {len(dup)} 条")
+    suffix, exact = suffix - dup, exact - dup
     tld = [d for d in TLD if d in suffix]
     if len(tld) != len(TLD):
         raise SystemExit(f"来源中缺少国内顶级域名：{sorted(set(TLD) - set(tld))}")
