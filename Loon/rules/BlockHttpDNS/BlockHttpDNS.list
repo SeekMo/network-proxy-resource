@@ -1,10 +1,11 @@
 # NAME: BlockHttpDNS
-# UPDATED: 2026-12-21
-# DOMAIN: 20
-# DOMAIN-SUFFIX: 49
-# IP-CIDR: 74
+# UPDATED: 2026-12-24
+# DOMAIN: 24
+# DOMAIN-SUFFIX: 54
+# DOMAIN-KEYWORD: 2
+# IP-CIDR: 76
 # IP-CIDR6: 7
-# TOTAL: 150
+# TOTAL: 163
 
 # 美团
 DOMAIN-SUFFIX,httpdns.meituan.com
@@ -15,17 +16,24 @@ DOMAIN,dnspod.meituan.httpdns.qcloud.com
 DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
 # 腾讯
 DOMAIN-SUFFIX,dns.weixin.qq.com.cn
+DOMAIN-SUFFIX,tencenthttpdns.cn
+DOMAIN-SUFFIX,txhttpdns.cn
 DOMAIN,paydns.wechatpay.cn
 DOMAIN,serveraddr.service.kugou.com
 DOMAIN-SUFFIX,httpdns.kg.qq.com
 DOMAIN,aedns.weixin.qq.com
 DOMAIN-SUFFIX,dns.weixin.qq.com
+DOMAIN-SUFFIX,tlivehttpdns.com
+DOMAIN-SUFFIX,tlivehttpdns2.com
+DOMAIN-SUFFIX,txhttpdns.net
 DOMAIN-SUFFIX,httpdns.pro
 # 阿里巴巴
 DOMAIN-SUFFIX,httpdns.alicdn.com
+DOMAIN,amdc.alipay.com
 DOMAIN,resolvers-cn.httpdns.aliyuncs.com
 DOMAIN-SUFFIX,httpdns-api.aliyuncs.com
 DOMAIN-SUFFIX,httpdns-sc.aliyuncs.com
+DOMAIN,amdc.m.taobao.com
 DOMAIN-SUFFIX,httpdns.danuoyi.tbcache.com
 # 百度
 DOMAIN-SUFFIX,httpdns.baidu.com
@@ -68,11 +76,13 @@ DOMAIN-SUFFIX,httpdns.cctv.com
 DOMAIN,httpdns.immomo.com
 DOMAIN-SUFFIX,apidns.kwd.inkuai.com
 DOMAIN,apidns-js.kwd.inkuai.com
+DOMAIN,cdndns.kwd.inkuai.com
 DOMAIN-SUFFIX,httpdns.kwd.inkuai.com
 DOMAIN-SUFFIX,dns.iqiyi.com
 DOMAIN-SUFFIX,doh.iqiyi.com
 DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com
 DOMAIN-SUFFIX,dns.jd.com
+DOMAIN,hdns.k-dyn.com
 DOMAIN-SUFFIX,hdns.ksyun.com
 DOMAIN,dns2.q2cdn.com
 DOMAIN,hd.xiaojukeji.com
@@ -84,6 +94,9 @@ DOMAIN,yyapp-httpdns.gslb.yy.com
 DOMAIN-SUFFIX,httpdns.zhihu.com
 DOMAIN-SUFFIX,httpdns.zybang.com
 DOMAIN-SUFFIX,doh.ptqy.gitv.tv
+# 关键词
+DOMAIN-KEYWORD,httpdns
+DOMAIN-KEYWORD,httpsdns
 # HTTPDNS 服务器 IP
 IP-CIDR,8.134.241.67/32,no-resolve
 IP-CIDR,39.97.128.148/32,no-resolve
@@ -129,6 +142,8 @@ IP-CIDR,115.236.121.51/32,no-resolve
 IP-CIDR,115.236.121.195/32,no-resolve
 IP-CIDR,116.63.10.31/32,no-resolve
 IP-CIDR,116.63.10.135/32,no-resolve
+IP-CIDR,116.85.2.41/32,no-resolve
+IP-CIDR,116.85.3.39/32,no-resolve
 IP-CIDR,116.128.177.249/32,no-resolve
 IP-CIDR,116.130.224.150/32,no-resolve
 IP-CIDR,116.130.224.205/32,no-resolve

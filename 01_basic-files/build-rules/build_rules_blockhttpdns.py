@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""同步 QuixoticHeart、MetaCubeX、VirgilClyne、fmz200 的 HTTPDNS 规则，生成四个客户端的 BlockHttpDNS（拦截 HTTPDNS）规则。
+"""同步 QuixoticHeart、MetaCubeX、VirgilClyne、fmz200、your98k 的 HTTPDNS 规则，生成四个客户端的 BlockHttpDNS（拦截 HTTPDNS）规则。
 
-四个来源全部参与合并去重；fmz200 是 Surge 模块，只读取 [Rule] 段的 DOMAIN / DOMAIN-SUFFIX / IP-CIDR / IP-CIDR6，
-URL-REGEX 与 AND 组合规则不收录（按路径拦截的接口写在 REWRITES）。EXCLUDE_DOMAINS、EXCLUDE_NETS 中的条目不收录（写明原因）。域名按 GROUPS（正则，按顺序匹配）归类，未命中的归入「其它 App 与云服务」；
+五个来源全部参与合并去重；fmz200 是 Surge 模块，只读取 [Rule] 段的 DOMAIN / DOMAIN-SUFFIX / IP-CIDR / IP-CIDR6，
+URL-REGEX 与 AND 组合规则不收录（按路径拦截的接口写在 REWRITES）；your98k 是 Stash 覆写，读取 rules 段（含 DOMAIN-KEYWORD）。
+EXTRA_SUFFIX 是来源没有收录、手工补充的域名。关键词只写入 Shadowrocket / Loon / QuantumultX 的规则与各客户端模块，
+Stash 的 domain 规则集无法表达。EXCLUDE_DOMAINS、EXCLUDE_NETS 中的条目不收录（写明原因）。域名按 GROUPS（正则，按顺序匹配）归类，未命中的归入「其它 App 与云服务」；
 IP 段统一放在「HTTPDNS 服务器 IP」分组。BROAD_NETS 中的宽泛网段不收录（写明原因），改用其它来源中的精确地址。
 
 同时生成四个客户端的 BlockHttpDNS 模块：Shadowrocket、Loon、Stash 的规则段直接写入上面整理出的全部条目
@@ -36,16 +38,24 @@ SOURCES = {
     "MetaCubeX_category-httpdns-cn.list": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list",
     "VirgilClyne_HTTPDNS.Block.list": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list",
     "fmz200_blockHTTPDNS.module": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockHTTPDNS.module",
+    "your98k_HTTPDNSGuard.stoverride": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride",
 }
 
-# 不收录的域名：不是 HTTPDNS 的 P2P 穿透服务（fmz200 收录）
+# 来源没有收录的腾讯云 HTTPDNS 域名（取自 Tencent 规则）：关键词 httpdns 能匹配，但 Stash 的 domain 规则集不支持关键词，需写成后缀
+EXTRA_SUFFIX = {"tencenthttpdns.cn", "txhttpdns.cn", "txhttpdns.net", "tlivehttpdns.com", "tlivehttpdns2.com"}
+
+# 不收录的域名：不是 HTTPDNS、无法确认用途，或只需按路径拦截（fmz200、your98k 收录）
 EXCLUDE_DOMAINS = {
     "twns.p2ptun.qq.com",  # 腾讯 P2P 穿透
     "tp2p.kg.qq.com",      # 全民K歌 P2P
+    "ucdc.upaas.quark.cn",   # 夸克，无法确认是否为 HTTPDNS
+    "gslbali.ximalaya.com",  # 喜马拉雅 GSLB，可能承载其它功能，只在 REWRITES 中按路径拦截
 }
-# 不收录的 IP：186.76.76.200 是 180.76.76.200（百度智能云 HTTPDNS，已收录）的笔误，186.76.0.0/16 属于南美运营商
+# 不收录的 IP：123.207.209.142、139.199.240.84 是腾讯云地址，无法确认归属与用途（your98k 收录）；186.76.76.200 是 180.76.76.200（百度智能云 HTTPDNS，已收录）的笔误，186.76.0.0/16 属于南美运营商
 EXCLUDE_NETS = {
     ip.ip_network("186.76.76.200/32"),
+    ip.ip_network("123.207.209.142/32"),
+    ip.ip_network("139.199.240.84/32"),
 }
 
 # 不收录的宽泛网段：QuixoticHeart 把单个 HTTPDNS 地址放宽成了整段腾讯云地址，会误拦同段的其它服务，
@@ -58,8 +68,8 @@ BROAD_NETS = {
 # 分组 → 正则，按顺序匹配，先命中先归类；未命中的归入「其它 App 与云服务」
 GROUPS = [
     ("美团", r"meituan"),
-    ("腾讯", r"qq\.com|weixin|wechatpay|qcloud|kugou|^httpdns\.pro$"),
-    ("阿里巴巴", r"alicdn|aliyuncs|tbcache"),
+    ("腾讯", r"qq\.com|weixin|wechatpay|qcloud|kugou|^httpdns\.pro$|^(tencent|tx|tlive)httpdns"),
+    ("阿里巴巴", r"alicdn|aliyuncs|tbcache|alipay|taobao"),
     ("百度", r"baidu|bcelive|shifen"),
     ("华为", r"huaweicloud|dbankcloud|cdnhwc"),
     ("网易", r"163\.com|netease|yunxin"),
@@ -68,6 +78,7 @@ GROUPS = [
 ]
 GROUPS = [(g, re.compile(r)) for g, r in GROUPS]
 REST = "其它 App 与云服务"
+KEYWORD_GROUP = "关键词"
 IP_GROUP = "HTTPDNS 服务器 IP"
 
 
@@ -79,7 +90,7 @@ def classify(d):
 
 
 def build_groups(src_dir):
-    suffix, exact, v4, v6, dropped = set(), set(), [], [], []
+    suffix, exact, keyword, v4, v6, dropped = set(EXTRA_SUFFIX), set(), set(), [], [], []
     for fname, url in SOURCES.items():
         section = None
         for s in read_source(fname, url, src_dir):
@@ -89,6 +100,13 @@ def build_groups(src_dir):
                     continue
                 if section != "rule":
                     continue
+            if fname.endswith(".stoverride"):  # Stash 覆写：只读 rules 段的 - 'TYPE,值,策略,选项'
+                if not s.startswith("- "):
+                    section = s
+                    continue
+                if section != "rules:":
+                    continue
+                s = s[2:].strip().strip("'\"")
             if fname.startswith("MetaCubeX"):  # MetaCubeX geosite：+.x 为后缀，否则为精确域名
                 (suffix.add(s[2:].lower()) if s.startswith("+.") else exact.add(s.lower()))
                 continue
@@ -99,6 +117,8 @@ def build_groups(src_dir):
                 suffix.add(v.lower())
             elif t == "DOMAIN":
                 exact.add(v.lower())
+            elif t == "DOMAIN-KEYWORD":
+                keyword.add(v.lower())
             elif t in ("IP-CIDR", "IP-CIDR6"):
                 n = ip.ip_network(v, strict=False)
                 if n in BROAD_NETS or n in EXCLUDE_NETS:
@@ -114,6 +134,7 @@ def build_groups(src_dir):
     for d in sorted(suffix | exact, key=domain_sort_key):
         buckets[classify(d)].append(("S" if d in suffix else "D", d))
     groups = [(g, buckets[g]) for g in order]
+    groups.append((KEYWORD_GROUP, [("K", k) for k in sorted(keyword)]))
     groups.append((IP_GROUP, [("4", str(n)) for n in ip.collapse_addresses(v4)]
                    + [("6", str(n)) for n in ip.collapse_addresses(v6)]))
     return [(g, es) for g, es in groups if es]
@@ -123,7 +144,7 @@ def build_groups(src_dir):
 
 MODULE_TITLE = "HTTPDNS拦截"
 MODULE_DESC = ("拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），"
-               "让 App 改用系统 DNS，域名解析交由代理客户端处理。支付宝调度接口等少数 HTTPS 接口需要 MITM。")
+               "让 App 改用系统 DNS，域名解析交由代理客户端处理。少数按路径拦截的 HTTPS 接口需要 MITM。")
 ICON = "https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png"
 HOMEPAGE = "https://github.com/SeekMo/network-proxy-resource"
 CATEGORY = "DNS"
@@ -136,13 +157,12 @@ REFERENCES = {
 }
 
 # 按路径拦截的 HTTPDNS 接口：(分组, 说明, [正则])。只收录主机没有被上面的域名、IP 规则整个拦截的条目：
-# 百度、B 站、京东、微信 dns.weixin.qq.com、企业微信、阿里云 203.107.1.0/24 等已由规则整个拦截，不再重复。
+# 支付宝 amdc.alipay.com、百度、B 站、京东、微信 dns.weixin.qq.com、企业微信、阿里云 203.107.1.0/24 等已由规则整个拦截，不再重复。
 # 未收录：字节跳动 *.zijieapi.com/get_domains（zijieapi.com 是抖音等 App 共用的接口域名）、
 # 喜马拉雅登录接口、虎牙监控上报，以及网易邮箱、91160 的配置接口（都不是 HTTPDNS）。
 # 上游的 182.256.116.116（QQ 音乐）不是合法 IPv4，按 fmz200 改为 182.254.116.116；IPv6 地址在 URL 中带方括号。
 REWRITES = [
-    ("支付宝调度接口", "AMDC 下发的域名调度信息，需要 MITM", [
-        r"^https?:\/\/amdc\.alipay\.com\/s?query",
+    ("支付宝调度接口", "AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM", [
         r"^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query",
         r"^https?:\/\/110\.76\.8\.150\/squery",
         r"^https?:\/\/203\.209\.230\.39\/squery",
@@ -199,9 +219,9 @@ REWRITES = [
         r"^http:\/\/139\.196\.12\.179:8053\/httpdns\/",
     ]),
 ]
-# 需要 MITM 的主机：支付宝调度接口、喜马拉雅 GSLB 走 HTTPS；119.29.29.29 与阿里云 IPv6 地址的接口也支持 HTTPS。
+# 需要 MITM 的主机：支付宝备用调度域名、喜马拉雅 GSLB 走 HTTPS；119.29.29.29 与阿里云 IPv6 地址的接口也支持 HTTPS。
 # 其余接口为明文 HTTP，无需 MITM
-MITM = ["amdc.alipay.com", "amdc-sibling.alipay.com.cn", "gslbali.ximalaya.com", "119.29.29.29",
+MITM = ["amdc-sibling.alipay.com.cn", "gslbali.ximalaya.com", "119.29.29.29",
         "2401:b180:2000:30::1c", "2401:b180:2000:20::10"]
 
 

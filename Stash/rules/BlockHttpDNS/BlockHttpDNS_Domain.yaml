@@ -1,10 +1,10 @@
 # NAME: BlockHttpDNS
-# UPDATED: 2026-12-21
+# UPDATED: 2026-12-24
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN: 20
-# DOMAIN-SUFFIX: 49
-# TOTAL: 69
+# DOMAIN: 24
+# DOMAIN-SUFFIX: 54
+# TOTAL: 78
 
 payload:
   # 美团
@@ -16,17 +16,24 @@ payload:
   - 'dnspod.meituan.httpdns.start.qcloud.com'
   # 腾讯
   - '+.dns.weixin.qq.com.cn'
+  - '+.tencenthttpdns.cn'
+  - '+.txhttpdns.cn'
   - 'paydns.wechatpay.cn'
   - 'serveraddr.service.kugou.com'
   - '+.httpdns.kg.qq.com'
   - 'aedns.weixin.qq.com'
   - '+.dns.weixin.qq.com'
+  - '+.tlivehttpdns.com'
+  - '+.tlivehttpdns2.com'
+  - '+.txhttpdns.net'
   - '+.httpdns.pro'
   # 阿里巴巴
   - '+.httpdns.alicdn.com'
+  - 'amdc.alipay.com'
   - 'resolvers-cn.httpdns.aliyuncs.com'
   - '+.httpdns-api.aliyuncs.com'
   - '+.httpdns-sc.aliyuncs.com'
+  - 'amdc.m.taobao.com'
   - '+.httpdns.danuoyi.tbcache.com'
   # 百度
   - '+.httpdns.baidu.com'
@@ -69,11 +76,13 @@ payload:
   - 'httpdns.immomo.com'
   - '+.apidns.kwd.inkuai.com'
   - 'apidns-js.kwd.inkuai.com'
+  - 'cdndns.kwd.inkuai.com'
   - '+.httpdns.kwd.inkuai.com'
   - '+.dns.iqiyi.com'
   - '+.doh.iqiyi.com'
   - '+.dns.qiyipic.iqiyi.com'
   - '+.dns.jd.com'
+  - 'hdns.k-dyn.com'
   - '+.hdns.ksyun.com'
   - 'dns2.q2cdn.com'
   - 'hd.xiaojukeji.com'

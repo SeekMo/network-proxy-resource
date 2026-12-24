@@ -1,6 +1,6 @@
 #!name=HTTPDNS拦截
-#!desc=拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。支付宝调度接口等少数 HTTPS 接口需要 MITM。
-#!date=2026-12-21
+#!desc=拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。少数按路径拦截的 HTTPS 接口需要 MITM。
+#!date=2026-12-24
 #!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png
 #!homepage=https://github.com/SeekMo/network-proxy-resource
 #!reference=https://github.com/Moli-X/Resources/blob/main/QuantumultX/Rewrite/HTTPDNS.Block.conf
@@ -8,8 +8,7 @@
 # QuantumultX 的重写资源不能包含分流规则：拦截 HTTPDNS 域名与 IP 需另在 [filter_remote] 中引用 BlockHttpDNS 规则
 
 #[rewrite_local]
-# 支付宝调度接口：AMDC 下发的域名调度信息，需要 MITM
-^https?:\/\/amdc\.alipay\.com\/s?query url reject-200
+# 支付宝调度接口：AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM
 ^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query url reject-200
 ^https?:\/\/110\.76\.8\.150\/squery url reject-200
 ^https?:\/\/203\.209\.230\.39\/squery url reject-200
@@ -66,4 +65,4 @@
 ^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url reject-200
 
 #[MITM]
-hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
+hostname = amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10

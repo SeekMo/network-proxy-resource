@@ -1,39 +1,41 @@
 # BlockHttpDNS
 
-> 拦截国内 App 内置 HTTPDNS 的规则。App 通过 HTTPDNS 直接向厂商自己的服务器查询 IP 并按 IP 连接，代理客户端看不到域名，域名分流、广告拦截与 MITM 重写都会失效。拦截后 App 退回系统 DNS，这些规则重新生效，访问的域名也不再上报给厂商的 HTTPDNS 服务器。由 QuixoticHeart、MetaCubeX、VirgilClyne 的规则合并去重。
+> 拦截国内 App 内置 HTTPDNS 的规则。App 通过 HTTPDNS 直接向厂商自己的服务器查询 IP 并按 IP 连接，代理客户端看不到域名，域名分流、广告拦截与 MITM 重写都会失效。拦截后 App 退回系统 DNS，这些规则重新生效，访问的域名也不再上报给厂商的 HTTPDNS 服务器。由 QuixoticHeart、MetaCubeX、VirgilClyne、fmz200、your98k 的规则合并去重。
 
 ## 规则信息
 
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | BlockHttpDNS |
-| 最后更新时间 | `2026-12-21` |
+| 最后更新时间 | `2026-12-24` |
 | 规则文件 | [BlockHttpDNS.list](./BlockHttpDNS.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 20 |
-| DOMAIN-SUFFIX | 49 |
-| IP-CIDR | 74 |
+| DOMAIN | 24 |
+| DOMAIN-SUFFIX | 54 |
+| DOMAIN-KEYWORD | 2 |
+| IP-CIDR | 76 |
 | IP-CIDR6 | 7 |
-| TOTAL | 150 |
+| TOTAL | 163 |
 
 ### 分类统计
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
 | 美团 | 6 | 美团 HTTPDNS，以及美团使用的腾讯云 DNSPod 解析接口 |
-| 腾讯 | 7 | 微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro） |
-| 阿里巴巴 | 5 | 阿里云 HTTPDNS 与淘宝系 App 的解析接口 |
+| 腾讯 | 12 | 微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro、tencenthttpdns.cn 等） |
+| 阿里巴巴 | 7 | 阿里云 HTTPDNS，以及淘宝、支付宝的 AMDC 调度接口 |
 | 百度 | 5 | 百度与百度智能云 HTTPDNS |
 | 华为 | 6 | 华为云与华为终端云 HTTPDNS |
 | 网易 | 7 | 网易云音乐、LOFTER、网易云信等 HTTPDNS |
 | 字节跳动 | 3 | 字节跳动 App 与火山引擎的 HTTPDNS |
 | 手机厂商 | 6 | OPPO（HeyTap）、小米浏览器与小米推送的 HTTPDNS |
-| 其它 App 与云服务 | 24 | 微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS |
-| HTTPDNS 服务器 IP | 81 | 各家 HTTPDNS 服务器的 IPv4 / IPv6 地址（其中多数为微信 HTTPDNS 在各地的地址），App 常直接用写死的 IP 请求 HTTPDNS |
+| 其它 App 与云服务 | 26 | 微博、B 站、快手、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS |
+| 关键词 | 2 | 域名中包含 httpdns、httpsdns 的请求，用于拦截来源尚未收录的新域名 |
+| HTTPDNS 服务器 IP | 83 | 各家 HTTPDNS 服务器的 IPv4 / IPv6 地址（其中多数为微信 HTTPDNS 在各地的地址），App 常直接用写死的 IP 请求 HTTPDNS |
 
 ## Loon
 
@@ -58,6 +60,8 @@ https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/Loon/rules/
 - 遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `IP-CIDR,202.90.110.46/32,DIRECT,no-resolve` 放行。
 - QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。
 - fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。
+- your98k 的覆写中，`ucdc.upaas.quark.cn`、`123.207.209.142`、`139.199.240.84` 无法确认用途，不收录。`gslbali.ximalaya.com` 可能承载喜马拉雅的其它功能，只在 BlockHttpDNS 模块中按路径拦截。
+- 关键词 `DOMAIN-KEYWORD,httpdns` 与 `DOMAIN-KEYWORD,httpsdns` 会匹配所有带这些字样的域名，云厂商的 HTTPDNS 管理页面也可能被拦截，需要访问时可暂时停用本规则。
 
 ## 规则链接
 
@@ -126,3 +130,4 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | <https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.list> |  |
 | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) | <https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list> |  |
 | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | <https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockHTTPDNS.module> |  |
+| [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) | <https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride> |  |

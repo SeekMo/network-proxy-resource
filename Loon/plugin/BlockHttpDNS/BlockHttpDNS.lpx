@@ -1,9 +1,9 @@
 #!name = HTTPDNS拦截
-#!desc = 拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。支付宝调度接口等少数 HTTPS 接口需要 MITM。
+#!desc = 拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。少数按路径拦截的 HTTPS 接口需要 MITM。
 #!icon = https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png
 #!homepage = https://github.com/SeekMo/network-proxy-resource
 #!reference = https://github.com/BOBOLAOSHIV587/Rules/blob/main/JS/ASN-China/Loon-HTTPDNS.Block.plugin
-#!date = 2026-12-21
+#!date = 2026-12-24
 #!tag = DNS
 
 # 同时引用 BlockHttpDNS 规则不会冲突（同为 REJECT），也可只用本模块
@@ -17,20 +17,27 @@ DOMAIN-SUFFIX,httpdnsvip.meituan.com,REJECT
 DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
 DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
 
-# 腾讯：微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro）
+# 腾讯：微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro、tencenthttpdns.cn 等）
 DOMAIN-SUFFIX,dns.weixin.qq.com.cn,REJECT
+DOMAIN-SUFFIX,tencenthttpdns.cn,REJECT
+DOMAIN-SUFFIX,txhttpdns.cn,REJECT
 DOMAIN,paydns.wechatpay.cn,REJECT
 DOMAIN,serveraddr.service.kugou.com,REJECT
 DOMAIN-SUFFIX,httpdns.kg.qq.com,REJECT
 DOMAIN,aedns.weixin.qq.com,REJECT
 DOMAIN-SUFFIX,dns.weixin.qq.com,REJECT
+DOMAIN-SUFFIX,tlivehttpdns.com,REJECT
+DOMAIN-SUFFIX,tlivehttpdns2.com,REJECT
+DOMAIN-SUFFIX,txhttpdns.net,REJECT
 DOMAIN-SUFFIX,httpdns.pro,REJECT
 
-# 阿里巴巴：阿里云 HTTPDNS 与淘宝系 App 的解析接口
+# 阿里巴巴：阿里云 HTTPDNS，以及淘宝、支付宝的 AMDC 调度接口
 DOMAIN-SUFFIX,httpdns.alicdn.com,REJECT
+DOMAIN,amdc.alipay.com,REJECT
 DOMAIN,resolvers-cn.httpdns.aliyuncs.com,REJECT
 DOMAIN-SUFFIX,httpdns-api.aliyuncs.com,REJECT
 DOMAIN-SUFFIX,httpdns-sc.aliyuncs.com,REJECT
+DOMAIN,amdc.m.taobao.com,REJECT
 DOMAIN-SUFFIX,httpdns.danuoyi.tbcache.com,REJECT
 
 # 百度：百度与百度智能云 HTTPDNS
@@ -70,7 +77,7 @@ DOMAIN-SUFFIX,httpdns.ocloud.oppomobile.com,REJECT
 DOMAIN-SUFFIX,httpdns.push.oppomobile.com,REJECT
 DOMAIN,resolver.msg.xiaomi.net,REJECT
 
-# 其它 App 与云服务：微博、B 站、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS
+# 其它 App 与云服务：微博、B 站、快手、爱奇艺、京东、知乎、斗鱼、YY、陌陌、Keep、央视、作业帮、滴滴，以及金山云等 HTTPDNS
 DOMAIN-SUFFIX,dotserver.douyucdn.cn,REJECT
 DOMAIN-SUFFIX,dns.weibo.cn,REJECT
 DOMAIN-SUFFIX,httpdns.bilivideo.com,REJECT
@@ -79,11 +86,13 @@ DOMAIN-SUFFIX,httpdns.cctv.com,REJECT
 DOMAIN,httpdns.immomo.com,REJECT
 DOMAIN-SUFFIX,apidns.kwd.inkuai.com,REJECT
 DOMAIN,apidns-js.kwd.inkuai.com,REJECT
+DOMAIN,cdndns.kwd.inkuai.com,REJECT
 DOMAIN-SUFFIX,httpdns.kwd.inkuai.com,REJECT
 DOMAIN-SUFFIX,dns.iqiyi.com,REJECT
 DOMAIN-SUFFIX,doh.iqiyi.com,REJECT
 DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com,REJECT
 DOMAIN-SUFFIX,dns.jd.com,REJECT
+DOMAIN,hdns.k-dyn.com,REJECT
 DOMAIN-SUFFIX,hdns.ksyun.com,REJECT
 DOMAIN,dns2.q2cdn.com,REJECT
 DOMAIN,hd.xiaojukeji.com,REJECT
@@ -95,6 +104,10 @@ DOMAIN,yyapp-httpdns.gslb.yy.com,REJECT
 DOMAIN-SUFFIX,httpdns.zhihu.com,REJECT
 DOMAIN-SUFFIX,httpdns.zybang.com,REJECT
 DOMAIN-SUFFIX,doh.ptqy.gitv.tv,REJECT
+
+# 关键词：域名中包含 httpdns、httpsdns 的请求，用于拦截来源尚未收录的新域名
+DOMAIN-KEYWORD,httpdns,REJECT
+DOMAIN-KEYWORD,httpsdns,REJECT
 
 # HTTPDNS 服务器 IP：各家 HTTPDNS 服务器的 IPv4 / IPv6 地址（其中多数为微信 HTTPDNS 在各地的地址），App 常直接用写死的 IP 请求 HTTPDNS
 IP-CIDR,8.134.241.67/32,REJECT,no-resolve
@@ -141,6 +154,8 @@ IP-CIDR,115.236.121.51/32,REJECT,no-resolve
 IP-CIDR,115.236.121.195/32,REJECT,no-resolve
 IP-CIDR,116.63.10.31/32,REJECT,no-resolve
 IP-CIDR,116.63.10.135/32,REJECT,no-resolve
+IP-CIDR,116.85.2.41/32,REJECT,no-resolve
+IP-CIDR,116.85.3.39/32,REJECT,no-resolve
 IP-CIDR,116.128.177.249/32,REJECT,no-resolve
 IP-CIDR,116.130.224.150/32,REJECT,no-resolve
 IP-CIDR,116.130.224.205/32,REJECT,no-resolve
@@ -180,8 +195,7 @@ IP-CIDR6,2409:8702:4860:10::4d/128,REJECT,no-resolve
 IP-CIDR6,240e:928:1400:10::25/128,REJECT,no-resolve
 
 [Rewrite]
-# 支付宝调度接口：AMDC 下发的域名调度信息，需要 MITM
-request if ${url} ~= /^https?:\/\/amdc\.alipay\.com\/s?query/i then reject(200)
+# 支付宝调度接口：AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM
 request if ${url} ~= /^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query/i then reject(200)
 request if ${url} ~= /^https?:\/\/110\.76\.8\.150\/squery/i then reject(200)
 request if ${url} ~= /^https?:\/\/203\.209\.230\.39\/squery/i then reject(200)
@@ -238,4 +252,4 @@ request if ${url} ~= /^http:\/\/106\.55\.220\.18:8053\/httpdns\//i then reject(2
 request if ${url} ~= /^http:\/\/139\.196\.12\.179:8053\/httpdns\//i then reject(200)
 
 [Mitm]
-hostname = amdc.alipay.com, amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
+hostname = amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:30::1c, 2401:b180:2000:20::10
