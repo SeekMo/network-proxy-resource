@@ -1,6 +1,6 @@
 #!name=HTTPDNS拦截
 #!desc=拦截国内 App 常用的 HTTPDNS 服务（含 BlockHttpDNS 规则的全部域名与 IP，以及按路径区分的解析接口），让 App 改用系统 DNS，域名解析交由代理客户端处理。少数按路径拦截的 HTTPS 接口需要 MITM。
-#!date=2026-12-24
+#!date=2026-12-25
 #!icon=https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/option/Server.png
 #!homepage=https://github.com/SeekMo/network-proxy-resource
 #!reference=https://github.com/Moli-X/Resources/blob/main/QuantumultX/Rewrite/HTTPDNS.Block.conf
@@ -8,6 +8,19 @@
 # QuantumultX 的重写资源不能包含分流规则：拦截 HTTPDNS 域名与 IP 需另在 [filter_remote] 中引用 BlockHttpDNS 规则
 
 #[rewrite_local]
+# 通用解析接口：直接访问任意 IP 的明文 HTTPDNS 请求（/d、/ss、/resolve、/v2/resolv、非标准端口的 /httpdns/），用于拦截尚未收录的服务器，已避开嘀嗒出行依赖的两个地址
+^http:\/\/(?:\d+\.\d+\.\d+\.(?:\d|[1-8]\d|9[1-9]|\d\d\d)|(?:\d|\d\d|1[02-9]\d|11[0-8]|2\d\d)\.\d+\.\d+\.90)(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\? url reject-200
+^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\? url reject-200
+^http:\/\/\d+\.\d+\.\d+\.\d+\/v\d\/resolv\? url reject-200
+^http:\/\/\d+\.\d+\.\d+\.\d+:\d+\/httpdns\/ url reject-200
+^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/ url reject-200
+
+# 淘宝调度接口：直接用 IP 访问的 AMDC 调度接口（域名 amdc.m.taobao.com 已由规则整个拦截）
+^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch url reject-200
+^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch url reject-200
+^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch url reject-200
+^http:\/\/59\.82\.113\.219\/amdc\/mobileDispatch url reject-200
+
 # 支付宝调度接口：AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM
 ^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query url reject-200
 ^https?:\/\/110\.76\.8\.150\/squery url reject-200

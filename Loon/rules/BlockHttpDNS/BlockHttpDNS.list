@@ -1,11 +1,11 @@
 # NAME: BlockHttpDNS
-# UPDATED: 2026-12-24
-# DOMAIN: 24
+# UPDATED: 2026-12-25
+# DOMAIN: 25
 # DOMAIN-SUFFIX: 54
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 76
 # IP-CIDR6: 7
-# TOTAL: 163
+# TOTAL: 164
 
 # 美团
 DOMAIN-SUFFIX,httpdns.meituan.com
@@ -28,6 +28,7 @@ DOMAIN-SUFFIX,tlivehttpdns2.com
 DOMAIN-SUFFIX,txhttpdns.net
 DOMAIN-SUFFIX,httpdns.pro
 # 阿里巴巴
+DOMAIN,ucdc.upaas.quark.cn
 DOMAIN-SUFFIX,httpdns.alicdn.com
 DOMAIN,amdc.alipay.com
 DOMAIN,resolvers-cn.httpdns.aliyuncs.com

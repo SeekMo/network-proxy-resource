@@ -48,7 +48,6 @@ EXTRA_SUFFIX = {"tencenthttpdns.cn", "txhttpdns.cn", "txhttpdns.net", "tlivehttp
 EXCLUDE_DOMAINS = {
     "twns.p2ptun.qq.com",  # 腾讯 P2P 穿透
     "tp2p.kg.qq.com",      # 全民K歌 P2P
-    "ucdc.upaas.quark.cn",   # 夸克，无法确认是否为 HTTPDNS
     "gslbali.ximalaya.com",  # 喜马拉雅 GSLB，可能承载其它功能，只在 REWRITES 中按路径拦截
 }
 # 不收录的 IP：123.207.209.142、139.199.240.84 是腾讯云地址，无法确认归属与用途（your98k 收录）；186.76.76.200 是 180.76.76.200（百度智能云 HTTPDNS，已收录）的笔误，186.76.0.0/16 属于南美运营商
@@ -69,7 +68,7 @@ BROAD_NETS = {
 GROUPS = [
     ("美团", r"meituan"),
     ("腾讯", r"qq\.com|weixin|wechatpay|qcloud|kugou|^httpdns\.pro$|^(tencent|tx|tlive)httpdns"),
-    ("阿里巴巴", r"alicdn|aliyuncs|tbcache|alipay|taobao"),
+    ("阿里巴巴", r"alicdn|aliyuncs|tbcache|alipay|taobao|quark"),
     ("百度", r"baidu|bcelive|shifen"),
     ("华为", r"huaweicloud|dbankcloud|cdnhwc"),
     ("网易", r"163\.com|netease|yunxin"),
@@ -162,6 +161,19 @@ REFERENCES = {
 # 喜马拉雅登录接口、虎牙监控上报，以及网易邮箱、91160 的配置接口（都不是 HTTPDNS）。
 # 上游的 182.256.116.116（QQ 音乐）不是合法 IPv4，按 fmz200 改为 182.254.116.116；IPv6 地址在 URL 中带方括号。
 REWRITES = [
+    ("通用解析接口", "直接访问任意 IP 的明文 HTTPDNS 请求（/d、/ss、/resolve、/v2/resolv、非标准端口的 /httpdns/），用于拦截尚未收录的服务器，已避开嘀嗒出行依赖的两个地址", [
+        r"^http:\/\/(?:\d+\.\d+\.\d+\.(?:\d|[1-8]\d|9[1-9]|\d\d\d)|(?:\d|\d\d|1[02-9]\d|11[0-8]|2\d\d)\.\d+\.\d+\.90)(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?",
+        r"^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?",
+        r"^http:\/\/\d+\.\d+\.\d+\.\d+\/v\d\/resolv\?",
+        r"^http:\/\/\d+\.\d+\.\d+\.\d+:\d+\/httpdns\/",
+        r"^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/",
+    ]),
+    ("淘宝调度接口", "直接用 IP 访问的 AMDC 调度接口（域名 amdc.m.taobao.com 已由规则整个拦截）", [
+        r"^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch",
+        r"^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch",
+        r"^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch",
+        r"^http:\/\/59\.82\.113\.219\/amdc\/mobileDispatch",
+    ]),
     ("支付宝调度接口", "AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM", [
         r"^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query",
         r"^https?:\/\/110\.76\.8\.150\/squery",
@@ -219,6 +231,9 @@ REWRITES = [
         r"^http:\/\/139\.196\.12\.179:8053\/httpdns\/",
     ]),
 ]
+# 说明：「通用解析接口」与「淘宝调度接口」参考可莉的 Block_HTTPDNS.lpx（https://hub.kelee.one/plugins/Block_HTTPDNS.lpx）。
+# 通用解析接口第一条不匹配以 119 开头、.90 结尾的 IP：嘀嗒出行依赖 119.29.29.90、119.28.28.90 的 /d 接口，上游为其单独放行。
+# 不用负向先行断言 (?!...)，避免个别客户端的正则引擎不支持。
 # 需要 MITM 的主机：支付宝备用调度域名、喜马拉雅 GSLB 走 HTTPS；119.29.29.29 与阿里云 IPv6 地址的接口也支持 HTTPS。
 # 其余接口为明文 HTTP，无需 MITM
 MITM = ["amdc-sibling.alipay.com.cn", "gslbali.ximalaya.com", "119.29.29.29",

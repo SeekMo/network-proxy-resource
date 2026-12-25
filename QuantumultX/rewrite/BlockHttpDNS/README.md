@@ -10,7 +10,7 @@
 | --- | --- |
 | 名称 | HTTPDNS拦截 |
 | 图标 | <img src="../../../image/Qure/color/option/Server.png" alt="HTTPDNS拦截" width="48" height="48"> |
-| 最后更新时间 | `2026-12-24` |
+| 最后更新时间 | `2026-12-25` |
 | 需要 MITM | 是 |
 | 参考来源 | [Moli-X/Resources · HTTPDNS.Block.conf](https://github.com/Moli-X/Resources/blob/main/QuantumultX/Rewrite/HTTPDNS.Block.conf) |
 
@@ -18,6 +18,8 @@
 
 | 分类 | 数量(条) | 说明 |
 | --- | --- | --- |
+| 通用解析接口 | 5 | 直接访问任意 IP 的明文 HTTPDNS 请求（/d、/ss、/resolve、/v2/resolv、非标准端口的 /httpdns/），用于拦截尚未收录的服务器，已避开嘀嗒出行依赖的两个地址 |
+| 淘宝调度接口 | 4 | 直接用 IP 访问的 AMDC 调度接口（域名 amdc.m.taobao.com 已由规则整个拦截） |
 | 支付宝调度接口 | 13 | AMDC 下发的域名调度信息（主域名 amdc.alipay.com 已由规则整个拦截），域名接口需要 MITM |
 | 腾讯云解析接口 | 13 | DNSPod HTTPDNS 的 /d 接口，拼多多、QQ 音乐等 App 使用 |
 | 阿里云解析接口 | 2 | 阿里云 HTTPDNS 的 IPv6 地址（IPv4 的 203.107.1.0/24 已由规则整个拦截），需要 MITM |
@@ -32,7 +34,7 @@
 
 | 文件 | 条目数(条) |
 | --- | --- |
-| [BlockHttpDNS.snippet](./BlockHttpDNS.snippet) | 42 |
+| [BlockHttpDNS.snippet](./BlockHttpDNS.snippet) | 51 |
 
 ### 使用说明
 
@@ -75,6 +77,7 @@ amdc-sibling.alipay.com.cn, gslbali.ximalaya.com, 119.29.29.29, 2401:b180:2000:3
 
 - 本模块已包含 [BlockHttpDNS](../../rules/BlockHttpDNS/README.md) 规则的全部域名、关键词与 IP（随规则一起生成），另加规则无法表达、需按路径拦截的解析接口。使用本模块后不必再引用 BlockHttpDNS 规则，同时引用也不会冲突（同为 `REJECT`）。
 - 拦截后 App 会改用系统 DNS，由代理客户端统一解析，首次加载可能略慢。个别 App 在 HTTPDNS 失败后不会回退，会有部分内容加载不出来（如美团的 `202.90.110.46`），遇到时可停用本模块，改用 BlockHttpDNS 规则，并按其 README 的说明放行。
+- 「通用解析接口」按路径拦截直接访问任意 IP 的明文 HTTPDNS 请求，不限定具体服务器。个别 App 的正常接口若恰好使用相同的 IP 加路径形式，也会被拦截，遇到异常时可停用本模块排查。嘀嗒出行依赖的 `119.29.29.90`、`119.28.28.90` 已避开。
 - MITM 只用于支付宝备用调度域名 `amdc-sibling.alipay.com.cn`、喜马拉雅 `gslbali.ximalaya.com`，以及腾讯云 `119.29.29.29`、阿里云两个 IPv6 地址的 HTTPS 接口，需安装并信任证书。其余接口为明文 HTTP，无需 MITM。支付宝主调度域名 `amdc.alipay.com` 与微信 `dns.weixin.qq.com` 已由域名规则整个拦截，不需要 MITM。
 - QuantumultX 的重写资源不能包含分流规则，本重写只有按路径拦截的部分。拦截 HTTPDNS 域名与 IP 还需在 `[filter_remote]` 中引用 [BlockHttpDNS](../../rules/BlockHttpDNS/README.md) 规则，并设置 `force-policy = REJECT`。
 

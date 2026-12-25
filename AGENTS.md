@@ -157,7 +157,7 @@ LAN、AdBlock、BlockHttpDNS、China、Global、AI 细分规则、Apple、Baidu�
 | --- | --- | --- |
 | LAN | `build_rules_lan.py` | 脚本内手工整理的 `GROUPS`，不下载来源 |
 | AdBlock | `build_rules_adblock_exclude.py` | ACL4SSR、LM-Firefly，排除名单 `EXCLUDE_KEYWORD` / `EXCLUDE_SUFFIX` |
-| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 全部合并，fmz200 的 Surge 模块只取 `[Rule]` 段的域名与 IP，your98k 的 Stash 覆写只取 `rules` 段（含关键词），`EXTRA_SUFFIX` 手工补充腾讯云域名，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在「HTTPDNS 服务器 IP」；排除名单 `BROAD_NETS`（QuixoticHeart 放宽的腾讯云网段，改用 VirgilClyne 的精确地址）、`EXCLUDE_DOMAINS`（P2P 穿透服务、无法确认用途或只需按路径拦截的域名）、`EXCLUDE_NETS`（笔误或无法确认用途的 IP）；策略固定为 `REJECT`，放在 LAN、AdBlock 之后、AI 之前；同时生成四个客户端的 BlockHttpDNS 模块（规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口与 `MITM`），模块文件不要手动编辑 |
+| BlockHttpDNS | `build_rules_blockhttpdns.py` | QuixoticHeart、MetaCubeX、VirgilClyne 全部合并，fmz200 的 Surge 模块只取 `[Rule]` 段的域名与 IP，your98k 的 Stash 覆写只取 `rules` 段（含关键词），`EXTRA_SUFFIX` 手工补充腾讯云域名，域名按 `GROUPS`（正则）按厂商分组，IP 统一放在「HTTPDNS 服务器 IP」；排除名单 `BROAD_NETS`（QuixoticHeart 放宽的腾讯云网段，改用 VirgilClyne 的精确地址）、`EXCLUDE_DOMAINS`（P2P 穿透服务、无法确认用途或只需按路径拦截的域名）、`EXCLUDE_NETS`（笔误或无法确认用途的 IP）；策略固定为 `REJECT`，放在 LAN、AdBlock 之后、AI 之前；同时生成四个客户端的 BlockHttpDNS 模块（规则段写入同样的条目，另加 `REWRITES` 中按路径拦截的接口与 `MITM`，其中「通用解析接口」正则参考可莉的 Loon 插件，不要用 `(?!...)` 断言），模块文件不要手动编辑 |
 | China | `build_rules_china.py` | ACL4SSR、Loyalsoldier、blackmatrix7，另合并 MetaCubeX geoip 的 IP 段（MetaCubeX geosite 与 QuixoticHeart 的域名列表规模过大，只列为参考），排除名单 `SKIP_SUFFIX` / `SKIP_KEYWORD`，并自动排除已在 BankCN 中的域名（`EXCLUDE_LISTS`），更新 BankCN 后要重新生成 China |
 | Global | `build_rules_global.py` | 只同步 blackmatrix7 |
 | AI 细分规则 | `build_rules_ai_split.py` | 从手工维护的 AI 规则按分组拆分到 `AI/<厂商>/`（`VENDORS`），「通用依赖」分组拆到 `AI/Common/`，其余归入 `AI/Others/`；先核对四个客户端的 AI 文件一致 |

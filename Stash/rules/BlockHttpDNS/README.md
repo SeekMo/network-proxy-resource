@@ -7,18 +7,18 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | BlockHttpDNS |
-| 最后更新时间 | `2026-12-24` |
+| 最后更新时间 | `2026-12-25` |
 | 规则文件 | [BlockHttpDNS_Domain.yaml](./BlockHttpDNS_Domain.yaml)<br>[BlockHttpDNS_IP.yaml](./BlockHttpDNS_IP.yaml)<br>[BlockHttpDNS_Domain.list](./BlockHttpDNS_Domain.list)<br>[BlockHttpDNS_IP.list](./BlockHttpDNS_IP.list) |
 
 ## 规则统计
 
 | 类型 | 数量(条) |
 | --- | --- |
-| DOMAIN | 24 |
+| DOMAIN | 25 |
 | DOMAIN-SUFFIX | 54 |
 | IP-CIDR | 76 |
 | IP-CIDR6 | 7 |
-| TOTAL | 161 |
+| TOTAL | 162 |
 
 ### 分类统计
 
@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | 美团 | 6 | 美团 HTTPDNS，以及美团使用的腾讯云 DNSPod 解析接口 |
 | 腾讯 | 12 | 微信、微信支付、酷狗与腾讯云 HTTPDNS（httpdns.pro、tencenthttpdns.cn 等） |
-| 阿里巴巴 | 7 | 阿里云 HTTPDNS，以及淘宝、支付宝的 AMDC 调度接口 |
+| 阿里巴巴 | 8 | 阿里云与夸克 HTTPDNS，以及淘宝、支付宝的 AMDC 调度接口 |
 | 百度 | 5 | 百度与百度智能云 HTTPDNS |
 | 华为 | 6 | 华为云与华为终端云 HTTPDNS |
 | 网易 | 7 | 网易云音乐、LOFTER、网易云信等 HTTPDNS |
@@ -125,7 +125,7 @@ rules:
 - 遇到某个 App 加载异常时，可暂时停用本规则排查。社区曾反馈拦截 `202.90.110.46`（美团 HTTPDNS）后美团部分内容加载不出来，遇到时可在本规则之前加一条 `- IP-CIDR,202.90.110.46/32,DIRECT,no-resolve` 放行。
 - QuixoticHeart 把知乎 HTTPDNS 的单个地址放宽成了 `118.89.204.0/23` 与 `2402:4e00:1200::/40` 两个腾讯云网段，会误拦同段的其它服务，本规则改用 VirgilClyne 中的精确地址。
 - fmz200 的模块中，`twns.p2ptun.qq.com`、`tp2p.kg.qq.com` 是腾讯的 P2P 穿透服务，不是 HTTPDNS。`186.76.76.200` 是百度智能云 `180.76.76.200` 的笔误（186.76.0.0/16 属于南美运营商）。这几条都不收录。
-- your98k 的覆写中，`ucdc.upaas.quark.cn`、`123.207.209.142`、`139.199.240.84` 无法确认用途，不收录。`gslbali.ximalaya.com` 可能承载喜马拉雅的其它功能，只在 BlockHttpDNS 模块中按路径拦截。
+- your98k 的覆写中，`123.207.209.142`、`139.199.240.84` 无法确认用途，不收录。`gslbali.ximalaya.com` 可能承载喜马拉雅的其它功能，只在 BlockHttpDNS 模块中按路径拦截。
 - `domain` 类型规则集不支持关键词匹配，因此 Stash 版本不含其它客户端中的 `DOMAIN-KEYWORD,httpdns` 与 `DOMAIN-KEYWORD,httpsdns`。如需要，可在配置的 `rules` 中单独添加 `- DOMAIN-KEYWORD,httpdns,REJECT` 与 `- DOMAIN-KEYWORD,httpsdns,REJECT`，或改用 [BlockHttpDNS 覆写](../../override/BlockHttpDNS/README.md)（已包含）。
 
 ## 规则链接
@@ -325,3 +325,4 @@ https://gh-proxy.com/https://raw.githubusercontent.com/SeekMo/network-proxy-reso
 | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) | <https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list> |  |
 | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | <https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockHTTPDNS.module> |  |
 | [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) | <https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride> |  |
+| [可莉 Block_HTTPDNS](https://hub.kelee.one) | <https://hub.kelee.one/plugins/Block_HTTPDNS.lpx> | 仅参考，未采集 |

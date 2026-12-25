@@ -1,11 +1,11 @@
 # NAME: BlockHttpDNS
-# UPDATED: 2026-12-24
-# HOST: 24
+# UPDATED: 2026-12-25
+# HOST: 25
 # HOST-SUFFIX: 54
 # HOST-KEYWORD: 2
 # IP-CIDR: 76
 # IP6-CIDR: 7
-# TOTAL: 163
+# TOTAL: 164
 # POLICY: BlockHttpDNS（在 filter_remote 中可用 force-policy 指定实际策略）
 
 # 美团
@@ -29,6 +29,7 @@ HOST-SUFFIX,tlivehttpdns2.com,BlockHttpDNS
 HOST-SUFFIX,txhttpdns.net,BlockHttpDNS
 HOST-SUFFIX,httpdns.pro,BlockHttpDNS
 # 阿里巴巴
+HOST,ucdc.upaas.quark.cn,BlockHttpDNS
 HOST-SUFFIX,httpdns.alicdn.com,BlockHttpDNS
 HOST,amdc.alipay.com,BlockHttpDNS
 HOST,resolvers-cn.httpdns.aliyuncs.com,BlockHttpDNS

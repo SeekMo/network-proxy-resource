@@ -1,10 +1,10 @@
 # NAME: BlockHttpDNS
-# UPDATED: 2026-12-24
+# UPDATED: 2026-12-25
 # BEHAVIOR: domain
 # FORMAT: yaml
-# DOMAIN: 24
+# DOMAIN: 25
 # DOMAIN-SUFFIX: 54
-# TOTAL: 78
+# TOTAL: 79
 
 payload:
   # 美团
@@ -28,6 +28,7 @@ payload:
   - '+.txhttpdns.net'
   - '+.httpdns.pro'
   # 阿里巴巴
+  - 'ucdc.upaas.quark.cn'
   - '+.httpdns.alicdn.com'
   - 'amdc.alipay.com'
   - 'resolvers-cn.httpdns.aliyuncs.com'
