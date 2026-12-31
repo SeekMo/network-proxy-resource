@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly 的成人网站规则，生成四个客户端的 Porn 规则。
+"""同步 MetaCubeX、ACL4SSR、LM-Firefly 的成人网站规则，生成五个客户端的 Porn 规则。
 
 三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「成人网站」分组。
 EXCLUDE_SUFFIX 中的域名不收录（写明原因），EXTRA_SUFFIX 为手动补充；PROCESS-NAME 不收录。
@@ -101,7 +101,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Porn 规则")
+    args = parse_args("生成五个客户端的 Porn 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

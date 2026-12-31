@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 Facebook 规则，生成四个客户端的 Meta 规则。
+"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 Facebook 规则，生成五个客户端的 Meta 规则。
 
 三个来源全部参与合并去重。来源覆盖 Facebook、Messenger、Instagram、WhatsApp、Oculus / Meta Quest、
 Meta 开源项目及大量品牌保护域名，因此按 Meta 公司命名。来源缺失的域名补在 EXTRA_SUFFIX。域名按 GROUPS 归类，未列出的归入「品牌保护与拼写变体」；
@@ -131,7 +131,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Meta 规则")
+    args = parse_args("生成五个客户端的 Meta 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

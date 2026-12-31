@@ -2,11 +2,12 @@
 """把 AI 规则按厂商分组拆分成细分规则：<客户端>/rules/AI/<厂商>/。
 
 AI 规则（<客户端>/rules/AI/AI.list 等）是手工维护的原稿，作为所有 AI 规则的集合保留；本脚本只读不改。
-以 Shadowrocket/rules/AI/AI.list 为准读取各分组，先核对其它三个客户端的 AI 规则文件与它一致，
+以 Shadowrocket/rules/AI/AI.list 为准读取各分组，先核对其它五个客户端的 AI 规则文件与它一致，
 再按 VENDORS 把分组写到对应目录（「通用依赖」写到 Common），其余分组归入 Others。
 
 输出（<厂商> 为 VENDORS 的目录名或 Others）：
   Shadowrocket / Loon / QuantumultX : <客户端>/rules/AI/<厂商>/<厂商>.list
+  Egern                             : Egern/rules/AI/<厂商>/<厂商>.yaml
   Stash                             : Stash/rules/AI/<厂商>/<厂商>_Domain.yaml / .list、<厂商>_IP.yaml / .list
                                       （Stash 不支持通配与关键词，只收录精确域名、后缀与 IP 段；没有 IP 段时不生成 _IP 文件）
 文件头的 UPDATED 沿用 AI.list。
@@ -19,7 +20,7 @@ import os
 import re
 import sys
 
-from build_rules_common import QX, ROOT, SR, STASH_TYPES, only, write_list, write_stash
+from build_rules_common import QX, ROOT, SR, STASH_TYPES, egern_lines, only, write_list, write_stash
 
 PARENT = "AI"
 # 分组名「（」前的部分 → 细分目录
@@ -64,7 +65,7 @@ def parse(path, code):
     return updated, groups
 
 
-def check(groups):
+def check(groups, updated):
     """其它客户端的 AI 规则应与 Shadowrocket 一致，否则拆分结果会与原文件不符。"""
     d = os.path.join(ROOT, "{}", "rules", PARENT)
     sr = open(os.path.join(d.format("Shadowrocket"), "AI.list"), encoding="utf-8").read()
@@ -74,6 +75,9 @@ def check(groups):
     _, qx = parse(os.path.join(d.format("QuantumultX"), "AI.list"), QX_CODE)
     if qx != groups:
         raise SystemExit("QuantumultX/rules/AI/AI.list 与 Shadowrocket 不一致，请先同步")
+    eg = open(os.path.join(d.format("Egern"), "AI.yaml"), encoding="utf-8").read()
+    if eg != "\n".join(egern_lines(PARENT, groups, updated)) + "\n":
+        raise SystemExit("Egern/rules/AI/AI.yaml 与 Shadowrocket 不一致，请先运行 build_rules_egern.py AI")
     for kind, beh in (("Domain", "domain"), ("IP", "ipcidr")):
         for ext in ("yaml", "list"):
             _, st = parse(os.path.join(d.format("Stash"), f"AI_{kind}.{ext}"), None)
@@ -94,7 +98,7 @@ def split(groups):
 
 def main():
     updated, groups = parse(os.path.join(ROOT, "Shadowrocket", "rules", PARENT, "AI.list"), CODE)
-    check(groups)
+    check(groups, updated)
     for sub, gs in split(groups).items():
         rule = f"{PARENT}/{sub}"
         write_list(rule, sub, gs, updated, policy=sub)

@@ -137,7 +137,7 @@ rules:
 - 共 3 个规则集，可按需引用，`behavior` 必须与各文件类型一致，不能写成 `classical`。
 - 同时引用时 `china-domain` 建议放在 `china-ipv4` / `china-ipv6` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 本规则用于让国内域名与 IP 直连，策略固定为 `DIRECT`。建议放在其它分流规则之后、`FINAL` 之前，避免境外服务被提前直连。
-- Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`China_Domain` 中的「关键词」分组只出现在其它三个客户端。
+- Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`China_Domain` 中的「关键词」分组只出现在其它四个客户端。
 - IP 规则集在 `RULE-SET` 行带 `no-resolve`，因此未命中域名规则的国内域名请求不会再匹配 IP 规则，可在其后加 `GEOIP,CN` 兜底。
 - 国内银行、银联等 76 条域名（如 `cmbchina.com`、`abchina.com`、`unionpay.com`）已移到 [BankCN](../BankCN/README.md) 规则，本规则不再收录，`.cn` 结尾的银行域名仍由 `.cn` 后缀覆盖。只引用本规则而不引用 BankCN 时，这些银行域名会落到后面的规则，可能走代理。
 

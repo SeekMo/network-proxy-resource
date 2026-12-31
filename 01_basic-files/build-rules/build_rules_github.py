@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 GitHub 规则，生成四个客户端的 GitHub 规则。
+"""同步 MetaCubeX、LM-Firefly、blackmatrix7 的 GitHub 规则，生成五个客户端的 GitHub 规则。
 
 三个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「品牌、活动与其它」分组。
 EXCLUDE_SUFFIX 中的域名（含子域名）不收录（写明原因）。来源中没有 IP 段。
@@ -106,7 +106,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 GitHub 规则")
+    args = parse_args("生成五个客户端的 GitHub 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

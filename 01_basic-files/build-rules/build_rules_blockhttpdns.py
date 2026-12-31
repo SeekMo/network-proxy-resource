@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 QuixoticHeart、MetaCubeX、VirgilClyne、fmz200、your98k 的 HTTPDNS 规则，生成四个客户端的 BlockHttpDNS（拦截 HTTPDNS）规则。
+"""同步 QuixoticHeart、MetaCubeX、VirgilClyne、fmz200、your98k 的 HTTPDNS 规则，生成五个客户端的 BlockHttpDNS（拦截 HTTPDNS）规则。
 
 五个来源全部参与合并去重；fmz200 是 Surge 模块，只读取 [Rule] 段的 DOMAIN / DOMAIN-SUFFIX / IP-CIDR / IP-CIDR6，
 URL-REGEX 与 AND 组合规则不收录（按路径拦截的接口写在 REWRITES）；your98k 是 Stash 覆写，读取 rules 段（含 DOMAIN-KEYWORD）。
@@ -7,15 +7,17 @@ EXTRA_SUFFIX 是来源没有收录、手工补充的域名。关键词只写入 
 Stash 的 domain 规则集无法表达。EXCLUDE_DOMAINS、EXCLUDE_NETS 中的条目不收录（写明原因）。域名按 GROUPS（正则，按顺序匹配）归类，未命中的归入「其它 App 与云服务」；
 IP 段统一放在「HTTPDNS 服务器 IP」分组。BROAD_NETS 中的宽泛网段不收录（写明原因），改用其它来源中的精确地址。
 
-同时生成四个客户端的 BlockHttpDNS 模块：Shadowrocket、Loon、Stash 的规则段直接写入上面整理出的全部条目
+同时生成五个客户端的 BlockHttpDNS 模块：Shadowrocket、Loon、Stash 的规则段直接写入上面整理出的全部条目
 （策略 REJECT），另加 REWRITES 中按路径拦截的 HTTPDNS 接口（这些地址同时承载其它服务，不能整个拦截）；
-QuantumultX 的重写资源不能包含分流规则，只写 URL 拦截，域名与 IP 需另行引用 BlockHttpDNS 规则。
+QuantumultX 的重写资源不能包含分流规则，只写 URL 拦截，域名与 IP 需另行引用 BlockHttpDNS 规则。Egern 模块同样包含全部条目与 REWRITES。
 
 输出：
   Shadowrocket / Loon / QuantumultX：<客户端>/rules/BlockHttpDNS/BlockHttpDNS.list
   Stash：Stash/rules/BlockHttpDNS/BlockHttpDNS_Domain.yaml/.list、BlockHttpDNS_IP.yaml/.list
+  Egern：Egern/rules/BlockHttpDNS/BlockHttpDNS.yaml
   模块：Shadowrocket/module/BlockHttpDNS/BlockHttpDNS.module、Loon/plugin/BlockHttpDNS/BlockHttpDNS.lpx、
-        QuantumultX/rewrite/BlockHttpDNS/BlockHttpDNS.snippet、Stash/override/BlockHttpDNS/BlockHttpDNS.stoverride
+        QuantumultX/rewrite/BlockHttpDNS/BlockHttpDNS.snippet、Stash/override/BlockHttpDNS/BlockHttpDNS.stoverride、
+        Egern/module/BlockHttpDNS/BlockHttpDNS.yaml
 
 用法：
   python3 01_basic-files/build-rules/build_rules_blockhttpdns.py                       # 在线下载来源，UPDATED 取今天
@@ -28,7 +30,7 @@ import json
 import os
 import re
 
-from build_rules_common import ROOT, SR, dedupe_domains, domain_sort_key, only, parse_args, read_source, write, write_list, write_stash
+from build_rules_common import EGERN, ROOT, SR, dedupe_domains, domain_sort_key, only, parse_args, read_source, write, write_list, write_stash
 
 NAME = "BlockHttpDNS"
 
@@ -153,6 +155,7 @@ REFERENCES = {
     "Loon": "https://github.com/BOBOLAOSHIV587/Rules/blob/main/JS/ASN-China/Loon-HTTPDNS.Block.plugin",
     "QuantumultX": "https://github.com/Moli-X/Resources/blob/main/QuantumultX/Rewrite/HTTPDNS.Block.conf",
     "Stash": "https://github.com/VirgilClyne/GetSomeFries/blob/main/stoverride/HTTPDNS.Block.stoverride",
+    "Egern": "https://github.com/fmz200/wool_scripts/blob/main/Surge/module/blockHTTPDNS.module",  # Egern 兼容 Surge 模块，参考同一份
 }
 
 # 按路径拦截的 HTTPDNS 接口：(分组, 说明, [正则])。只收录主机没有被上面的域名、IP 规则整个拦截的条目：
@@ -255,6 +258,18 @@ def rule_lines(groups, prefix=""):
     return out
 
 
+def egern_rule_lines(groups):
+    """Egern 规则：类型名为 *_set 去掉 _set，IP 类规则逐条加 no_resolve。"""
+    notes, out = group_notes(), []
+    for g, es in groups:
+        out += [""] if out else []
+        out.append(f"  # {g}：{notes[g]}" if notes.get(g) else f"  # {g}")
+        for t, v in es:
+            out += [f"  - {EGERN[t][:-4]}:", f"      match: '{v}'", "      policy: REJECT"]
+            out += ["      no_resolve: true"] if t in "46A" else []
+    return out
+
+
 def rewrite_lines(fmt, prefix=""):
     out = []
     for g, desc, urls in REWRITES:
@@ -300,9 +315,18 @@ def write_modules(groups, updated):
     lines = [x.replace("    - # ", "    # ") for x in lines]
     write("Stash/override/BlockHttpDNS/BlockHttpDNS.stoverride", lines)
 
+    lines = [f"name: {MODULE_TITLE}", f"description: {MODULE_DESC}", f"icon: {ICON}", f"homepage: {HOMEPAGE}",
+             f"#!date: {updated}", f"#!reference: {REFERENCES['Egern']}", ""] + note + ["rules:"]
+    lines += egern_rule_lines(groups)
+    lines += ["", "url_rewrites:"]
+    lines += [x for s in rewrite_lines(str) for x in
+              ([f"  - match: '{s}'", "    location: 'http://reject-200/'"] if s.startswith("^") else [f"  {s}" if s else ""])]
+    lines += ["", "mitm:", "  hostnames:"] + [f"    - '{h}'" for h in MITM]
+    write("Egern/module/BlockHttpDNS/BlockHttpDNS.yaml", lines)
+
 
 def main():
-    args = parse_args("生成四个客户端的 BlockHttpDNS 规则")
+    args = parse_args("生成五个客户端的 BlockHttpDNS 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

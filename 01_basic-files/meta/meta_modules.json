@@ -22,6 +22,9 @@
       ],
       "Loon": [
         "需在 Loon 的 MITM 设置中开启「MitM over HTTP/2」，否则 HTTP/2 请求不会被解密。"
+      ],
+      "Egern": [
+        "脚本使用 `$response` / `$done` 写法（与其它客户端共用），不是 Egern 的 `export default` 写法，依赖 Egern 对 Surge 脚本的兼容。尚未在 Egern App 中实测，启用后请确认广告是否移除，并在日志中查看脚本有无报错。"
       ]
     }
   },
@@ -35,6 +38,9 @@
       ],
       "QuantumultX": [
         "QuantumultX 的重写资源不能包含分流规则，本重写只有按路径拦截的部分。拦截 HTTPDNS 域名与 IP 还需在 `[filter_remote]` 中引用 [BlockHttpDNS](../../rules/BlockHttpDNS/README.md) 规则，并设置 `force-policy = REJECT`。"
+      ],
+      "Egern": [
+        "尚未在 Egern App 中实测。IPv6 地址的 MITM 主机名与非 80 端口的明文 HTTP 接口能否匹配，官方文档没有说明，其余域名、IP 规则不受影响。"
       ]
     }
   }

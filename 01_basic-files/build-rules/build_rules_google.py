@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 的 Google 规则，生成四个客户端的 Google 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、Loyalsoldier、blackmatrix7 的 Google 规则，生成五个客户端的 Google 规则。
 
 六个来源全部参与合并去重（QuixoticHeart 只取域名，见 DOMAIN_ONLY），YouTube 相关域名不收录（另建 YouTube 规则）。整理时：
   - 单标签后缀（顶级域）只保留 Google 自有的品牌顶级域 BRAND_TLDS；LM-Firefly 的 Google Scholar 一节把
@@ -157,7 +157,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Google 规则")
+    args = parse_args("生成五个客户端的 Google 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

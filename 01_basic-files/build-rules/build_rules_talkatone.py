@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、iab0x00 的 Talkatone 规则，生成四个客户端的 Talkatone 规则。
+"""同步 MetaCubeX、QuixoticHeart、iab0x00 的 Talkatone 规则，生成五个客户端的 Talkatone 规则。
 
 三个来源全部参与合并去重，按 GROUPS 归类，未列出的归入「其它依赖」。来源除 Talkatone 自身域名外，
 还收录了 App 内广告、归因统计、IP 定位等第三方服务，这些服务也被其它 App 使用，归入单独的分组便于识别。
@@ -91,7 +91,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Talkatone 规则")
+    args = parse_args("生成五个客户端的 Talkatone 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

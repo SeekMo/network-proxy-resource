@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX 的 IP 归属地检测规则，生成四个客户端的 IPGeo 规则。
+"""同步 MetaCubeX 的 IP 归属地检测规则，生成五个客户端的 IPGeo 规则。
 
 来源为 geosite category-ip-geo-detect（来自 v2fly 社区域名库），收录查询出口 IP、归属地、IPv6 连通性与 DNS 泄漏的网站和接口，
 全部收录，按 GROUPS（正则，按顺序匹配）归类，未命中的归入「IP 查询与归属地」。来源中只有域名，没有 IP 段与关键词。
@@ -65,7 +65,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 IPGeo 规则")
+    args = parse_args("生成五个客户端的 IPGeo 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

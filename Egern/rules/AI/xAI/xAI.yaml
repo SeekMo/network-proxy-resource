@@ -1,0 +1,19 @@
+# NAME: xAI
+# UPDATED: 2026-12-21
+# DOMAIN-SUFFIX: 12
+# TOTAL: 12
+
+domain_suffix_set:
+  # xAI（Grok/Cursor）
+  - 'x.ai'
+  - 'grok.com'
+  - 'grok.x.com'
+  - 'grokusercontent.com'
+  - 'grokcli.io'
+  - 'grokbot.com'
+  - 'grokipedia.com'
+  - 'cursor.com'
+  - 'cursor.sh'
+  - 'cursorapi.com'
+  - 'cursor-cdn.com'
+  - 'cursorvm.com'

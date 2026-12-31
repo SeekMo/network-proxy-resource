@@ -1,0 +1,41 @@
+name: 美图秀秀去广告
+description: 拦截美图秀秀的自建广告平台 AdUI、穿山甲与阿里汇川广告 SDK 及统计上报。只拦截广告域名，不拦截 meitu.com 主域，无需 MITM。
+icon: https://raw.githubusercontent.com/SeekMo/network-proxy-resource/main/image/Qure/color/app/Meitu_01.png
+homepage: https://github.com/SeekMo/network-proxy-resource
+#!date: 2026-12-31
+#!reference: https://github.com/xxxjacc/SurgeModule/blob/main/MeiTu-AdBlock.sgmodule
+
+# 注意：不要加入 domain_suffix: meitu.com，美图的账号、配置、编辑等正常功能都在该主域下
+
+rules:
+  # 美图自建广告平台 AdUI：广告下发、曝光与点击上报
+  - domain_suffix:
+      match: 'meiba.com'
+      policy: REJECT
+  - domain_suffix:
+      match: 'meitubase.com'
+      policy: REJECT
+
+  # 穿山甲（字节）广告 SDK：竞价策略、广告配置、曝光上报与归因跳转
+  - domain_suffix:
+      match: 'tatstm.com'
+      policy: REJECT
+  - domain_suffix:
+      match: 'bdurl.net'
+      policy: REJECT
+
+  # 阿里汇川（神马）广告 SDK：广告素材与落地页监测
+  - domain_suffix:
+      match: 'uczzd.cn'
+      policy: REJECT
+  - domain:
+      match: 'content-understand-strategy.sm.cn'
+      policy: REJECT
+
+  # 美图统计上报：App 使用数据与行为统计
+  - domain_suffix:
+      match: 'meitustat.com'
+      policy: REJECT
+  - domain_suffix:
+      match: 'stat.meitudata.com'
+      policy: REJECT

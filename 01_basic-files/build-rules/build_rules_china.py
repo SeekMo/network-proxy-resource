@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、Loyalsoldier、blackmatrix7 的国内规则，生成四个客户端的 China 规则。
+"""同步 MetaCubeX、ACL4SSR、Loyalsoldier、blackmatrix7 的国内规则，生成五个客户端的 China 规则。
 
 MetaCubeX 只取 geoip 的大陆地址段；MetaCubeX geosite cn 与 QuixoticHeart cn 的域名列表约 11 万条，
 合并后规则体积会增加数十倍；QuixoticHeart cncidr 多出的 IP 段多为海外机房地址与 Hurricane Electric 隧道 /64。
 这三份只列为参考来源（写在 meta_rules.json），不参与合并。
 
-输出（四个客户端相同的三个文件，Stash 另有 .yaml）：
+输出（五个客户端相同的三个文件，Stash 另有 .yaml）：
   <客户端>/rules/China/China_Domain.list   国内顶级域名、关键词、国内服务域名
   <客户端>/rules/China/China_IPv4.list     中国大陆 IPv4 段 + 直连服务 IPv4
   <客户端>/rules/China/China_IPv6.list     中国大陆 IPv6 段 + 直连服务 IPv6
@@ -46,7 +46,7 @@ IP_SOURCES = ["MetaCubeX_geoip_cn.list", "ACL4SSR_ChinaIp.list", "ACL4SSR_ChinaI
 TLD = ["cn", "xn--fiqs8s", "xn--55qx5d", "xn--io0a7i"]  # .cn .中国 .公司 .网络
 SKIP_SUFFIX = {"ms"}  # 蒙特塞拉特国家域名，并非国内域名
 SKIP_KEYWORD = {"microsoft", "officecdn", "beplay", ".tmall.com"}  # 非国内服务 / 博彩 / 已由 tmall.com 后缀覆盖
-# 已单独成规则的国内域名，China 不重复收录（四个客户端条目一致，只读 Shadowrocket 版）
+# 已单独成规则的国内域名，China 不重复收录（五个客户端条目一致，只读 Shadowrocket 版）
 EXCLUDE_LISTS = ["Shadowrocket/rules/BankCN/BankCN.list"]
 
 
@@ -138,7 +138,7 @@ def ip_groups(src_dir, extra_ip):
 
 
 def main():
-    args = parse_args("生成四个客户端的 China 规则")
+    args = parse_args("生成五个客户端的 China 规则")
     dom, extra_ip = domain_groups(args.src)
     ip4, ip6 = ip_groups(args.src, extra_ip)
     for stem, groups, beh in ((f"{NAME}_Domain", dom, "domain"), (f"{NAME}_IPv4", ip4, "ipcidr"),

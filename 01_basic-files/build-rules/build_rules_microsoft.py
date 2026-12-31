@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 的 Microsoft 规则，生成四个客户端的 Microsoft 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、blackmatrix7 的 Microsoft 规则，生成五个客户端的 Microsoft 规则。
 
 四个来源全部参与合并去重，按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「收购、活动与其它」分组。
 EXCLUDE_SUFFIX 中的域名（含子域名）不收录，EXCLUDE_DOMAINS 只排除该条目本身（均写明原因）；
@@ -127,7 +127,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Microsoft 规则")
+    args = parse_args("生成五个客户端的 Microsoft 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

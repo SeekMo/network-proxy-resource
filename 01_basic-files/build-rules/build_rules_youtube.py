@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 YouTube 规则，生成四个客户端的 YouTube 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 YouTube 规则，生成五个客户端的 YouTube 规则。
 
 五个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组。整理时：
   - SHARED_SUFFIX 是 Google 其它服务共用的域名，留在 Google 规则，本规则只收录其中 YouTube 专用的子域名；
@@ -103,7 +103,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 YouTube 规则")
+    args = parse_args("生成五个客户端的 YouTube 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

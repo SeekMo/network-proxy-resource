@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX 的国内银行域名（geosite category-bank-cn），生成四个客户端的 BankCN 规则。
+"""同步 MetaCubeX 的国内银行域名（geosite category-bank-cn），生成五个客户端的 BankCN 规则。
 
 来源全部收录；EXTRA_SUFFIX 是来源缺失、逐个核实归属后手工补充的国内银行域名。
 域名按 GROUPS（正则，按顺序匹配）归类，未命中的归入「其它」。
@@ -78,7 +78,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 BankCN 规则")
+    args = parse_args("生成五个客户端的 BankCN 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

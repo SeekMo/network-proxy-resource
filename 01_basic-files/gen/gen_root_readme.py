@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_readme import CLIENTS, META_FILE, MIRRORS, REPO, ROOT, SRC, all_rule_names, collect, source_name  # noqa: E402
 from gen_module_readme import KINDS, ModuleFile, icon_src, install_links, locate, rel_dir  # noqa: E402
 
-ORDER = ["Shadowrocket", "QuantumultX", "Loon", "Stash"]
+ORDER = ["Shadowrocket", "QuantumultX", "Loon", "Stash", "Egern"]
 assert sorted(ORDER) == sorted(CLIENTS) == sorted(KINDS)
 
 # image/ 下各图标集合的来源（集合没有元数据文件，在此登记）
@@ -106,7 +106,7 @@ def main():
     parts = [
         "# network-proxy-resource",
         "",
-        "> 网络代理客户端的资源仓库，为 Shadowrocket、QuantumultX、Loon、Stash 提供分流规则，"
+        "> 网络代理客户端的资源仓库，为 Shadowrocket、QuantumultX、Loon、Stash、Egern 提供分流规则，"
         "以及模块、插件、重写、覆写等资源。所有资源均为各客户端的原生格式，可直接远程引用。",
         "",
         "## 支持的客户端",
@@ -127,7 +127,7 @@ def main():
 
     parts += ["## 模块 / 插件 / 重写 / 覆写", ""]
     if modules:
-        parts += ["点击条目数可查看该客户端的说明与引用链接。QuantumultX、Stash 可点击「一键安装」直接添加。"
+        parts += ["点击条目数可查看该客户端的说明与引用链接。QuantumultX、Stash、Egern 可点击「一键安装」直接添加。"
                   "Shadowrocket、Loon 的一键安装地址为自定义协议，GitHub 上无法点击，请进入「安装说明」复制后在 Safari 中打开。", "",
                   "| 图标 | 名称 | 说明 | " + " | ".join(ORDER) + " |",
                   "| :---: | --- | --- | " + " | ".join("---" for _ in ORDER) + " |"]
@@ -168,6 +168,7 @@ def main():
         "QuantumultX/rewrite/<应用>/      QuantumultX 重写 <模块名>.snippet",
         "Loon/plugin/<应用>/              Loon 插件 <模块名>.lpx",
         "Stash/override/<应用>/           Stash 覆写 <模块名>.stoverride",
+        "Egern/module/<应用>/             Egern 模块 <模块名>.yaml",
         "common-js/<应用>/                模块、插件、重写、覆写共用的 JS 脚本",
         "image/<集合>/<风格>/             图标等图片资源，按来源与风格分组（见 image/README.md）",
         "01_basic-files/                  规则文件与 README 生成脚本、元数据（见 01_basic-files/README.md）",
@@ -175,7 +176,7 @@ def main():
         "",
         "## 说明",
         "",
-        "- 同一规则或模块在四个客户端中使用相同的名称，条目保持一致。Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD` 等类型，这类条目只出现在其它三个客户端。",
+        "- 同一规则或模块在五个客户端中使用相同的名称，条目保持一致。Stash 的 `domain` / `ipcidr` 规则集无法表达 `DOMAIN-KEYWORD` 等类型，这类条目只出现在其它四个客户端。",
         f"- 问题反馈与建议请提交 [Issue](https://github.com/{REPO}/issues)。",
         "",
     ]

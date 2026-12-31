@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 ACL4SSR BanAD 与 LM-Firefly Adblock，排除误拦条目后生成四个客户端的 AdBlock 规则。
+"""同步 ACL4SSR BanAD 与 LM-Firefly Adblock，排除误拦条目后生成五个客户端的 AdBlock 规则。
 
 输出（规则文件格式见 AGENTS.md「分流规则格式」）：
   Shadowrocket / Loon / QuantumultX : <客户端>/rules/AdBlock/AdBlock.list
@@ -71,7 +71,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 AdBlock 规则")
+    args = parse_args("生成五个客户端的 AdBlock 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated)

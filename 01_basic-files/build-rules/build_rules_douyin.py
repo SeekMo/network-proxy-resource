@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的抖音规则，生成四个客户端的 DouYin 规则（抖音中国大陆版）。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的抖音规则，生成五个客户端的 DouYin 规则（抖音中国大陆版）。
 
 MetaCubeX、QuixoticHeart、blackmatrix7 为抖音专用规则，全部收录；ACL4SSR、LM-Firefly 为整个字节跳动的规则：
   - ACL4SSR 全部收录，去掉混入的快手域名（EXCLUDE_SUFFIX）。
@@ -165,7 +165,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 DouYin 规则")
+    args = parse_args("生成五个客户端的 DouYin 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

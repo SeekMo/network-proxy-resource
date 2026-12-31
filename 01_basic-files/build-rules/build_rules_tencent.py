@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的腾讯规则，生成四个客户端的 Tencent 与 TencentGlobal 规则。
+"""同步 MetaCubeX、ACL4SSR、LM-Firefly、blackmatrix7 的腾讯规则，生成五个客户端的 Tencent 与 TencentGlobal 规则。
 
 五个来源全部参与合并去重，再拆成两个规则：
   - TencentGlobal：腾讯的海外服务（GLOBAL_SUFFIX、GLOBAL_PATTERN 命中的域名，加上 GLOBAL_EXTRA 中的海外子域名），
@@ -203,7 +203,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Tencent 与 TencentGlobal 规则")
+    args = parse_args("生成五个客户端的 Tencent 与 TencentGlobal 规则")
     cn, gl = build_groups(args.src)
     for name, groups in ((NAME, cn), (GLOBAL_NAME, gl)):
         write_list(name, name, groups, args.updated)

@@ -5,15 +5,16 @@
   Shadowrocket / Loon / QuantumultX : <规则名>.list
   Stash                             : <规则名>_Domain.yaml / .list（behavior: domain）
                                       <规则名>_IP.yaml / .list（behavior: ipcidr）
+  Egern                             : <规则名>.yaml（Egern 规则集，条目按类型分在各 *_set 列表中）
 一个规则目录拆成多个规则文件时（如 China 的 China_Domain / China_IPv4 / China_IPv6），在 meta_rules.json 的
 files 中按引用顺序登记文件名（不含扩展名）与规则名称：[{"name": "China_Domain", "tag": "国内直连域名"}, ...]；
-四个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
+五个客户端都用这些文件名，Stash 另按文件头的 # BEHAVIOR: 区分 domain / ipcidr。
 细分规则放在上级规则目录下（如 AI 的 <客户端>/rules/AI/OpenAI/），规则名写成 AI/OpenAI，文件名、标题与示例策略用最后一段
 （OpenAI）；上级规则的 README 会列出细分规则，细分规则的 README 指向上级规则的数据来源。
 
 规则统计直接从规则文件解析；规则描述、分类说明来自 01_basic-files/meta/meta_rules.json，
 其中可选的 notes.<客户端> 会追加到该客户端 README 的「注意事项」末尾，
-可选的 order（规则顺序要点，四个客户端共用）以 GitHub 红色警示块 [!CAUTION] 显示在「注意事项」最前面，
+可选的 order（规则顺序要点，五个客户端共用）以 GitHub 红色警示块 [!CAUTION] 显示在「注意事项」最前面，
 可选的 sources（[{name, usage, urls, note, link}]）生成「数据来源」一节（表格列出来源、地址与备注，
 usage 仅作维护备注，不写入 README；note 写入「备注」列，只给仅作参考、未采集的来源填写），可选的 sources_note 写在表格上方，说明哪些来源参与合并、哪些只作参考。
 最后更新时间取规则文件头部的 `# UPDATED:`。
@@ -33,7 +34,13 @@ META_FILE = os.path.join(ROOT, "01_basic-files", "meta", "meta_rules.json")
 
 REPO, BRANCH = "SeekMo/network-proxy-resource", "main"
 ICON = "{ICON-URL}"
-CLIENTS = ["Shadowrocket", "QuantumultX", "Loon", "Stash"]
+CLIENTS = ["Shadowrocket", "QuantumultX", "Loon", "Stash", "Egern"]
+
+# Egern 规则集的列表名 → 统计用的类型名（与文件头一致）
+EGERN_SETS = {
+    "domain_set": "DOMAIN", "domain_suffix_set": "DOMAIN-SUFFIX", "domain_wildcard_set": "DOMAIN-WILDCARD",
+    "domain_keyword_set": "DOMAIN-KEYWORD", "ip_cidr_set": "IP-CIDR", "ip_cidr6_set": "IP-CIDR6", "asn_set": "IP-ASN",
+}
 
 # (名称, 用途, 说明, 地址模板)；{p} 为仓库内的文件路径
 MIRRORS = [
@@ -74,11 +81,17 @@ class RuleFile:
         return sum(self.types.values())
 
     def _parse(self):
-        cur = None
+        cur = egern = None
         with open(self.path, encoding="utf-8") as fh:
             for line in fh:
                 s = line.strip()
                 if not s or s == "payload:":
+                    continue
+                if s == "no_resolve: true":  # Egern：对文件内所有 IP 类规则生效
+                    self.no_resolve = True
+                    continue
+                if re.fullmatch(r"\w+_set:", line.rstrip()):  # Egern 规则集的类型列表
+                    egern, cur = EGERN_SETS[s[:-1]], None
                     continue
                 m = re.match(r"#\s*([A-Z][A-Z0-9-]*):\s*(.*)$", s)
                 if m:  # 文件头元信息
@@ -93,7 +106,9 @@ class RuleFile:
                     self.groups.setdefault(cur, 0)
                     continue
                 s = s.lstrip("- ").strip("'\"")
-                if self.behavior == "domain":
+                if egern:
+                    t = egern
+                elif self.behavior == "domain":
                     if s.startswith("+."):
                         t = "DOMAIN-SUFFIX"
                     elif s.startswith(".") or "*" in s:
@@ -176,7 +191,8 @@ def collect(client, name):
         yamls = {os.path.splitext(f)[0] for f in files if f.endswith(".yaml")}
         stat = [f for f in files if f.endswith(".yaml") or os.path.splitext(f)[0] not in yamls]
     else:
-        files = [f"{st}.list" for st in sts if os.path.isfile(os.path.join(d, f"{st}.list"))]
+        ext = "yaml" if client == "Egern" else "list"
+        files = [f"{st}.{ext}" for st in sts if os.path.isfile(os.path.join(d, f"{st}.{ext}"))]
         stat = files
     if not files:
         return None
@@ -391,11 +407,46 @@ def section_stash(name, rf, meta):
     return diff, "\n".join(usage).rstrip(), notes
 
 
+def section_egern(name, rf, meta):
+    policy, _, fixed = policy_of(name, meta)
+    us = units("Egern", name, rf, meta)
+    lines = "\n".join(f"""  - rule_set:
+      name: {u['tag']}
+      match: {url(SRC, 'Egern', name, u['files'][0])}
+      policy: {policy}
+      update_interval: 86400""" for u in us)
+    usage = f"""在配置文件的 `rules` 中引用：
+
+```yaml
+rules:
+{lines}
+```
+
+参数说明：
+
+| 参数 | 说明 |
+| --- | --- |
+| `name` | 规则名称，用于日志与调试，可省略 |
+| `match` | 规则文件链接，可替换为下方「规则链接」中的其它地址 |
+| `policy` | {f'策略，本规则固定为 `{policy}`' if fixed else '策略组名称，按实际配置替换'} |
+| `update_interval` | 自动更新间隔，单位秒，`86400` 为 1 天 |"""
+    notes = [] if fixed else [f"策略组 `{policy}` 为示例名称，按实际配置替换为你自己的策略组。"]
+    nr = [u["files"][0] for u in us if rf[u["files"][0]].no_resolve]
+    if nr:
+        notes.append(f"{'、'.join(f'`{f}`' for f in nr)} 顶部已声明 `no_resolve: true`，对文件内所有 IP 类规则生效，不会因匹配 IP 规则而额外触发 DNS 解析。"
+                     "Egern 的 `rule_set` 引用处没有 `no_resolve` 字段，无需另外填写。")
+    notes += order_note(rf, us)
+    if not fixed and meta.get("position_note", True):
+        notes.append(f"Egern 的规则严格从上到下匹配，建议放在 `geoip: CN` 及 `default` 之前，避免 {leaf(name)} 流量被提前直连。")
+    return None, usage, notes
+
+
 SECTIONS = {
     "Shadowrocket": section_shadowrocket,
     "QuantumultX": section_quantumultx,
     "Loon": section_loon,
     "Stash": section_stash,
+    "Egern": section_egern,
 }
 
 
@@ -501,7 +552,7 @@ def has_rule_files(d):
 
 
 def child_names(name):
-    """上级规则目录下的细分规则名（如 AI/OpenAI），四个客户端取并集。"""
+    """上级规则目录下的细分规则名（如 AI/OpenAI），五个客户端取并集。"""
     names = set()
     for c in CLIENTS:
         d = os.path.join(ROOT, c, "rules", name)

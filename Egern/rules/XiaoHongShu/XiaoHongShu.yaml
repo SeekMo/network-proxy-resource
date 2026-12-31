@@ -1,0 +1,24 @@
+# NAME: XiaoHongShu
+# UPDATED: 2026-12-20
+# DOMAIN-SUFFIX: 13
+# TOTAL: 13
+
+domain_suffix_set:
+  # 核心与官网
+  - 'redelight.cn'
+  - 'xhslink.com'
+  - 'xiaohongshu.com'
+  # CDN与静态资源
+  - 'xhscdn.com'
+  - 'xhsrcdn.com'
+  - 'xhscdn.net'
+  # RedNote 国际版
+  - 'rednote.com'
+  - 'rednotecdn.com'
+  - 'rnote.com'
+  - 'rednote.com.my'
+  # 点点
+  - 'askdiandian.com'
+  - 'diandianlife.top'
+  # 第三方风控
+  - 'fengkongcloud.com'

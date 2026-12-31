@@ -7,6 +7,7 @@
 import argparse
 import datetime
 import os
+import re
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本文件在 01_basic-files/build-rules/）
@@ -14,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SR = {"D": "DOMAIN", "S": "DOMAIN-SUFFIX", "W": "DOMAIN-WILDCARD", "K": "DOMAIN-KEYWORD", "4": "IP-CIDR", "6": "IP-CIDR6", "A": "IP-ASN"}
 QX = {"D": "HOST", "S": "HOST-SUFFIX", "W": "HOST-WILDCARD", "K": "HOST-KEYWORD", "4": "IP-CIDR", "6": "IP6-CIDR", "A": "IP-ASN"}
 ORDER = "DSWK46A"
+EGERN = {"D": "domain_set", "S": "domain_suffix_set", "W": "domain_wildcard_set", "K": "domain_keyword_set",
+         "4": "ip_cidr_set", "6": "ip_cidr6_set", "A": "asn_set"}
 STASH_TYPES = {"domain": "DS", "ipcidr": "46"}  # Stash 的 domain / ipcidr 规则集无法表达通配、关键词与 ASN
 
 
@@ -77,12 +80,12 @@ def write(rel, lines):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    total = sum(1 for x in lines if x.strip() and not x.lstrip().startswith("#") and x != "payload:")
+    total = sum(1 for x in lines if x.strip() and not x.lstrip().startswith("#") and not re.fullmatch(r"\w+:( true)?", x))
     print(f"[完成] {rel}  ({total} 条)")
 
 
 def write_list(rule, stem, groups, updated, policy=None):
-    """写 Shadowrocket / Loon / QuantumultX 的 <客户端>/rules/<rule>/<stem>.list。
+    """写 Shadowrocket / Loon / QuantumultX 的 <客户端>/rules/<rule>/<stem>.list 与 Egern/rules/<rule>/<stem>.yaml。
     policy 为 QuantumultX 每行的策略名，默认同 rule（rule 为 AI/OpenAI 这类二级目录时传入 OpenAI）。"""
     groups = [(g, es) for g, es in groups if es]
     policy = policy or rule
@@ -98,6 +101,30 @@ def write_list(rule, stem, groups, updated, policy=None):
         lines.append(f"# {g}")
         lines += [f"{QX[t]},{v},{policy}" for t, v in es]
     write(f"QuantumultX/rules/{rule}/{stem}.list", lines)
+    write_egern(rule, stem, groups, updated)
+
+
+def egern_lines(stem, groups, updated):
+    """Egern 规则集内容：条目按类型分到各 *_set 列表，每个列表内再用 `# 分组名` 注释分组。
+    引用处（rule_set）没有 no_resolve 字段，含 IP 类条目时必须在文件顶部声明，对文件内所有 IP 类规则生效。"""
+    groups = [(g, es) for g, es in groups if es]
+    lines = header(stem, groups, SR, updated)
+    if only(groups, "46A"):
+        lines += ["no_resolve: true", ""]
+    for t in ORDER:
+        sg = only(groups, t)
+        if not sg:
+            continue
+        lines.append(f"{EGERN[t]}:")
+        for g, es in sg:
+            lines.append(f"  # {g}")
+            lines += [f"  - 'AS{v}'" if t == "A" else f"  - '{v}'" for _, v in es]
+        lines.append("")
+    return lines[:-1]
+
+
+def write_egern(rule, stem, groups, updated):
+    write(f"Egern/rules/{rule}/{stem}.yaml", egern_lines(stem, groups, updated))
 
 
 def write_stash(rule, stem, groups, behavior, updated, name=None):

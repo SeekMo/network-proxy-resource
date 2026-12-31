@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的哔哩哔哩规则，生成四个客户端的 BiliBili 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的哔哩哔哩规则，生成五个客户端的 BiliBili 规则。
 
 八个来源（大陆版、港澳台番剧 HMT、海外版 bilibili.tv）全部合并到一个规则中，使用时按需要切换策略。
 按 GROUPS（正则，按顺序匹配）归类，未命中的域名进入「其它」分组。海外版的域名（INTL_SUFFIX、INTL_DOMAINS）
@@ -130,7 +130,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 BiliBili 规则")
+    args = parse_args("生成五个客户端的 BiliBili 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

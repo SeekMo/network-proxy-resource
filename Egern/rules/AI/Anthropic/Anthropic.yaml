@@ -1,0 +1,51 @@
+# NAME: Anthropic
+# UPDATED: 2026-12-21
+# DOMAIN: 4
+# DOMAIN-SUFFIX: 18
+# DOMAIN-KEYWORD: 1
+# IP-CIDR: 2
+# IP-CIDR6: 1
+# TOTAL: 26
+
+no_resolve: true
+
+domain_set:
+  # Anthropic（Claude/Claude Code）
+  - 'anthropic.auth0.com'
+  - 'anthropic-com.ghost.io'
+  - 'servd-anthropic-website.b-cdn.net'
+  - 'anthropic.com.cdn.cloudflare.net'
+
+domain_suffix_set:
+  # Anthropic（Claude/Claude Code）
+  - 'anthropic.com'
+  - 'claude.com'
+  - 'claude.ai'
+  - 'claude.app'
+  - 'clau.de'
+  - 'claude.new'
+  - 'claude.site'
+  - 'claude.dev'
+  - 'claudeusercontent.com'
+  - 'claudemcpcontent.com'
+  - 'claudemcpclient.com'
+  - 'claudeacademy.com'
+  - 'claudepages.dev'
+  - 'claudestudio.com'
+  - 'chatbotclaude.com'
+  - 'ant.dev'
+  - 'anthropic.team'
+  - 'antspace.dev'
+
+domain_keyword_set:
+  # Anthropic（Claude/Claude Code）
+  - 'anthropic'
+
+ip_cidr_set:
+  # Anthropic（Claude/Claude Code）
+  - '153.61.0.0/16'
+  - '160.79.104.0/21'
+
+ip_cidr6_set:
+  # Anthropic（Claude/Claude Code）
+  - '2607:6bc0::/32'

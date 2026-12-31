@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、blackmatrix7 的小红书规则，生成四个客户端的 XiaoHongShu 规则。
+"""同步 MetaCubeX、blackmatrix7 的小红书规则，生成五个客户端的 XiaoHongShu 规则。
 
 两个来源全部参与合并去重，按 GROUPS 归类，未列出的归入「其它」。来源除小红书自身域名外，还收录了第三方风控服务
 数美科技（fengkongcloud.com），该服务也被其它 App 使用，归入单独的分组便于识别。来源中没有 IP 段与关键词。
@@ -87,7 +87,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 XiaoHongShu 规则")
+    args = parse_args("生成五个客户端的 XiaoHongShu 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

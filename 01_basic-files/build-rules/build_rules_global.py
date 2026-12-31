@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""同步 blackmatrix7 的 Global 规则，生成四个客户端的 Global（国际代理）规则。
+"""同步 blackmatrix7 的 Global 规则，生成五个客户端的 Global（国际代理）规则。
 
 只同步 blackmatrix7；MetaCubeX、LM-Firefly、Loyalsoldier、ACL4SSR 的同类规则只列在 meta_rules.json
 的数据来源中，不参与合并。去掉被上级后缀覆盖的子域名、聚合 IP 段；USER-AGENT 不收录。
 
-输出（四个客户端相同的两个文件，Stash 另有 .yaml）：
+输出（五个客户端相同的两个文件，Stash 另有 .yaml）：
   <客户端>/rules/Global/Global_Domain.list   域名、关键词（Stash 不含关键词）
   <客户端>/rules/Global/Global_IP.list       IPv4、IPv6 段
 
@@ -59,7 +59,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 Global 规则")
+    args = parse_args("生成五个客户端的 Global 规则")
     groups = build_groups(args.src)
     for kind, types, beh in (("Domain", "DSK", "domain"), ("IP", "46", "ipcidr")):
         stem = f"{NAME}_{kind}"

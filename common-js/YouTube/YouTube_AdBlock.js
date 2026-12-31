@@ -1,7 +1,7 @@
 /*
  * YouTube 去广告（响应体脚本）
  *
- * 适用：Shadowrocket / Loon / QuantumultX / Stash，需开启二进制模式（binary-body-mode / binary-mode）
+ * 适用：Shadowrocket / Loon / QuantumultX / Stash / Egern，需开启二进制模式（binary-body-mode / binary-mode / binary_body）
  * 匹配：^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch)
  *
  * 只移除广告，不做任何会员功能解锁（不开启后台播放、画中画等 Premium 功能）：

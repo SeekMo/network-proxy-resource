@@ -2,7 +2,7 @@
 
 > **生成工具**
 >
-> 存放本仓库的生成脚本与元数据：规则文件生成脚本从上游来源同步并整理出四个客户端的原生格式规则，README 生成脚本从规则、模块文件解析统计数据并生成各级 README，元数据 JSON 保存简介、分组说明、注意事项与数据来源等无法从文件解析的内容。生成出来的文件都不要手动编辑，修改脚本或元数据后重新运行即可。
+> 存放本仓库的生成脚本与元数据：规则文件生成脚本从上游来源同步并整理出五个客户端的原生格式规则，README 生成脚本从规则、模块文件解析统计数据并生成各级 README，元数据 JSON 保存简介、分组说明、注意事项与数据来源等无法从文件解析的内容。生成出来的文件都不要手动编辑，修改脚本或元数据后重新运行即可。
 
 ## 目录结构
 
@@ -16,13 +16,14 @@ meta/          元数据 meta_rules.json、meta_modules.json
 
 | 文件 | 类型 | 作用 |
 | --- | --- | --- |
-| [build_rules_common.py](./build-rules/build_rules_common.py) | 公共模块 | 规则文件生成脚本共用的函数：读取来源、去掉被上级后缀覆盖的域名、按四个客户端的格式输出并写统计头 |
+| [build_rules_common.py](./build-rules/build_rules_common.py) | 公共模块 | 规则文件生成脚本共用的函数：读取来源、去掉被上级后缀覆盖的域名、按五个客户端的格式输出并写统计头 |
 | [build_rules_lan.py](./build-rules/build_rules_lan.py) | 规则文件生成 | 生成 LAN 规则 |
 | [build_rules_adblock_exclude.py](./build-rules/build_rules_adblock_exclude.py) | 规则文件生成 | 生成 AdBlock 规则，并排除误拦条目 |
-| [build_rules_blockhttpdns.py](./build-rules/build_rules_blockhttpdns.py) | 规则文件生成 | 生成 BlockHttpDNS（拦截 HTTPDNS）规则，以及四个客户端的 BlockHttpDNS 模块 |
+| [build_rules_blockhttpdns.py](./build-rules/build_rules_blockhttpdns.py) | 规则文件生成 | 生成 BlockHttpDNS（拦截 HTTPDNS）规则，以及五个客户端的 BlockHttpDNS 模块 |
 | [build_rules_china.py](./build-rules/build_rules_china.py) | 规则文件生成 | 生成 China 规则 |
 | [build_rules_global.py](./build-rules/build_rules_global.py) | 规则文件生成 | 生成 Global 规则 |
 | [build_rules_ai_split.py](./build-rules/build_rules_ai_split.py) | 规则文件生成 | 把 AI 规则按厂商分组拆分成 `AI/<厂商>/` 细分规则，「通用依赖」拆为 `AI/Common/` |
+| [build_rules_egern.py](./build-rules/build_rules_egern.py) | 规则文件生成 | 从 Shadowrocket 规则转换出 Egern 规则集，用于手工维护的 AI、Telegram，或改格式后重新生成全部 |
 | [build_rules_apple.py](./build-rules/build_rules_apple.py) | 规则文件生成 | 生成 Apple 规则 |
 | [build_rules_baidu.py](./build-rules/build_rules_baidu.py) | 规则文件生成 | 生成 Baidu 规则 |
 | [build_rules_bankcn.py](./build-rules/build_rules_bankcn.py) | 规则文件生成 | 生成 BankCN（国内银行）规则 |
@@ -96,7 +97,7 @@ python3 01_basic-files/build-rules/build_rules_china.py --src <目录>          
 
 ## 无需生成脚本
 
-AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，直接修改四个客户端的规则文件。AI 的细分规则（`AI/<厂商>/`）不在此列：它们由 `build_rules_ai_split.py` 从 AI 规则拆分生成，改完 AI 规则后重新运行即可，不要直接修改细分规则文件。
+AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，直接修改五个客户端的规则文件。AI 的细分规则（`AI/<厂商>/`）不在此列：它们由 `build_rules_ai_split.py` 从 AI 规则拆分生成，改完 AI 规则后重新运行即可，不要直接修改细分规则文件。
 
 | 规则 | 不用脚本生成的原因 |
 | --- | --- |
@@ -107,7 +108,7 @@ AI 与 Telegram 的规则文件是手工维护的原稿，没有生成脚本，�
 
 1. 读 `meta_rules.json` 中该规则的 `sources`，逐个重新检索。
 2. 列出现有规则还没覆盖的条目，逐条核对后决定是否收录，并按 AGENTS.md「整理规则」的要求去重。
-3. 四个客户端的规则文件同步修改，并更新文件头的统计数与 `# UPDATED:`。
+3. 五个客户端的规则文件同步修改，并更新文件头的统计数与 `# UPDATED:`。Egern 版不用手改，运行 `build_rules_egern.py AI Telegram` 从 Shadowrocket 版转换。
 4. AI 规则修改后，运行 `build_rules_ai_split.py` 重新拆分细分规则，再生成 README。
 
 ## README 与订阅生成
@@ -148,4 +149,4 @@ python3 01_basic-files/gen/gen_icon_json.py Qure/dark # 只生成指定集合的
 
 ### meta_modules.json
 
-以模块名为键，`notes.common` 对四个客户端都生效，`notes.<客户端>` 只对该客户端生效，内容追加到模块 README 的「注意事项」。
+以模块名为键，`notes.common` 对五个客户端都生效，`notes.<客户端>` 只对该客户端生效，内容追加到模块 README 的「注意事项」。

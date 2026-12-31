@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成四个客户端的 LAN（本地 / 私有 / 局域网络）规则。
+"""生成五个客户端的 LAN（本地 / 私有 / 局域网络）规则。
 
 条目为手工整理的固定列表（GROUPS），参考 meta_rules.json 中 LAN 的 sources：
 Loyalsoldier、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的局域网规则，IP 段以 IANA 特殊用途地址登记表中
@@ -63,7 +63,7 @@ def check():
 
 
 def main():
-    args = parse_args("生成四个客户端的 LAN 规则", sources=False)
+    args = parse_args("生成五个客户端的 LAN 规则", sources=False)
     check()
     write_list(NAME, NAME, GROUPS, args.updated)
     write_stash(NAME, f"{NAME}_Domain", GROUPS, "domain", args.updated, name=NAME)

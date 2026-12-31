@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX 的国内金融域名（geosite category-finance@cn），生成四个客户端的 FinanceCN 规则。
+"""同步 MetaCubeX 的国内金融域名（geosite category-finance@cn），生成五个客户端的 FinanceCN 规则。
 
 来源全部收录，内容是 Visa、Mastercard、PayPal 等境外支付机构面向中国大陆的 .cn 站点；国内银行与银联由 BankCN 规则提供。
 EXTRA_SUFFIX 是来源缺失、逐个核实归属后手工补充的国内支付、证券域名。
@@ -62,7 +62,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 FinanceCN 规则")
+    args = parse_args("生成五个客户端的 FinanceCN 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)

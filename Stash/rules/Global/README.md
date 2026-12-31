@@ -116,7 +116,7 @@ rules:
 - 同时引用时 `global-domain` 建议放在 `global-ip` 之前，大部分请求在域名阶段即可命中，不会触发 DNS 解析。
 - 策略组 `PROXY` 为示例名称，按实际配置替换为你自己的策略组。`RULE-SET` 应放在 `GEOIP,CN` 等国内直连规则之前。
 - 本规则是境外常用服务的兜底合集。实际配置中通常直接用 `FINAL,<兜底策略组>`（如「兜底线路」）兜底，本规则主要作为分流策略中的补充展示。如需引用，放在其它分流规则之后、`GEOIP,CN` 与 `FINAL` 之前。
-- Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`Global_Domain` 中的「关键词」分组只出现在其它三个客户端。
+- Stash 的 `domain` 规则集无法表达 `DOMAIN-KEYWORD`，`Global_Domain` 中的「关键词」分组只出现在其它四个客户端。
 - 本规则与 China 规则有少量重叠（如腾讯云海外节点、hao123 海外站、部分 Google 地址段），同时引用时以排在前面的规则为准。
 
 ## 规则链接

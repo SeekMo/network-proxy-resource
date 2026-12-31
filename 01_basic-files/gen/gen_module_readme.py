@@ -6,10 +6,11 @@
   Loon/plugin/<应用>/<模块名>.lpx
   QuantumultX/rewrite/<应用>/<模块名>.snippet
   Stash/override/<应用>/<模块名>.stoverride
+  Egern/module/<应用>/<模块名>.yaml
 每个 <应用> 目录目前只能放一个模块（README.md 一个目录只有一份），放了多个时会报错跳过。
 
 名称、简介、更新时间、参考来源取自文件头（#!name / #!desc / #!date / #!reference，
-Stash 为 name / desc / date 与注释行 #!reference:）；条目总数、分组、MITM 域名从文件解析。
+Stash 为 name / desc / date 与注释行 #!reference:，Egern 为 name / description 与注释行 #!date: / #!reference:）；条目总数、分组、MITM 域名从文件解析。
 分组取条目上方的注释，写成「# 分组名：说明」时会拆成分类与说明两列。
 01_basic-files/meta/meta_modules.json 中可选的 notes.common / notes.<客户端> 会追加到「注意事项」。
 
@@ -36,6 +37,7 @@ KINDS = OrderedDict([
     ("QuantumultX", ("rewrite", "snippet", "重写")),
     ("Loon", ("plugin", "lpx", "插件")),
     ("Stash", ("override", "stoverride", "覆写")),
+    ("Egern", ("module", "yaml", "模块")),
 ])
 TIP = MIRROR_TIP.replace("规则更新后", "文件更新后")
 
@@ -75,7 +77,7 @@ class ModuleFile:
     def _parse(self):
         with open(self.path, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
-        parse = {"Stash": self._parse_stash, "QuantumultX": self._parse_qx}.get(self.client, self._parse_ini)
+        parse = {"Stash": self._parse_stash, "Egern": self._parse_egern, "QuantumultX": self._parse_qx}.get(self.client, self._parse_ini)
         parse(lines)
 
     def _header(self, s):
@@ -179,6 +181,41 @@ class ModuleFile:
             self.types[t] += 1
             self._group(comment)
 
+    def _parse_egern(self, lines):
+        import yaml
+        with open(self.path, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh) or {}
+        for k, field in (("name", "name"), ("desc", "description"), ("icon", "icon")):
+            if data.get(field) is not None:
+                self.info[k] = str(data[field])
+        self.hostnames = [str(h) for h in (data.get("mitm") or {}).get("hostnames") or []]
+
+        # 逐行解析以保留注释分组；只统计各段的顶层列表条目（缩进 2 格），and 等逻辑规则的子条件不计
+        block, comment, idx = None, None, 0
+        for line in lines:
+            s = line.strip()
+            if not s:
+                continue
+            if s.startswith("#"):
+                if not self._header(s) and line.startswith("  #"):
+                    comment = s.lstrip("# ").strip()
+                continue
+            if not line.startswith(" "):
+                block, comment, idx = s.split(":", 1)[0], None, 0
+                continue
+            m = re.match(r"  - (\w+):", line)
+            if not m or block not in ("rules", "url_rewrites", "scriptings"):
+                continue
+            if block == "rules":
+                t = {"ip_cidr": "IP-CIDR", "ip_cidr6": "IP-CIDR6"}.get(m.group(1), m.group(1).upper().replace("_", "-"))
+            elif block == "url_rewrites":
+                t = "重写 " + str(data[block][idx]["location"]).split("//", 1)[-1].strip("/")
+            else:
+                t = f"脚本 {m.group(1)}"
+            idx += 1
+            self.types[t] += 1
+            self._group(comment)
+
 
 # ---------------------------------------------------------------- 各客户端
 
@@ -230,6 +267,9 @@ def install_links(client, name, mf, u):
     if client == "Stash":
         return ("https://link.stash.ws/install-override/" + re.sub(r"^https://", "", u),
                 f"stash://install-override?url={quote(u, safe='')}")
+    if client == "Egern":
+        q = f"name={quote(mf.info.get('name', name), safe='')}&url={quote(u, safe='')}"
+        return f"https://egernapp.com/modules/new?{q}", f"egern:/modules/new?{q}"
     raise ValueError(client)
 
 
@@ -337,11 +377,36 @@ def usage_stash(name, mf, u):
 覆写中的 `rules` 会插入到主配置规则的前面，优先匹配。"""
 
 
+def usage_egern(name, mf, u):
+    title = mf.info.get("name", name)
+    universal, scheme = install_links("Egern", name, mf, u)
+    return f"""**一键安装**
+
+在装有 Egern 的设备上点击 [安装到 Egern]({universal})，按提示跳转到 Egern 即可安装（[URL Scheme 官方说明](https://egernapp.com/zh-CN/docs/url-scheme)）。若点击后打开的是网页而不是 Egern，可复制下方地址在 Safari 中打开：
+
+```
+{scheme}
+```
+
+**手动安装**
+
+打开 Egern →「工具」→「模块」，添加下方任一模块链接，或写入配置文件的 `modules` 段：
+
+```yaml
+modules:
+  - name: {title}
+    url: {u}
+    update_interval: 86400
+    enabled: true
+```"""
+
+
 USAGES = {
     "Shadowrocket": usage_shadowrocket,
     "QuantumultX": usage_quantumultx,
     "Loon": usage_loon,
     "Stash": usage_stash,
+    "Egern": usage_egern,
 }
 
 

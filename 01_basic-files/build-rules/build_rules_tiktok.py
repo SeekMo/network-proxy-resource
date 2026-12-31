@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 TikTok 规则，生成四个客户端的 TikTok 规则。
+"""同步 MetaCubeX、QuixoticHeart、LM-Firefly、ACL4SSR、blackmatrix7 的 TikTok 规则，生成五个客户端的 TikTok 规则。
 
 五个来源全部参与合并去重，按 GROUPS 归类，未归类的新域名进入「其它」分组，便于发现后补进 GROUPS。
 EXCLUDE_SUFFIX 中的域名不收录（写明原因）；被其它关键词包含的关键词去掉；PROCESS-NAME、USER-AGENT 不收录。
@@ -118,7 +118,7 @@ def build_groups(src_dir):
 
 
 def main():
-    args = parse_args("生成四个客户端的 TikTok 规则")
+    args = parse_args("生成五个客户端的 TikTok 规则")
     groups = build_groups(args.src)
     write_list(NAME, NAME, groups, args.updated)
     write_stash(NAME, f"{NAME}_Domain", groups, "domain", args.updated, name=NAME)
